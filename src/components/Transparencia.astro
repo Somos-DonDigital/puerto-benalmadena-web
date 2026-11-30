@@ -1,0 +1,57 @@
+---
+/**
+ * Plantilla de las subpáginas del Portal de Transparencia: cabecera sin foto,
+ * fecha de última actualización visible, contenido y menú lateral de bloques.
+ */
+import Pagina from '../layouts/Pagina.astro';
+import { bloques } from '../data/transparencia';
+import { url, mesAnio } from '../lib/url';
+import Icono from './Icono.astro';
+import CtaFinal from './CtaFinal.astro';
+
+interface Props { slug: string; tituloHtml?: string; entradilla?: string; migasExtra?: { texto: string; href?: string }[]; titulo?: string }
+const { slug, tituloHtml, entradilla, migasExtra, titulo } = Astro.props;
+const b = bloques.find((x) => x.slug === slug)!;
+const t = titulo ?? b.titulo;
+---
+<Pagina
+  titulo={t}
+  tituloHtml={tituloHtml ?? t}
+  antetitulo="Portal de Transparencia"
+  entradilla={entradilla ?? b.descripcion}
+  migas={[{ texto: 'Transparencia', href: 'transparencia/' }, ...(migasExtra ?? [{ texto: t }])]}
+>
+  <section class="sec">
+    <div class="wrap transp">
+      <div class="transp__cuerpo">
+        {b.actualizado && <p class="transp__fecha"><Icono n="calendario" t={18} />Última actualización: <b>{mesAnio(b.actualizado)}</b></p>}
+        <slot />
+        <CtaFinal texto="Solicitar información pública" accion="peticion" />
+      </div>
+      <nav class="transp__menu" aria-label="Portal de Transparencia">
+        <p class="eb">Portal de Transparencia</p>
+        <ul>
+          {bloques.map((x) => (
+            <li>
+              <a href={x.externo ?? url(`transparencia/${x.slug}/`)} aria-current={x.slug === slug ? 'page' : undefined} {...(x.externo ? { target: '_blank', rel: 'noopener' } : {})}>
+                {x.titulo}{x.externo && <Icono n="externo" t={14} />}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+  </section>
+</Pagina>
+
+<style>
+  .transp { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: clamp(32px, 6vw, 96px); align-items: start; }
+  .transp__fecha { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; color: var(--tinta-2); background: var(--gris); border-radius: 999px; padding: 10px 18px; margin-bottom: 40px; }
+  .transp__fecha :global(svg) { color: var(--naranja); }
+  .transp__menu { position: sticky; top: 100px; background: var(--gris); border-radius: var(--r-l); padding: 28px; }
+  .transp__menu ul { list-style: none; display: flex; flex-direction: column; }
+  .transp__menu a { display: flex; align-items: center; gap: 8px; justify-content: space-between; padding: 11px 0; border-bottom: 1px solid var(--linea-suave); font-weight: 600; font-size: 15px; transition: color 0.2s; }
+  .transp__menu li:last-child a { border-bottom: 0; }
+  .transp__menu a:hover, .transp__menu a[aria-current='page'] { color: var(--naranja-texto); }
+  @media (max-width: 1000px) { .transp { grid-template-columns: 1fr; } .transp__menu { position: static; } }
+</style>

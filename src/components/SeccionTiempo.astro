@@ -1,0 +1,45 @@
+---
+/** «El tiempo en el puerto»: foto del faro a sangre y previsión de 7 días (Open-Meteo). */
+import { url } from '../lib/url';
+import { site } from '../data/site';
+---
+<section class="tiempo sobre-oscuro" data-a="recorte" aria-labelledby="tiempo-t">
+  <img class="tiempo__img" src={url('img/portada/faro.jpg')} alt="" loading="lazy" />
+  <div class="wrap sec tiempo__cont">
+    <div class="tiempo__t">
+      <p class="eb">Previsión a 7 días</p>
+      <h2 id="tiempo-t" class="h2">El tiempo <em>en el puerto.</em></h2>
+      <p class="tiempo__lead">Temperatura, velocidad y dirección del viento en el puerto para los próximos siete días.</p>
+      <a class="btn btn--cristal" href={site.windy} target="_blank" rel="noopener">Ver mapa de viento</a>
+    </div>
+    <div class="tiempo__tabla num" data-tiempo aria-live="polite">
+      <p class="t-error">Cargando la previsión…</p>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { iniciarTiempo } from '../scripts/tiempo';
+  iniciarTiempo();
+</script>
+
+<style is:global>
+  .tiempo { position: relative; color: #fff; overflow: hidden; background: var(--negro); }
+  .tiempo__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .tiempo::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(0, 0, 0, 0.86) 0%, rgba(0, 0, 0, 0.42) 55%, rgba(0, 0, 0, 0.15) 100%); }
+  .tiempo__cont { position: relative; z-index: 2; min-height: 780px; display: flex; flex-wrap: wrap; gap: 48px; justify-content: space-between; align-items: flex-end; }
+  .tiempo__t { flex: 1 1 380px; max-width: 600px; }
+  .tiempo__t .h2 { margin-bottom: 24px; }
+  .tiempo__lead { font-size: 17px; line-height: 1.6; opacity: 0.85; max-width: 460px; margin-bottom: 32px; }
+  .tiempo__tabla { flex: 0 1 540px; width: 100%; background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 24px; padding: 8px 26px; font-size: 15px; }
+  .t-fila { display: grid; grid-template-columns: 56px 1fr 72px 64px; gap: 14px; align-items: center; padding: 14px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.12); }
+  .t-fila:last-child { border-bottom: 0; }
+  .t-dia { font-weight: 600; text-transform: capitalize; }
+  .t-rango { display: flex; align-items: center; gap: 10px; font-size: 13px; }
+  .t-barra { flex: 1; height: 4px; border-radius: 4px; background: rgba(255, 255, 255, 0.14); position: relative; }
+  .t-barra span { position: absolute; height: 4px; border-radius: 4px; background: var(--coral); }
+  .t-viento { text-align: right; }
+  .t-dir { display: flex; gap: 6px; align-items: center; justify-content: flex-end; }
+  .t-error { padding: 18px 0; }
+  @media (max-width: 520px) { .tiempo__tabla { padding: 4px 18px; } .t-fila { grid-template-columns: 44px 1fr 58px 52px; gap: 10px; font-size: 14px; } }
+</style>

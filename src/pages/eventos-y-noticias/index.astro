@@ -1,0 +1,49 @@
+---
+/** Eventos y noticias: carteles con filtro por tipo (todos / eventos / noticias). */
+import { getCollection } from 'astro:content';
+import Pagina from '../../layouts/Pagina.astro';
+import Cartel from '../../components/Cartel.astro';
+import CtaFinal from '../../components/CtaFinal.astro';
+
+const novedades = (await getCollection('novedades')).sort((a, b) => b.data.fecha.valueOf() - a.data.fecha.valueOf());
+const n = (t: string) => novedades.filter((x) => x.data.tipo === t).length;
+---
+<Pagina
+  titulo="Eventos y noticias"
+  tituloHtml="Aquí siempre <em>pasa algo.</em>"
+  antetitulo="Eventos y noticias"
+  entradilla="Aquí el mar no es solo un paisaje: es escenario de regatas, encuentros, conciertos y momentos que hacen de Benalmádena un lugar donde siempre pasa algo."
+  imagen="img/novedades/puerto-vivo.jpg"
+  encuadre="50% 30%"
+>
+  <section class="sec">
+    <div class="wrap">
+      <div class="chips filtro" role="group" aria-label="Filtrar por tipo" data-filtro>
+        <button type="button" class="chip" data-f="todos" aria-pressed="true">Todo <span class="chip__n">{novedades.length}</span></button>
+        <button type="button" class="chip" data-f="evento" aria-pressed="false">Eventos <span class="chip__n">{n('evento')}</span></button>
+        <button type="button" class="chip" data-f="noticia" aria-pressed="false">Noticias <span class="chip__n">{n('noticia')}</span></button>
+      </div>
+      <ul class="rejilla rejilla--3 carteles">
+        {novedades.map((x) => <li data-tipo={x.data.tipo} data-r><Cartel n={x} /></li>)}
+      </ul>
+      <CtaFinal texto="Organizar un evento en el puerto" accion="peticion" />
+    </div>
+  </section>
+</Pagina>
+
+<style>
+  .filtro { margin-bottom: 32px; }
+  .carteles { list-style: none; gap: 24px; }
+  .carteles li[hidden] { display: none; }
+  @media (max-width: 1100px) and (min-width: 901px) { .carteles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>
+
+<script>
+  const g = document.querySelector('[data-filtro]')!;
+  g.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-f]');
+    if (!b) return;
+    g.querySelectorAll('[data-f]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    document.querySelectorAll<HTMLElement>('.carteles li').forEach((li) => (li.hidden = b.dataset.f !== 'todos' && li.dataset.tipo !== b.dataset.f));
+  });
+</script>

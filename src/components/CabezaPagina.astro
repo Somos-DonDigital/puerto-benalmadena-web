@@ -1,0 +1,38 @@
+---
+/**
+ * Cabecera de página interior: imagen a sangre (opcional), migas de pan,
+ * antetítulo, título en serif y entradilla. La cabecera del sitio queda encima.
+ */
+import { url } from '../lib/url';
+interface Props {
+  titulo: string;           // admite <em> para el acento en cursiva
+  antetitulo?: string;
+  entradilla?: string;
+  imagen?: string;
+  encuadre?: string;
+  migas?: { texto: string; href?: string }[];
+}
+const { titulo, antetitulo, entradilla, imagen, encuadre = '50% 50%', migas = [] } = Astro.props;
+---
+<section class:list={['pagina-cabeza', { 'pagina-cabeza--sin-foto': !imagen }]}>
+  {imagen && <img class="pagina-cabeza__img" data-a="hero-img" src={url(imagen)} alt="" style={`object-position:${encuadre}`} />}
+  <div class="wrap pagina-cabeza__cont">
+    <nav class="migas" aria-label="Migas de pan" data-a="aparece">
+      <a href={url()}>Inicio</a>
+      {migas.map((m) => (
+        <>
+          <span aria-hidden="true">/</span>
+          {m.href ? <a href={url(m.href)}>{m.texto}</a> : <span aria-current="page">{m.texto}</span>}
+        </>
+      ))}
+    </nav>
+    {antetitulo && <p class="eb eb--coral" data-a="aparece">{antetitulo}</p>}
+    <h1 class="h1 pagina-cabeza__titulo"><span class="ln"><span data-a="linea" set:html={titulo} /></span></h1>
+    {entradilla && <p class="lead" data-a="aparece">{entradilla}</p>}
+    <slot />
+  </div>
+</section>
+
+<style>
+  .pagina-cabeza__titulo { font-size: clamp(48px, 7vw, 112px); max-width: 1100px; }
+</style>

@@ -1,0 +1,21 @@
+---
+import Transparencia from '../../components/Transparencia.astro';
+import { url } from '../../lib/url';
+---
+<Transparencia slug="bolsa-de-trabajo" titulo="Empleo" tituloHtml="Empleo y <em>bolsa de trabajo.</em>">
+  <div class="caja" data-r>
+    <h2 class="h3">Bolsa de trabajo</h2>
+    <p class="lead vacio">No hay información publicada en esta sección.</p>
+  </div>
+  <div class="caja convs" data-r>
+    <h2 class="h3">Convocatorias</h2>
+    <p class="lead vacio">Consulta los procesos de selección publicados y su documentación.</p>
+    <a class="btn btn--oscuro" href={url('transparencia/convocatorias/')}>Ver convocatorias</a>
+  </div>
+</Transparencia>
+
+<style>
+  .vacio { margin: 12px 0 0; }
+  .convs { margin-top: 16px; }
+  .convs .btn { margin-top: 24px; }
+</style>

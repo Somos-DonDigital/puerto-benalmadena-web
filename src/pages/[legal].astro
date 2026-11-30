@@ -1,0 +1,34 @@
+---
+/** Textos legales y declaración de accesibilidad (colección «legal»). */
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Pagina from '../layouts/Pagina.astro';
+import { fechaLarga } from '../lib/url';
+
+export async function getStaticPaths() {
+  return (await getCollection('legal')).map((e) => ({ params: { legal: e.id }, props: { e } }));
+}
+const { e } = Astro.props as { e: CollectionEntry<'legal'> };
+const { Content } = await render(e);
+---
+<Pagina titulo={e.data.titulo} antetitulo="Información legal">
+  <section class="sec">
+    <div class="wrap legal">
+      <div>
+        <p class="legal__fecha">Última actualización: {fechaLarga(e.data.actualizado)}</p>
+        <div class="prosa"><Content /></div>
+      </div>
+      {e.data.avisos.length > 0 && (
+        <aside class="legal__avisos" aria-label="Notas de revisión">
+          {e.data.avisos.map((a) => <div class="aviso"><strong>Revisión pendiente</strong>{a}</div>)}
+        </aside>
+      )}
+    </div>
+  </section>
+</Pagina>
+
+<style>
+  .legal { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: clamp(32px, 6vw, 96px); align-items: start; }
+  .legal__fecha { font-size: 14px; color: var(--tinta-2); margin-bottom: 32px; }
+  .legal__avisos { position: sticky; top: 100px; }
+  @media (max-width: 1000px) { .legal { grid-template-columns: 1fr; } .legal__avisos { position: static; order: -1; } }
+</style>

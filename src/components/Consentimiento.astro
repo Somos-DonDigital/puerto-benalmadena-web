@@ -1,0 +1,23 @@
+---
+/** Casillas de privacidad + primera capa informativa RGPD (textos de la web actual) + antispam. */
+import { url } from '../lib/url';
+---
+<label class="check">
+  <input type="checkbox" id="privacidad" name="privacidad" required aria-describedby="privacidad-error" />
+  <span>He leído y acepto la <a href={url('politica-de-privacidad/')}>política de privacidad</a>. <span class="req" aria-hidden="true">*</span></span>
+</label>
+<span class="campo__error" id="privacidad-error" hidden>Debes aceptar la política de privacidad.</span>
+<label class="check">
+  <input type="checkbox" name="comunicaciones" />
+  <span>Acepto recibir comunicaciones comerciales del Puerto Deportivo de Benalmádena.</span>
+</label>
+<div class="rgpd">
+  <dl>
+    <dt>Responsable</dt><dd>Puerto Deportivo de Benalmádena, S.A.</dd>
+    <dt>Finalidad</dt><dd>Gestión de su solicitud, duda o consulta.</dd>
+    <dt>Legitimación</dt><dd>Consentimiento del interesado y obligación legal.</dd>
+    <dt>Destinatarios</dt><dd>Administraciones públicas, cuando exista obligación legal.</dd>
+    <dt>Derechos</dt><dd>Acceso, rectificación, supresión, limitación, oposición y portabilidad. <a class="lnk" href={url('politica-de-privacidad/')}>Más información</a></dd>
+  </dl>
+</div>
+<input class="trampa" type="text" name="web" tabindex="-1" autocomplete="off" aria-hidden="true" />

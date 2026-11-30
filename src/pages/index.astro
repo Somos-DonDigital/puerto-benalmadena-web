@@ -1,0 +1,318 @@
+---
+/**
+ * Portada.
+ * Orden: hero → cinta → cifras → bienvenida (mosaico) → eventos y noticias
+ * (carteles) → plano de locales → servicios → tiempo → cámara → compromiso y
+ * colaboradores → redes → atención al cliente.
+ */
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Icono from '../components/Icono.astro';
+import Cartel from '../components/Cartel.astro';
+import Carrusel from '../components/Carrusel.astro';
+import Plano from '../components/Plano.astro';
+import SeccionTiempo from '../components/SeccionTiempo.astro';
+import SeccionCamara from '../components/SeccionCamara.astro';
+import Atencion from '../components/Atencion.astro';
+import CtaFinal from '../components/CtaFinal.astro';
+import { site } from '../data/site';
+import { servicios } from '../data/servicios';
+import { locales } from '../data/locales';
+import { colaboradores } from '../data/colaboradores';
+import { url, miles } from '../lib/url';
+
+const novedades = (await getCollection('novedades')).sort((a, b) => b.data.fecha.valueOf() - a.data.fecha.valueOf());
+const nRestaurantes = locales.filter((l) => l.categoria === 'restauracion').length;
+
+/** Mosaico «Vive el puerto»: foto, rótulo, enlace. */
+const mosaico = [
+  { img: 'img/portada/puerto-marina.jpg', alt: 'Dársena de Puerto Marina con veleros amarrados', eb: 'Pasea', t: 'Puerto Marina,<br><em>a pie de agua</em>', href: 'directorio/', grande: true },
+  { img: 'img/portada/noria.jpg', alt: 'Noria Mirador Princess entre palmeras', eb: 'Sube', t: 'Noria <em>Mirador Princess</em>', href: 'locales/noria-mirador-princess/', pos: '50% 40%' },
+  { img: 'img/portada/atardecer.jpg', alt: 'Barcos y palmeras al atardecer en el puerto', eb: 'Saborea', t: `${nRestaurantes} restaurantes <em>en el puerto</em>`, href: 'restauracion/', pos: '50% 88%' },
+  { img: 'img/novedades/puerto-vivo.jpg', alt: 'Espectáculo de acrobacia aérea en el puerto', eb: 'Disfruta', t: 'Un puerto vivo <em>todo el año</em>', href: 'eventos-y-noticias/balance-2025-un-puerto-vivo-todo-el-ano/', pos: '50% 30%' },
+  { img: 'img/portada/velero-mar-abierto.jpg', alt: 'Velero navegando en mar abierto frente a Benalmádena', eb: 'Navega', t: 'Chárter náutico, <em>con o sin patrón</em>', href: 'servicios/#charter', pos: '60% 50%' },
+];
+
+/** Fotos de la cinta de redes (solo imágenes reales del puerto, sin etiquetas inventadas). */
+const fotosRedes1 = ['portada/atardecer.jpg', 'novedades/puerto-vivo.jpg', 'portada/faro.jpg', 'portada/puerto-marina.jpg', 'novedades/torneo-pesca-altura.jpg'];
+const fotosRedes2 = ['portada/vista-aerea.jpg', 'novedades/balance-institucional.jpg', 'portada/darsena.jpg', 'portada/velero-mar-abierto.jpg', 'novedades/nautica-deporte.jpg'];
+const cinta = ['Vive el puerto', 'Vive el mar', 'Vive Benalmádena', 'Live the marina'];
+---
+<Base titulo={site.nombre}>
+  <!-- HERO -->
+  <section class="hero sobre-oscuro">
+    <img class="hero__img" data-a="hero-img" src={url('img/portada/atardecer.jpg')} alt="Puerto Deportivo de Benalmádena al atardecer, con veleros y palmeras" fetchpriority="high" />
+    <div class="wrap hero__cont">
+      <p class="eb eb--blanco" data-a="aparece">Puerto Deportivo · Costa del Sol</p>
+      <h1 class="h1"><span class="ln"><span data-a="linea">Vive el puerto,</span></span><span class="ln"><span data-a="linea"><em>vive el mar.</em></span></span></h1>
+      <div class="hero__pie">
+        <div class="hero__texto" data-a="aparece">
+          <p>{site.lema} El sol, el mar y la montaña se encuentran aquí para crear un escenario único.</p>
+          <div class="acciones">
+            <button class="btn btn--naranja" type="button" data-accion="reservar">Reservar amarre de tránsito <Icono n="flecha" t={18} grosor={2} /></button>
+            <a class="btn btn--cristal" href={url('solicitud-de-puerto-base/')}>Solicitar puerto base</a>
+          </div>
+        </div>
+        <div class="hero__widgets solo-escritorio" data-a="aparece">
+          <button class="hero__cam" type="button" data-accion="camara">
+            <img src={url('img/portada/puerto-marina.jpg')} alt="" />
+            <span class="hero__cam-t"><span class="hero__directo"><span></span>En directo</span><b>Cámara de la torre</b></span>
+            <Icono n="flecha" />
+          </button>
+          <div class="hero__ahora num" data-tiempo-ahora hidden aria-label="Tiempo ahora en el puerto"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CINTA -->
+  <div class="cinta" aria-hidden="true">
+    <div class="cinta__pista d" data-a="cinta">
+      {[...cinta, ...cinta, ...cinta, ...cinta].map((t, i) => (i % 2 ? <><em>{t}</em><span class="cinta__sep">✦</span></> : <><span>{t}</span><span class="cinta__sep">✦</span></>))}
+    </div>
+  </div>
+
+  <!-- CIFRAS -->
+  <section class="cifras" aria-label="El puerto en cifras">
+    <div class="wrap rejilla rejilla--3">
+      {site.cifras.map((c) => (
+        <div class="caja" data-r>
+          <span class="d num cifras__n" data-cuenta={c.valor}>{miles(c.valor)}</span>
+          <span class="cifras__e">{c.etiqueta}</span>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- BIENVENIDA: MOSAICO -->
+  <section class="sec" aria-labelledby="vive-t">
+    <div class="wrap">
+      <div class="cabeza" data-r>
+        <div class="cabeza__titulo">
+          <p class="eb">Vive el puerto</p>
+          <h2 id="vive-t" class="h2">El Puerto Deportivo de Benalmádena <em>te da la bienvenida.</em></h2>
+        </div>
+        <div class="cabeza__lateral">
+          <p class="lead">Todo cobra una nueva perspectiva: la calma del Mediterráneo, el pulso del ocio, el placer de lo inesperado.</p>
+          <a class="lnk" href={url('directorio/')}>Descubre el puerto</a>
+        </div>
+      </div>
+      <div class="mosaico">
+        {mosaico.map((m) => (
+          <a class:list={['mosaico__item zoom', { 'mosaico__item--grande': m.grande }]} href={url(m.href)} data-r>
+            <img src={url(m.img)} alt={m.alt} loading="lazy" style={m.pos ? `object-position:${m.pos}` : undefined} />
+            <span class="mosaico__t">
+              <span>
+                <span class="eb eb--blanco">{m.eb}</span>
+                <span class="d mosaico__titulo" set:html={m.t} />
+              </span>
+              {m.grande && <span class="mosaico__flecha"><Icono n="diagonal" /></span>}
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- EVENTOS Y NOTICIAS: CARTELES -->
+  <section class="sec sec--gris" aria-labelledby="agenda-t">
+    <div class="wrap">
+      <Carrusel etiqueta="Eventos y noticias">
+        <div slot="cabeza">
+          <p class="eb">Eventos y noticias</p>
+          <h2 id="agenda-t" class="h2">Aquí siempre <em>pasa algo.</em></h2>
+        </div>
+        <a slot="extra" class="btn btn--linea solo-escritorio" href={url('eventos-y-noticias/')} style="margin-left:8px">Ver todos</a>
+        {novedades.map((n) => <Cartel n={n} />)}
+      </Carrusel>
+      <p class="lead agenda__intro">Aquí el mar no es solo un paisaje: es escenario de regatas, encuentros, conciertos y momentos que hacen de Benalmádena un lugar donde siempre pasa algo.</p>
+    </div>
+  </section>
+
+  <!-- PLANO DE LOCALES -->
+  <section class="sec" aria-labelledby="locales-t">
+    <div class="wrap">
+      <div class="cabeza" data-r>
+        <div class="cabeza__titulo">
+          <p class="eb">Restauración, tiendas y ocio</p>
+          <h2 id="locales-t" class="h2">Encuentra tu sitio <em>en el puerto.</em></h2>
+        </div>
+        <div class="cabeza__lateral">
+          <p class="lead">{locales.length} establecimientos en el plano. Filtra, busca y abre la ficha de cada uno.</p>
+        </div>
+      </div>
+      <Plano />
+    </div>
+  </section>
+
+  <!-- SERVICIOS -->
+  <section class="sec sec--gris" aria-labelledby="servicios-t">
+    <div class="wrap">
+      <div class="cabeza" data-r>
+        <div class="cabeza__titulo">
+          <p class="eb">Servicios</p>
+          <h2 id="servicios-t" class="h2">Todo lo que el puerto <em>te ofrece.</em></h2>
+        </div>
+        <div class="acciones">
+          <a class="btn btn--oscuro" href={url('tarifas/')}>Tarifas 2026</a>
+          <a class="btn btn--linea" href={url('solicitud-de-puerto-base/')}>Solicitud de puerto base</a>
+        </div>
+      </div>
+      <div class="rejilla rejilla--3">
+        {servicios.map((s) => (
+          <a class="tarjeta zoom" href={url(`servicios/#${s.id}`)} data-r>
+            <span class="tarjeta__foto"><img src={url(s.imagen)} alt="" loading="lazy" /></span>
+            <span class="tarjeta__cuerpo">
+              <span class="eb">{s.etiqueta}</span>
+              <span class="h3">{s.titulo}</span>
+              <span class="tarjeta__texto">{s.resumen}</span>
+            </span>
+          </a>
+        ))}
+      </div>
+      <div class="reserva caja caja--oscura sobre-oscuro" data-r>
+        <div>
+          <p class="eb">Reserva online de amarres de tránsito</p>
+          <p class="d reserva__t">Un sistema de reservas <em>totalmente digital.</em></p>
+        </div>
+        <div class="acciones">
+          <span class="reserva__pronto">Próximamente</span>
+          <a class="btn btn--blanco" href={url('tarifas/')}>Ver tarifas</a>
+        </div>
+      </div>
+      <CtaFinal texto="Consultar disponibilidad" accion="peticion" />
+    </div>
+  </section>
+
+  <SeccionTiempo />
+  <SeccionCamara />
+
+  <!-- COMPROMISO Y COLABORADORES -->
+  <section class="sec sec--gris" aria-labelledby="compromiso-t">
+    <div class="wrap">
+      <div class="cabeza" data-r>
+        <div class="cabeza__titulo">
+          <p class="eb">Compromiso</p>
+          <h2 id="compromiso-t" class="h2">Cuidamos el mar <em>que nos une.</em></h2>
+        </div>
+        <div class="cabeza__lateral">
+          <p class="lead">En el Puerto Deportivo de Benalmádena estamos comprometidos con la preservación del medio ambiente y el entorno, así como con la calidad laboral.</p>
+        </div>
+      </div>
+      <ul class="certs" data-r>
+        {site.certificados.map((c) => <li><Icono n="check" t={18} grosor={2.2} />{c}</li>)}
+      </ul>
+      <p class="colab__intro" data-r>Colaboramos con las siguientes entidades para la preservación del medio marítimo</p>
+      <ul class="colab">
+        {colaboradores.map((c) => <li data-r><img src={url(c.logo)} alt={c.nombre} loading="lazy" /></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <!-- REDES -->
+  <section class="sec redes" aria-labelledby="redes-t">
+    <div class="wrap cabeza cabeza--centro" data-r>
+      <div class="cabeza__titulo">
+        <p class="eb">@puertobenalmadena</p>
+        <h2 id="redes-t" class="h2">Síguenos <em>en redes.</em></h2>
+        <p class="lead redes__lead">Todo lo que pasa en el puerto, también en nuestras redes sociales.</p>
+        <div class="acciones" style="justify-content:center">
+          <a class="btn btn--oscuro" href={site.redes[0].url} target="_blank" rel="noopener"><Icono n="instagram" t={18} />Seguir en Instagram</a>
+          {site.redes.slice(1, 3).map((r) => <a class="btn btn--linea" href={r.url} target="_blank" rel="noopener">{r.nombre}</a>)}
+        </div>
+      </div>
+    </div>
+    <div class="redes__filas" aria-hidden="true">
+      <div class="redes__fila"><div class="redes__pista" data-a="cinta" data-dur="46">
+        {[...fotosRedes1, ...fotosRedes1].map((f) => <span class="redes__foto redes__foto--v zoom"><img src={url('img/' + f)} alt="" loading="lazy" /></span>)}
+      </div></div>
+      <div class="redes__fila"><div class="redes__pista" data-a="cinta" data-dir="-1" data-dur="52">
+        {[...fotosRedes2, ...fotosRedes2].map((f) => <span class="redes__foto redes__foto--h zoom"><img src={url('img/' + f)} alt="" loading="lazy" /></span>)}
+      </div></div>
+    </div>
+  </section>
+
+  <Atencion />
+</Base>
+
+<style>
+  /* Hero */
+  .hero { position: relative; min-height: min(940px, 100svh); display: flex; flex-direction: column; justify-content: flex-end; color: #fff; background: var(--oscuro); overflow: hidden; }
+  .hero__img { position: absolute; top: -6%; left: 0; width: 100%; height: 112%; object-fit: cover; object-position: 50% 72%; }
+  .hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0) 22%, rgba(0, 0, 0, 0) 40%, rgba(0, 0, 0, 0.9) 100%); }
+  .hero__cont { position: relative; z-index: 2; padding-top: 180px; padding-bottom: clamp(40px, 5vw, 72px); }
+  .hero__pie { display: flex; flex-wrap: wrap; gap: 32px 48px; align-items: flex-end; justify-content: space-between; margin-top: clamp(28px, 3vw, 44px); }
+  .hero__texto { flex: 1 1 420px; max-width: 580px; }
+  .hero__texto p { margin-bottom: 32px; font-size: clamp(17px, 1.35vw, 20px); line-height: 1.6; opacity: 0.92; }
+  .hero__widgets { flex: 0 0 380px; display: flex; flex-direction: column; gap: 12px; }
+  .hero__cam { cursor: pointer; text-align: left; display: flex; gap: 16px; align-items: center; background: rgba(0, 0, 0, 0.5); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 20px; padding: 12px 20px 12px 12px; color: #fff; transition: background 0.3s; }
+  .hero__cam:hover { background: rgba(0, 0, 0, 0.7); }
+  .hero__cam img { width: 92px; height: 62px; object-fit: cover; border-radius: 12px; }
+  .hero__cam-t { flex: 1; display: flex; flex-direction: column; gap: 6px; }
+  .hero__directo { display: flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; }
+  .hero__directo span { width: 8px; height: 8px; border-radius: 50%; background: var(--directo); }
+  .hero__ahora { background: rgba(0, 0, 0, 0.5); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 20px; padding: 20px 24px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .hero__ahora[hidden] { display: none; }
+  .hero__ahora :global(.t-v) { font-size: 26px; font-weight: 600; line-height: 1.1; }
+  .hero__ahora :global(.t-v small) { font-size: 13px; }
+  .hero__ahora :global(.t-e) { font-size: 12px; opacity: 0.7; margin-top: 6px; }
+
+  /* Cinta */
+  .cinta { background: var(--naranja); color: #fff; overflow: hidden; white-space: nowrap; height: 84px; display: flex; align-items: center; }
+  .cinta__pista { display: inline-flex; align-items: center; gap: 44px; font-size: 40px; padding-right: 44px; }
+  .cinta__sep { font-size: 16px; }
+
+  /* Cifras */
+  .cifras { padding-top: clamp(72px, 7vw, 112px); }
+  .cifras__n { display: block; font-size: clamp(60px, 6.4vw, 100px); line-height: 0.9; }
+  .cifras__e { display: block; margin-top: 14px; font-size: 16px; font-weight: 600; color: var(--tinta-2); }
+
+  /* Mosaico */
+  .mosaico { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: 150px; gap: 16px; }
+  .mosaico__item { position: relative; border-radius: var(--r-xl); overflow: hidden; color: #fff; display: flex; align-items: flex-end; grid-row: span 2; }
+  .mosaico__item:nth-child(2), .mosaico__item:nth-child(3) { grid-column: 8 / 13; }
+  .mosaico__item:nth-child(4) { grid-column: 1 / 6; }
+  .mosaico__item:nth-child(5) { grid-column: 6 / 13; }
+  .mosaico__item--grande { grid-column: 1 / 8; grid-row: span 4; }
+  .mosaico__item img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .mosaico__item::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, 0) 40%, rgba(0, 0, 0, 0.72) 100%); }
+  .mosaico__t { position: relative; z-index: 1; width: 100%; padding: 28px; display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; }
+  .mosaico__t .eb { display: block; margin: 0 0 10px; }
+  .mosaico__titulo { display: block; font-size: 32px; line-height: 1; }
+  .mosaico__item--grande .mosaico__t { padding: clamp(24px, 3vw, 40px); }
+  .mosaico__item--grande .mosaico__titulo { font-size: clamp(34px, 3.4vw, 52px); }
+  .mosaico__flecha { flex: 0 0 56px; height: 56px; border-radius: 50%; background: #fff; color: var(--tinta); display: flex; align-items: center; justify-content: center; }
+  @media (max-width: 900px) {
+    .mosaico { grid-template-columns: 1fr; grid-auto-rows: auto; }
+    .mosaico > * { grid-column: auto !important; grid-row: auto !important; min-height: 340px; }
+  }
+
+  .agenda__intro { max-width: 720px; margin-top: 40px; }
+
+  /* Reserva */
+  .reserva { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between; }
+  .reserva .eb { margin-bottom: 10px; }
+  .reserva__t { font-size: clamp(28px, 2.6vw, 40px); line-height: 1.05; }
+  .reserva__pronto { font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 999px; padding: 10px 16px; }
+
+  /* Compromiso */
+  .certs { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 56px; }
+  .certs li { display: inline-flex; align-items: center; gap: 10px; height: 52px; padding: 0 22px; border-radius: 999px; background: #fff; font-weight: 700; }
+  .certs :global(svg) { color: var(--naranja); }
+  .colab__intro { font-size: 15px; font-weight: 600; color: var(--tinta-2); margin-bottom: 20px; }
+  .colab { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 12px; }
+  .colab li { background: #fff; border-radius: var(--r-m); aspect-ratio: 16 / 10; display: flex; align-items: center; justify-content: center; padding: 14px; }
+  .colab img { max-height: 100%; width: auto; object-fit: contain; mix-blend-mode: multiply; }
+
+  /* Redes */
+  .redes { overflow: hidden; }
+  .redes__lead { margin: 20px auto 32px; max-width: 520px; }
+  .redes__filas { display: flex; flex-direction: column; gap: 16px; }
+  .redes__fila { overflow: hidden; }
+  .redes__pista { display: flex; gap: 16px; width: max-content; padding-right: 16px; }
+  .redes__foto { flex: 0 0 auto; border-radius: var(--r-l); overflow: hidden; display: block; }
+  .redes__foto img { width: 100%; height: 100%; object-fit: cover; }
+  .redes__foto--v { width: 300px; height: 400px; }
+  .redes__foto--h { width: 380px; height: 300px; }
+  @media (max-width: 900px) { .redes__foto--v { width: 220px; height: 290px; } .redes__foto--h { width: 260px; height: 200px; } }
+</style>

@@ -1,0 +1,37 @@
+---
+/** Cámara en directo desde la torre (pendiente del servicio de streaming intermedio). */
+import Icono from './Icono.astro';
+import { url } from '../lib/url';
+---
+<section class="sec" aria-labelledby="camara-t">
+  <div class="wrap camara">
+    <div data-r>
+      <p class="eb">Cámara en directo</p>
+      <h2 id="camara-t" class="h2">El puerto, <em>ahora mismo.</em></h2>
+      <p class="lead camara__lead">Imagen en tiempo real desde la torre de control. Encuadre y resolución pensados para no identificar personas ni matrículas.</p>
+      <div class="acciones">
+        <button class="btn btn--oscuro" type="button" data-accion="camara">Ver a pantalla completa</button>
+        <a class="lnk" href={url('camara/')}>Aviso de privacidad</a>
+      </div>
+    </div>
+    <button class="camara__visor" type="button" data-accion="camara" aria-label="Abrir la cámara en directo">
+      <img src={url('img/portada/puerto-marina.jpg')} alt="" loading="lazy" />
+      <span class="camara__en-directo"><span></span>EN DIRECTO · TORRE</span>
+      <span class="camara__play"><Icono n="play" t={28} /></span>
+    </button>
+  </div>
+</section>
+
+<style>
+  .camara { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: clamp(32px, 5vw, 80px); align-items: center; }
+  .camara__lead { margin: 24px 0 32px; }
+  .camara__visor { position: relative; border: 0; padding: 0; border-radius: var(--r-l); overflow: hidden; aspect-ratio: 16 / 10; background: var(--negro); width: 100%; cursor: pointer; }
+  .camara__visor img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s var(--ease); }
+  .camara__visor:hover img { transform: scale(1.04); }
+  .camara__en-directo { position: absolute; left: 20px; top: 20px; display: flex; align-items: center; gap: 8px; background: rgba(0, 0, 0, 0.72); color: #fff; font-size: 12px; font-weight: 700; letter-spacing: 0.16em; padding: 10px 14px; border-radius: 999px; }
+  .camara__en-directo span { width: 8px; height: 8px; border-radius: 50%; background: var(--directo); animation: latido 1.6s infinite; }
+  @keyframes latido { 50% { opacity: 0.3; } }
+  .camara__play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 88px; height: 88px; border-radius: 50%; background: rgba(255, 255, 255, 0.94); color: var(--tinta); display: flex; align-items: center; justify-content: center; transition: transform 0.3s; }
+  .camara__visor:hover .camara__play { transform: translate(-50%, -50%) scale(1.08); }
+  @media (max-width: 900px) { .camara { grid-template-columns: 1fr; } }
+</style>

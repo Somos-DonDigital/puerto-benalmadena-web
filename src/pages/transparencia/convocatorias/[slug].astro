@@ -1,0 +1,20 @@
+---
+/** Página de cada convocatoria: documentos en orden de publicación. */
+import Transparencia from '../../../components/Transparencia.astro';
+import Documentos from '../../../components/Documentos.astro';
+import { convocatorias } from '../../../data/transparencia';
+import { fechaLarga } from '../../../lib/url';
+
+export function getStaticPaths() {
+  return convocatorias.map((c) => ({ params: { slug: c.slug }, props: { c } }));
+}
+const { c } = Astro.props as { c: (typeof convocatorias)[number] };
+---
+<Transparencia
+  slug="convocatorias"
+  titulo={c.puesto}
+  entradilla={`Convocatoria publicada el ${fechaLarga(new Date(c.publicada))}. Documentos del proceso de selección en orden de publicación.`}
+  migasExtra={[{ texto: 'Convocatorias', href: 'transparencia/convocatorias/' }, { texto: c.puesto }]}
+>
+  <Documentos docs={c.documentos} />
+</Transparencia>

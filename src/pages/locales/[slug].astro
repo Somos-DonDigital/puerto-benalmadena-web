@@ -1,0 +1,75 @@
+---
+/** Ficha de establecimiento: foto completa, descripción, datos de contacto, mapa y otros locales. */
+import Pagina from '../../layouts/Pagina.astro';
+import Icono from '../../components/Icono.astro';
+import TarjetaLocal from '../../components/TarjetaLocal.astro';
+import CtaFinal from '../../components/CtaFinal.astro';
+import { locales, categorias, fotoLocal, type Local } from '../../data/locales';
+import { url, comoLlegar } from '../../lib/url';
+
+export function getStaticPaths() {
+  return locales.map((l) => ({ params: { slug: l.slug }, props: { l } }));
+}
+const { l } = Astro.props as { l: Local };
+const c = categorias[l.categoria];
+const otros = locales.filter((x) => x.categoria === l.categoria && x.slug !== l.slug).slice(0, 4);
+const tel = l.telefono ? `tel:+34${l.telefono.replace(/\s/g, '')}` : undefined;
+const zona = `https://www.openstreetmap.org/?mlat=${l.lat}&mlon=${l.lng}#map=19/${l.lat}/${l.lng}`;
+---
+<Pagina
+  titulo={l.nombre}
+  descripcion={l.descripcion}
+  antetitulo={c.nombre}
+  imagen="img/portada/puerto-marina.jpg"
+  migas={[{ texto: c.nombre, href: c.ruta }, { texto: l.nombre }]}
+>
+  <section class="sec">
+    <div class="wrap ficha">
+      <div class="ficha__foto" style={`--img:url('${url(fotoLocal(l))}')`} data-r>
+        <img src={url(fotoLocal(l))} alt={l.nombre} width="266" height="250" />
+      </div>
+      <div class="ficha__t" data-r>
+        <ul class="ficha__etq">{l.etiquetas.map((e) => <li class="pildora">{e}</li>)}</ul>
+        <p class="lead ficha__desc">{l.descripcion}</p>
+        <ul class="ficha__datos">
+          <li><Icono n="pin" /><span>{l.direccion}</span></li>
+          {l.telefono && <li><Icono n="tel" /><a href={tel}><b>{l.telefono}</b></a></li>}
+          {l.web && <li><Icono n="web" /><a class="lnk" href={`https://${l.web}`} target="_blank" rel="noopener">{l.web}</a></li>}
+        </ul>
+        <div class="acciones">
+          {tel && <a class="btn btn--naranja" href={tel}><Icono n="tel" t={18} />Llamar</a>}
+          <a class="btn btn--oscuro" href={comoLlegar(l.lat, l.lng)} target="_blank" rel="noopener">Cómo llegar <Icono n="diagonal" t={18} /></a>
+          <a class="btn btn--linea" href={zona} target="_blank" rel="noopener">Ver en el mapa</a>
+          <button class="btn btn--linea btn--icono btn--l" type="button" data-accion="compartir" data-titulo={l.nombre} aria-label="Compartir"><Icono n="compartir" /></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {otros.length > 0 && (
+    <section class="sec sec--gris" aria-labelledby="otros-t">
+      <div class="wrap">
+        <div class="cabeza" data-r>
+          <div class="cabeza__titulo"><p class="eb">{c.nombre}</p><h2 id="otros-t" class="h2">También <em>en el puerto.</em></h2></div>
+          <a class="btn btn--linea" href={url('directorio/')}>Ver el plano</a>
+        </div>
+        <div class="rejilla rejilla--4">{otros.map((o) => <div data-r><TarjetaLocal l={o} /></div>)}</div>
+        <CtaFinal texto="Contactar con el puerto" />
+      </div>
+    </section>
+  )}
+</Pagina>
+
+<style>
+  .ficha { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
+  /* Foto completa sobre la misma imagen desenfocada: nunca se recorta */
+  .ficha__foto { position: relative; border-radius: var(--r-xl); overflow: hidden; aspect-ratio: 4 / 3.4; background: var(--gris); }
+  .ficha__foto::before { content: ''; position: absolute; inset: -30px; background: var(--img) center / cover; filter: blur(30px); opacity: 0.5; }
+  .ficha__foto img { position: relative; width: 100%; height: 100%; object-fit: contain; }
+  .ficha__etq { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+  .ficha__desc { color: var(--tinta); font-size: clamp(18px, 1.45vw, 21px); }
+  .ficha__datos { list-style: none; margin: 32px 0; border-top: 1px solid var(--linea-suave); }
+  .ficha__datos li { display: flex; gap: 14px; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--linea-suave); }
+  .ficha__datos :global(svg) { flex: 0 0 auto; color: var(--naranja); }
+  @media (max-width: 900px) { .ficha { grid-template-columns: 1fr; } }
+</style>

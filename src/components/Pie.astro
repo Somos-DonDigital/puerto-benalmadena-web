@@ -1,0 +1,137 @@
+---
+/**
+ * Pie de página al estilo El Corte Inglés:
+ * boletín → 4 columnas de enlaces (acordeón en móvil) → dirección y redes →
+ * bloque de marca con el emblema vectorial girando (GSAP) y enlaces legales.
+ */
+import { columnasPie, enlacesLegales, site } from '../data/site';
+import { url, esExterno } from '../lib/url';
+import Icono from './Icono.astro';
+const anio = new Date().getFullYear();
+---
+<footer class="pie sobre-oscuro">
+  <div class="wrap">
+    <form class="pie__boletin" data-boletin novalidate>
+      <div class="pie__boletin-t">
+        <p class="d pie__boletin-titulo">No te pierdas <em>nada del puerto</em></p>
+        <p>Eventos, novedades y avisos a navegantes en tu correo.</p>
+      </div>
+      <div class="pie__boletin-f">
+        <div class="pie__boletin-campos">
+          <label class="pie__email">
+            <span class="sr">Correo electrónico</span>
+            <input type="email" name="email" required placeholder="Tu correo electrónico" autocomplete="email" />
+          </label>
+          <button class="btn btn--blanco" type="submit">Suscribirme</button>
+        </div>
+        <label class="check pie__check">
+          <input type="checkbox" name="privacidad" required />
+          <span>He leído y acepto la <a href={url('politica-de-privacidad/')}>política de privacidad</a></span>
+        </label>
+        <input class="trampa" type="text" name="web" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      </div>
+    </form>
+
+    <!-- Columnas: rejilla en escritorio, acordeones <details> en móvil -->
+    <div class="pie__cols">
+      {columnasPie.map((col) => (
+        <details class="pie__col" open>
+          <summary>{col.titulo}<Icono n="mas" t={18} grosor={2} /></summary>
+          <ul>
+            {col.enlaces.map((e) => (
+              <li><a class="ul" href={url(e.href)} {...(esExterno(e.href) ? { target: '_blank', rel: 'noopener' } : {})}>{e.texto}</a></li>
+            ))}
+          </ul>
+        </details>
+      ))}
+    </div>
+
+    <div class="pie__dir">
+      <address>{site.direccion.linea} · {site.direccion.cp} {site.direccion.localidad}, {site.direccion.provincia}</address>
+      <ul class="pie__redes" aria-label="Redes sociales">
+        {site.redes.map((r) => <li><a class="btn btn--cristal btn--s" href={r.url} target="_blank" rel="noopener">{r.nombre}</a></li>)}
+      </ul>
+    </div>
+  </div>
+
+  <!-- Marca: emblema vectorial cuyo anillo gira -->
+  <div class="pie__marca" data-a="marca">
+    <div class="wrap pie__marca-cont">
+      <svg class="pie__emblema" viewBox="0 0 400 400" role="img" aria-label="Emblema del Puerto Deportivo de Benalmádena">
+        <circle cx="200" cy="200" r="196" fill="#FFFFFF" />
+        <circle cx="200" cy="200" r="190" fill="none" stroke="#111111" stroke-width="2" />
+        <g data-a="anillo">
+          <text font-family="Manrope Variable, Manrope, sans-serif" font-weight="800" font-size="38" fill="#111111">
+            <textPath href="#anillo-texto" textLength="938" lengthAdjust="spacing">PUERTO DEPORTIVO · BENALMÁDENA · </textPath>
+          </text>
+        </g>
+        <circle cx="200" cy="200" r="122" fill="#111111" />
+        <g data-a="velas" fill="#FFFFFF">
+          <path d="M196 98 L196 268 L124 268 Z" />
+          <path d="M206 112 L206 262 L226 262 Z" />
+          <path d="M216 126 L216 256 L236 256 Z" opacity=".92" />
+          <path d="M226 140 L226 250 L244 250 Z" opacity=".84" />
+        </g>
+        <path d="M86 272 H314" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" />
+        <path d="M112 290 Q132 282 152 290 T192 290 T232 290 T272 290 T300 290" stroke="#FFB59A" stroke-width="3" fill="none" stroke-linecap="round" />
+      </svg>
+      <div class="pie__marca-t">
+        <p class="eb">{site.lema}</p>
+        <p class="d pie__l1">Puerto Deportivo</p>
+        <p class="d pie__l2"><em>de Benalmádena</em></p>
+        <div class="pie__legal">
+          <nav aria-label="Legal">
+            {enlacesLegales.map((e) => <a class="ul" href={url(e.href)}>{e.texto}</a>)}
+          </nav>
+          <span>© {anio} {site.razonSocial} · CIF {site.cif}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .pie { background: var(--negro); color: var(--tinta-clara); }
+  .pie__boletin { display: flex; flex-wrap: wrap; gap: 28px 64px; align-items: center; justify-content: space-between; padding: clamp(56px, 6vw, 88px) 0 clamp(40px, 4vw, 56px); border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+  .pie__boletin-t { flex: 1 1 360px; font-size: 15px; }
+  .pie__boletin-titulo { color: #fff; font-size: clamp(32px, 3vw, 44px); line-height: 1.05; margin-bottom: 10px; }
+  .pie__boletin-f { flex: 1 1 460px; display: flex; flex-direction: column; gap: 14px; }
+  .pie__boletin-campos { display: flex; gap: 10px; flex-wrap: wrap; }
+  .pie__email { flex: 1 1 240px; }
+  .pie__email input { width: 100%; height: 56px; background: transparent; border: 1px solid rgba(255, 255, 255, 0.28); color: #fff; border-radius: 999px; padding: 0 24px; font: 500 15px var(--f-texto); }
+  .pie__email input::placeholder { color: rgba(255, 255, 255, 0.55); }
+  .pie__email input:focus { outline: none; border-color: #fff; }
+  .pie__check { font-size: 13px; }
+  .pie__check a { color: #fff; }
+
+  .pie__cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px; padding: 56px 0; font-size: 15px; }
+  .pie__col summary { list-style: none; color: #fff; font-weight: 700; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; margin-bottom: 22px; pointer-events: none; display: flex; justify-content: space-between; align-items: center; }
+  .pie__col summary::-webkit-details-marker { display: none; }
+  .pie__col summary :global(svg) { display: none; }
+  .pie__col ul { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+
+  .pie__dir { display: flex; flex-wrap: wrap; gap: 24px 40px; justify-content: space-between; align-items: center; padding: 28px 0; border-top: 1px solid rgba(255, 255, 255, 0.1); font-size: 14px; }
+  .pie__dir address { font-style: normal; line-height: 1.6; }
+  .pie__redes { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+  .pie__redes .btn { border-color: rgba(255, 255, 255, 0.22); }
+
+  .pie__marca { border-top: 1px solid rgba(255, 255, 255, 0.1); overflow: hidden; }
+  .pie__marca-cont { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); align-items: center; padding-block: clamp(48px, 6vw, 96px); }
+  .pie__emblema { width: clamp(220px, 27vw, 400px); height: auto; justify-self: center; }
+  .pie__marca-t { color: #fff; min-width: 0; }
+  .pie__l1 { font-size: clamp(44px, 6.4vw, 104px); line-height: 0.95; }
+  .pie__l2 { font-size: clamp(52px, 8.2vw, 132px); line-height: 1; padding-bottom: 0.08em; }
+  .pie__legal { display: flex; flex-wrap: wrap; gap: 14px 28px; margin-top: 28px; font-size: 13px; color: var(--tinta-clara); }
+  .pie__legal nav { display: flex; flex-wrap: wrap; gap: 10px 22px; }
+
+  @media (max-width: 900px) {
+    .pie__cols { grid-template-columns: 1fr; gap: 0; padding: 16px 0; }
+    .pie__col { border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+    .pie__col summary { pointer-events: auto; cursor: pointer; margin: 0; padding: 20px 0; font-size: 16px; letter-spacing: 0; text-transform: none; }
+    .pie__col summary :global(svg) { display: block; transition: transform 0.3s; }
+    .pie__col[open] summary :global(svg) { transform: rotate(45deg); }
+    .pie__col ul { padding-bottom: 22px; }
+    .pie__marca-cont { grid-template-columns: 1fr; text-align: center; }
+    .pie__legal, .pie__legal nav { justify-content: center; }
+  }
+</style>

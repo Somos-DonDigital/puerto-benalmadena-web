@@ -1,0 +1,28 @@
+---
+/** Tarjeta de establecimiento. La foto se muestra completa (sin recorte). */
+import type { Local } from '../data/locales';
+import { categorias, fotoLocal } from '../data/locales';
+import { url } from '../lib/url';
+interface Props { l: Local }
+const { l } = Astro.props;
+const c = categorias[l.categoria];
+---
+<a class="local zoom" href={url(`locales/${l.slug}/`)} data-cat={l.categoria} data-texto={`${l.nombre} ${l.etiquetas.join(' ')}`.toLowerCase()}>
+  <span class="local__foto"><img src={url(fotoLocal(l))} alt="" loading="lazy" width="266" height="250" /></span>
+  <span class="local__cuerpo">
+    <span class="local__cat"><span class="punto" style={`background:${c.color}`}></span>{c.nombre}</span>
+    <span class="local__nombre">{l.nombre}</span>
+    <span class="local__dir">{l.direccion}</span>
+  </span>
+</a>
+
+<style>
+  .local { display: flex; flex-direction: column; background: #fff; border-radius: var(--r-l); overflow: hidden; height: 100%; border: 1px solid var(--linea-suave); transition: border-color 0.3s, transform 0.3s; }
+  .local:hover { border-color: var(--tinta); transform: translateY(-3px); }
+  .local__foto { aspect-ratio: 266 / 250; background: var(--gris); overflow: hidden; }
+  .local__foto img { width: 100%; height: 100%; object-fit: contain; }
+  .local__cuerpo { padding: 18px 20px 22px; display: flex; flex-direction: column; gap: 6px; }
+  .local__cat { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--tinta-2); }
+  .local__nombre { font-family: var(--f-titulo); font-size: 26px; line-height: 1.05; }
+  .local__dir { font-size: 14px; color: var(--tinta-2); line-height: 1.45; }
+</style>

@@ -1,0 +1,38 @@
+---
+/** Cámara en directo: visor, aviso de privacidad y notas técnicas (pliego). */
+import Pagina from '../../layouts/Pagina.astro';
+import Icono from '../../components/Icono.astro';
+import { url } from '../../lib/url';
+---
+<Pagina
+  titulo="Cámara en directo"
+  tituloHtml="El puerto, <em>ahora mismo.</em>"
+  antetitulo="Cámara en directo"
+  entradilla="Imagen en tiempo real desde la torre de control del Puerto Deportivo de Benalmádena."
+  imagen="img/portada/puerto-marina.jpg"
+>
+  <section class="sec">
+    <div class="wrap">
+      <div class="visor" data-r>
+        <img src={url('img/portada/puerto-marina.jpg')} alt="Imagen de respaldo: dársena de Puerto Marina" />
+        <span class="visor__estado"><span></span>SEÑAL PENDIENTE DE CONECTAR</span>
+      </div>
+      <div class="rejilla rejilla--3 notas">
+        <div class="caja" data-r><Icono n="usuario" t={26} /><h2 class="h3">Privacidad</h2><p>El encuadre y la resolución están pensados para que no se pueda identificar a personas ni matrículas. No se graban ni se conservan imágenes en esta web.</p></div>
+        <div class="caja" data-r><Icono n="web" t={26} /><h2 class="h3">Emisión segura</h2><p>La señal se sirve a través de un servicio de streaming intermedio, con HTTPS, para no exponer la cámara directamente a Internet.</p></div>
+        <div class="caja" data-r><Icono n="reloj" t={26} /><h2 class="h3">Imagen de respaldo</h2><p>Si la cámara no está disponible, se muestra automáticamente una imagen fija del puerto.</p></div>
+      </div>
+    </div>
+  </section>
+</Pagina>
+
+<style>
+  .visor { position: relative; border-radius: var(--r-xl); overflow: hidden; aspect-ratio: 16 / 9; background: var(--negro); }
+  .visor img { width: 100%; height: 100%; object-fit: cover; }
+  .visor__estado { position: absolute; left: 20px; top: 20px; display: flex; align-items: center; gap: 8px; background: rgba(0, 0, 0, 0.72); color: #fff; font-size: 12px; font-weight: 700; letter-spacing: 0.16em; padding: 10px 14px; border-radius: 999px; }
+  .visor__estado span { width: 8px; height: 8px; border-radius: 50%; background: var(--coral); }
+  .notas { margin-top: 16px; }
+  .notas .caja { display: flex; flex-direction: column; gap: 14px; }
+  .notas :global(svg) { color: var(--naranja); }
+  .notas p { color: var(--tinta-2); font-size: 15px; line-height: 1.6; }
+</style>

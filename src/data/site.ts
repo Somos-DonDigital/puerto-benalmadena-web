@@ -1,0 +1,118 @@
+/**
+ * Datos generales del Puerto Deportivo de Benalmádena.
+ *
+ * Fuente: web actual (puertobenalmadena.trabajando.online), páginas de
+ * Contacto, Aviso legal y pie de página. Cuando se conecte el CMS (Payload),
+ * este archivo se sustituye por la colección «Ajustes del sitio».
+ */
+
+export const site = {
+  nombre: 'Puerto Deportivo de Benalmádena',
+  razonSocial: 'Puerto Deportivo de Benalmádena, S.A.',
+  cif: 'A-29791605',
+  lema: 'Donde el mar lo une todo.',
+  direccion: {
+    linea: 'Edificio Capitanía, Av. Juan Sebastián Elcano, s/n',
+    cp: '29630',
+    localidad: 'Benalmádena',
+    provincia: 'Málaga',
+  },
+  telefono: '+34 952 577 022',
+  telefonoHref: 'tel:+34952577022',
+  email: 'info@puertobenalmadena.es',
+  /** Coordenadas de Capitanía (enlace «Ruta en Apple Maps» de la web actual). */
+  coordenadas: { lat: 36.594139, lng: -4.512456 },
+  rutas: {
+    google: 'https://maps.app.goo.gl/wcSWNpzrx7njJCa36',
+    apple:
+      'https://maps.apple.com/place?address=Av.%20Juan%20Sebastian%20Elcano,%20s/n,%2029630%20Benalm%C3%A1dena,%20M%C3%A1laga,%20Espa%C3%B1a&coordinate=36.594139,-4.512456&name=Puerto%20Deportivo%20De%20Benalm%C3%A1dena',
+  },
+  redes: [
+    { nombre: 'Instagram', url: 'https://www.instagram.com/puertobenalmadena/' },
+    { nombre: 'TikTok', url: 'https://www.tiktok.com/@puertobenalmadena' },
+    { nombre: 'Facebook', url: 'https://www.facebook.com/PDBenalmadena/' },
+    { nombre: 'LinkedIn', url: 'https://www.linkedin.com/company/puerto-deportivo-de-benalm%C3%A1dena/' },
+    { nombre: 'X', url: 'https://x.com/pdbenalmadena' },
+  ],
+  /** Canal de denuncias externo (Ley 2/2023), enlazado desde Transparencia. */
+  canalDenuncias: 'https://canaldenuncia.datagestion.net/puertodeportivobenalmadena',
+  windy: 'https://www.windy.com/36.599/-4.512?36.525,-4.512,11',
+  /** Cifras de la portada de la web actual. «barcosAno» pendiente de verificar con el puerto. */
+  cifras: [
+    { valor: 1145, etiqueta: 'amarres' },
+    { valor: 88145, etiqueta: 'barcos al año' },
+    { valor: 9234, etiqueta: 'm² de superficie comercial' },
+  ],
+  certificados: ['Bandera Azul', 'ISO 9001', 'ISO 14001', 'ISO 45001'],
+} as const;
+
+/** Menú principal. Las rutas son relativas a la base del sitio (ver `url()`). */
+export const menuPrincipal = [
+  { texto: 'Servicios', href: 'servicios/' },
+  { texto: 'Tarifas', href: 'tarifas/' },
+  { texto: 'Restauración', href: 'restauracion/' },
+  { texto: 'Tiendas', href: 'tiendas/' },
+  { texto: 'Eventos y noticias', href: 'eventos-y-noticias/' },
+  { texto: 'Contacto', href: 'contacto/' },
+];
+
+/** Accesos de la barra institucional superior. */
+export const menuInstitucional = [
+  { texto: 'Portal de Transparencia', href: 'transparencia/' },
+  { texto: 'Contratación', href: 'transparencia/contratacion/' },
+  { texto: 'Convocatorias', href: 'transparencia/convocatorias/' },
+  { texto: 'Canal de denuncias', href: site.canalDenuncias, externo: true },
+];
+
+/** Columnas del pie de página. */
+export const columnasPie = [
+  {
+    titulo: 'Navegantes',
+    enlaces: [
+      { texto: 'Gestión de amarres', href: 'servicios/#amarres' },
+      { texto: 'Tarifas 2026', href: 'tarifas/' },
+      { texto: 'Solicitud de puerto base', href: 'solicitud-de-puerto-base/' },
+      { texto: 'Lista de espera de amarres', href: 'transparencia/amarres/' },
+      { texto: 'Servicios en varadero', href: 'servicios/#varadero' },
+      { texto: 'Chárter náutico', href: 'servicios/#charter' },
+    ],
+  },
+  {
+    titulo: 'Disfruta el puerto',
+    enlaces: [
+      { texto: 'Restauración', href: 'restauracion/' },
+      { texto: 'Tiendas', href: 'tiendas/' },
+      { texto: 'Plano del puerto', href: 'directorio/' },
+      { texto: 'Eventos y noticias', href: 'eventos-y-noticias/' },
+      { texto: 'Cámara en directo', href: 'camara/' },
+    ],
+  },
+  {
+    titulo: 'Portal de Transparencia',
+    enlaces: [
+      { texto: 'Organigrama', href: 'transparencia/organigrama/' },
+      { texto: 'Contratación', href: 'transparencia/contratacion/' },
+      { texto: 'Presupuestos', href: 'transparencia/presupuestos/' },
+      { texto: 'Convocatorias', href: 'transparencia/convocatorias/' },
+      { texto: 'Documentación', href: 'transparencia/documentacion/' },
+      { texto: 'Regulación chárter', href: 'transparencia/regulacion-charter/' },
+    ],
+  },
+  {
+    titulo: 'Contacto',
+    enlaces: [
+      { texto: 'Formulario de contacto', href: 'contacto/' },
+      { texto: 'Cómo llegar', href: 'contacto/#como-llegar' },
+      { texto: 'info@puertobenalmadena.es', href: 'mailto:info@puertobenalmadena.es' },
+      { texto: '+34 952 577 022', href: 'tel:+34952577022' },
+    ],
+  },
+];
+
+export const enlacesLegales = [
+  { texto: 'Aviso legal', href: 'aviso-legal/' },
+  { texto: 'Política de privacidad', href: 'politica-de-privacidad/' },
+  { texto: 'Política de cookies', href: 'politica-de-cookies/' },
+  { texto: 'Declaración de accesibilidad', href: 'accesibilidad/' },
+  { texto: 'Créditos', href: 'creditos/' },
+];

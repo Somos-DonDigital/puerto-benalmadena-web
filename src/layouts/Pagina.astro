@@ -1,0 +1,34 @@
+---
+/**
+ * Plantilla de página interior: Base + cabecera de página con imagen.
+ * Las props de la cabecera se pasan tal cual a CabezaPagina.
+ */
+import Base from './Base.astro';
+import CabezaPagina from '../components/CabezaPagina.astro';
+
+interface Props {
+  titulo: string;            // <title> (texto plano)
+  tituloHtml?: string;       // título visible, admite <em>
+  descripcion?: string;
+  antetitulo?: string;
+  entradilla?: string;
+  imagen?: string;
+  encuadre?: string;
+  migas?: { texto: string; href?: string }[];
+  alternativa?: string;
+}
+const p = Astro.props;
+---
+<Base titulo={p.titulo} descripcion={p.descripcion ?? p.entradilla} imagen={p.imagen} alternativa={p.alternativa}>
+  <CabezaPagina
+    titulo={p.tituloHtml ?? p.titulo}
+    antetitulo={p.antetitulo}
+    entradilla={p.entradilla}
+    imagen={p.imagen}
+    encuadre={p.encuadre}
+    migas={p.migas ?? [{ texto: p.titulo }]}
+  >
+    <slot name="cabeza" />
+  </CabezaPagina>
+  <slot />
+</Base>

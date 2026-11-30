@@ -1,0 +1,54 @@
+---
+/** Bloque de atención al cliente: tarjeta con foto (petición) + vías de contacto. */
+import Icono from './Icono.astro';
+import { site } from '../data/site';
+import { url } from '../lib/url';
+---
+<section class="sec" aria-labelledby="atencion-t">
+  <div class="wrap atencion">
+    <div class="atencion__foto sobre-oscuro" data-r>
+      <img src={url('img/portada/atardecer.jpg')} alt="" loading="lazy" />
+      <div class="atencion__t">
+        <p class="eb eb--blanco">Atención al cliente</p>
+        <h2 id="atencion-t" class="h2">¿En qué podemos <em>ayudarte?</em></h2>
+        <p>Solicitudes, consultas, quejas y sugerencias. Recibirás un acuse con número de referencia y tu petición llegará al departamento que corresponde.</p>
+        <div class="acciones">
+          <button class="btn btn--blanco" type="button" data-accion="peticion">Abrir una petición <Icono n="flecha" t={18} grosor={2} /></button>
+          <button class="btn btn--cristal" type="button" data-accion="consultar">Consultar mi petición</button>
+        </div>
+      </div>
+    </div>
+    <div class="atencion__vias">
+      <p class="eb atencion__eb">Otras formas de contacto</p>
+      <a class="fila-contacto" href={site.telefonoHref} data-r>
+        <span class="fila-contacto__icono"><Icono n="tel" t={22} /></span>
+        <span class="fila-contacto__texto"><span class="fila-contacto__etq">Llámanos</span><span class="fila-contacto__valor atencion__tel">952 577 022</span></span>
+        <Icono n="diagonal" />
+      </a>
+      <a class="fila-contacto" href={`mailto:${site.email}`} data-r>
+        <span class="fila-contacto__icono"><Icono n="mail" t={22} /></span>
+        <span class="fila-contacto__texto"><span class="fila-contacto__etq">Escríbenos</span><span class="fila-contacto__valor">{site.email}</span></span>
+        <Icono n="diagonal" />
+      </a>
+      <a class="fila-contacto" href={url('contacto/#como-llegar')} data-r>
+        <span class="fila-contacto__icono"><Icono n="pin" t={22} /></span>
+        <span class="fila-contacto__texto"><span class="fila-contacto__etq">Visítanos</span><span class="fila-contacto__valor atencion__dir">Edificio Capitanía · Av. Juan Sebastián Elcano, s/n</span></span>
+        <Icono n="diagonal" />
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .atencion { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 16px; align-items: stretch; }
+  .atencion__foto { position: relative; overflow: hidden; border-radius: var(--r-xl); color: #fff; min-height: 540px; display: flex; flex-direction: column; justify-content: flex-end; padding: clamp(28px, 4vw, 56px); }
+  .atencion__foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 80%; }
+  .atencion__foto::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, 0.05) 0%, rgba(0, 0, 0, 0.25) 40%, rgba(0, 0, 0, 0.8) 100%); }
+  .atencion__t { position: relative; z-index: 1; max-width: 560px; }
+  .atencion__t > p:not(.eb) { margin: 20px 0 32px; font-size: 17px; line-height: 1.65; opacity: 0.9; }
+  .atencion__vias { display: flex; flex-direction: column; gap: 12px; justify-content: center; }
+  .atencion__eb { color: var(--tinta-2); margin: 0 0 4px 4px; }
+  .atencion__tel { font-size: 26px; }
+  .atencion__dir { font-size: 16px; }
+  @media (max-width: 900px) { .atencion { grid-template-columns: 1fr; } .atencion__foto { min-height: 480px; } }
+</style>

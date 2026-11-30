@@ -1,0 +1,103 @@
+---
+/**
+ * Plantilla base de todas las páginas.
+ * - Metadatos SEO y Open Graph, canonical y alternativas de idioma.
+ * - noindex mientras sea versión de trabajo (STAGING ≠ 'false').
+ * - Tipografías alojadas en el propio sitio (sin Google Fonts: privacidad).
+ * - Cabecera, pie, aviso de cookies y scripts comunes.
+ */
+import '@fontsource/instrument-serif/400.css';
+import '@fontsource/instrument-serif/400-italic.css';
+import '@fontsource-variable/manrope';
+import '../styles/global.css';
+import EmblemaDefs from '../components/EmblemaDefs.astro';
+import Cabecera from '../components/Cabecera.astro';
+import Pie from '../components/Pie.astro';
+import { url } from '../lib/url';
+import { site } from '../data/site';
+
+interface Props {
+  titulo: string;
+  descripcion?: string;
+  imagen?: string;
+  idioma?: 'es' | 'en';
+  /** Ruta de la misma página en el otro idioma (si existe). */
+  alternativa?: string;
+}
+const {
+  titulo,
+  descripcion = 'Puerto Deportivo de Benalmádena: amarres, servicios náuticos, restauración, tiendas y eventos frente al Mediterráneo, en la Costa del Sol.',
+  imagen = 'img/portada/atardecer.jpg',
+  idioma = 'es',
+  alternativa,
+} = Astro.props;
+const tituloCompleto = titulo === site.nombre ? `${site.nombre} · ${site.lema}` : `${titulo} · ${site.nombre}`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImagen = new URL(url(imagen), Astro.site);
+const staging = import.meta.env.STAGING !== 'false';
+---
+<!doctype html>
+<html lang={idioma}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{tituloCompleto}</title>
+    <meta name="description" content={descripcion} />
+    {staging && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="canonical" href={canonical} />
+    {alternativa && <link rel="alternate" hreflang={idioma === 'es' ? 'en' : 'es'} href={new URL(alternativa, Astro.site)} />}
+    <meta name="theme-color" content="#111111" />
+    <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.nombre} />
+    <meta property="og:title" content={tituloCompleto} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:image" content={ogImagen} />
+    <meta property="og:locale" content={idioma === 'es' ? 'es_ES' : 'en_GB'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://basemaps.cartocdn.com" crossorigin />
+    <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'Marina',
+      name: site.nombre,
+      legalName: site.razonSocial,
+      telephone: site.telefono,
+      email: site.email,
+      address: { '@type': 'PostalAddress', streetAddress: site.direccion.linea, postalCode: site.direccion.cp, addressLocality: site.direccion.localidad, addressRegion: site.direccion.provincia, addressCountry: 'ES' },
+      geo: { '@type': 'GeoCoordinates', latitude: site.coordenadas.lat, longitude: site.coordenadas.lng },
+      sameAs: site.redes.map((r) => r.url),
+    })} />
+  </head>
+  <body>
+    <a class="saltar" href="#contenido">{idioma === 'es' ? 'Saltar al contenido' : 'Skip to content'}</a>
+    <EmblemaDefs />
+    <Cabecera idioma={idioma} alternativa={alternativa} />
+    <main id="contenido" tabindex="-1">
+      <slot />
+    </main>
+    <Pie />
+
+    <!-- Aviso de cookies: primera capa. Solo se guarda la elección. -->
+    <div id="cookies" class="cookies" role="dialog" aria-label="Aviso de cookies" hidden>
+      <p><b>Tu privacidad, primero.</b> Esta web solo usa el almacenamiento imprescindible para funcionar y recordar esta elección. No instalamos cookies publicitarias. <a href={url('politica-de-cookies/')}>Más información</a></p>
+      <div class="acciones">
+        <button class="btn btn--linea btn--s" type="button" data-cookies="rechazar">Rechazar opcionales</button>
+        <button class="btn btn--oscuro btn--s" type="button" data-cookies="aceptar">Aceptar</button>
+      </div>
+    </div>
+
+    <script>
+      import { iniciarUI } from '../scripts/ui';
+      import { iniciarAnimaciones } from '../scripts/animaciones';
+      iniciarUI();
+      iniciarAnimaciones();
+    </script>
+
+    <style>
+      .cookies { position: fixed; left: 20px; bottom: 20px; z-index: 55; max-width: 440px; background: #fff; color: var(--tinta); border-radius: var(--r-m); padding: 22px 24px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25); font-size: 14px; line-height: 1.55; display: flex; flex-direction: column; gap: 16px; }
+      .cookies[hidden] { display: none; }
+      .cookies a { font-weight: 700; border-bottom: 1px solid currentColor; }
+      @media (max-width: 520px) { .cookies { left: 12px; right: 12px; bottom: 12px; } }
+    </style>
+  </body>
+</html>

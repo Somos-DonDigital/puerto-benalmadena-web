@@ -1,0 +1,53 @@
+/**
+ * Colecciones de contenido (Markdown).
+ *
+ * - novedades: eventos y noticias. El bloque `cartel` define cómo se ve la
+ *   tarjeta tipo cartel (color de fondo, tinta, forma de la máscara de imagen).
+ * - legal: textos legales y declaración de accesibilidad. `avisos` son notas
+ *   internas para revisión; se muestran en la versión de trabajo y se eliminan
+ *   antes de publicar.
+ *
+ * En el CMS (Payload) estas colecciones tendrán exactamente estos campos.
+ */
+import { defineCollection, z } from 'astro:content';
+import { glob } from 'astro/loaders';
+
+/** Formas de máscara para la imagen de los carteles. */
+export const FORMAS = ['arco', 'arco-invertido', 'hoja', 'circulo', 'redondeado', 'pildora'] as const;
+
+const novedades = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/novedades' }),
+  schema: z.object({
+    titulo: z.string(),
+    tituloCorto: z.string(),
+    fecha: z.coerce.date(),
+    tipo: z.enum(['evento', 'noticia']),
+    resumen: z.string(),
+    /** Fecha del evento en texto libre, tal y como la publica el puerto. */
+    cuando: z.string().optional(),
+    lugar: z.string().optional(),
+    inscripcion: z.string().url().optional(),
+    /** Nota editorial interna (datos por confirmar, correcciones hechas). */
+    nota: z.string().optional(),
+    imagen: z.string(),
+    alt: z.string(),
+    cartel: z.object({
+      linea: z.string(),
+      fondo: z.string(),
+      tinta: z.string(),
+      forma: z.enum(FORMAS),
+      encuadre: z.string().default('50% 50%'),
+    }),
+  }),
+});
+
+const legal = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/legal' }),
+  schema: z.object({
+    titulo: z.string(),
+    actualizado: z.coerce.date(),
+    avisos: z.array(z.string()).default([]),
+  }),
+});
+
+export const collections = { novedades, legal };

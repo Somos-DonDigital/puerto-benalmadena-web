@@ -1,0 +1,42 @@
+---
+/**
+ * Página de directorio reutilizable (/directorio/, /restauracion/, /tiendas/):
+ * plano interactivo + rejilla de fichas de la categoría.
+ */
+import Pagina from '../layouts/Pagina.astro';
+import Plano from './Plano.astro';
+import TarjetaLocal from './TarjetaLocal.astro';
+import CtaFinal from './CtaFinal.astro';
+import { locales, type Categoria } from '../data/locales';
+
+interface Props { titulo: string; tituloHtml: string; antetitulo: string; entradilla: string; imagen: string; cat?: Categoria; categorias?: Categoria[] }
+const { titulo, tituloHtml, antetitulo, entradilla, imagen, cat, categorias } = Astro.props;
+const lista = categorias ? locales.filter((l) => categorias.includes(l.categoria)) : locales;
+---
+<Pagina titulo={titulo} tituloHtml={tituloHtml} antetitulo={antetitulo} entradilla={entradilla} imagen={imagen}>
+  <section class="sec" aria-label="Plano del puerto">
+    <div class="wrap"><Plano cat={cat ?? 'todos'} /></div>
+  </section>
+  <section class="sec sec--gris" aria-labelledby="fichas-t">
+    <div class="wrap">
+      <div class="cabeza" data-r>
+        <div class="cabeza__titulo"><p class="eb">{lista.length} establecimientos</p><h2 id="fichas-t" class="h2">Todas <em>las fichas.</em></h2></div>
+      </div>
+      <div class="rejilla rejilla--4">
+        {lista.map((l) => <div data-r><TarjetaLocal l={l} /></div>)}
+      </div>
+      <div class="caja directorio__alta" data-r>
+        <div>
+          <p class="eb">¿Tienes un local en el puerto?</p>
+          <p class="d directorio__alta-t">Propón cambios en tu ficha: <em>el puerto los revisa y los publica.</em></p>
+        </div>
+      </div>
+      <CtaFinal texto="Proponer un cambio" accion="peticion" />
+    </div>
+  </section>
+</Pagina>
+
+<style>
+  .directorio__alta { margin-top: 32px; }
+  .directorio__alta-t { font-size: clamp(26px, 2.4vw, 36px); line-height: 1.1; }
+</style>

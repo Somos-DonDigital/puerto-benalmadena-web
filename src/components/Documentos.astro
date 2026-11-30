@@ -1,0 +1,30 @@
+---
+/** Lista de documentos descargables o enlaces (Portal de Transparencia). */
+import Icono from './Icono.astro';
+import type { Documento } from '../data/transparencia';
+interface Props { docs: Documento[]; titulo?: string }
+const { docs, titulo } = Astro.props;
+---
+{titulo && <h2 class="h3 docs-titulo">{titulo}</h2>}
+<ul class="docs">
+  {docs.map((d) => {
+    const externo = d.formato === 'Enlace externo';
+    return (
+      <li>
+        <a class="doc" href={d.url} target="_blank" rel="noopener">
+          <span class="doc__icono"><Icono n={externo ? 'externo' : 'doc'} /></span>
+          <span class="doc__texto">
+            <span class="doc__titulo">{d.titulo}</span>
+            <span class="doc__meta">{d.formato}{externo ? '' : ' · se abre en una pestaña nueva'}</span>
+          </span>
+          <Icono class="doc__flecha" n={externo ? 'diagonal' : 'descarga'} />
+        </a>
+      </li>
+    );
+  })}
+</ul>
+
+<style>
+  .docs-titulo { margin: 0 0 20px; }
+  .docs + .docs-titulo { margin-top: 56px; }
+</style>

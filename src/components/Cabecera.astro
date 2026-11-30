@@ -1,0 +1,126 @@
+---
+/**
+ * Cabecera del sitio.
+ *  - Barra institucional (Transparencia, Contratación, Convocatorias, Canal de denuncias, idioma).
+ *  - Cabecera transparente sobre el hero/cabecera de página; al hacer scroll
+ *    se fija arriba en blanco (clase .cab--fija, la pone src/scripts/ui.ts).
+ *  - Menú a pantalla completa (diálogo accesible: Esc, foco atrapado).
+ */
+import Logo from './Logo.astro';
+import Icono from './Icono.astro';
+import { menuPrincipal, menuInstitucional, site } from '../data/site';
+import { url, esExterno } from '../lib/url';
+
+interface Props { idioma?: 'es' | 'en'; alternativa?: string }
+const { idioma = 'es', alternativa } = Astro.props;
+const actual = Astro.url.pathname;
+/** Etiquetas en inglés. Mientras no haya traducción completa, enlazan a las páginas en español. */
+const EN: Record<string, string> = { Servicios: 'Services', Tarifas: 'Rates', 'Restauración': 'Restaurants', Tiendas: 'Shops', 'Eventos y noticias': 'Events & news', Contacto: 'Contact' };
+const menu = idioma === 'en' ? menuPrincipal.map((m) => ({ ...m, texto: EN[m.texto] ?? m.texto })) : menuPrincipal;
+const activo = (href: string) => actual.startsWith(url(href));
+const enlaceEN = alternativa ?? url('en/');
+const enlaceES = alternativa ?? url();
+---
+<div class="inst solo-escritorio">
+  <div class="wrap inst__cont">
+    <nav aria-label="Información pública" class="inst__nav">
+      {menuInstitucional.map((m) => (
+        <a class="ul" href={url(m.href)} {...(esExterno(m.href) ? { target: '_blank', rel: 'noopener' } : {})}>{m.texto}</a>
+      ))}
+    </nav>
+    <div class="inst__der num">
+      <span>36°35′ N · 4°31′ O</span>
+      <span class="idioma">
+        {idioma === 'es' ? <b aria-current="true">ES</b> : <a class="ul" href={enlaceES} hreflang="es" lang="es">ES</a>}
+        <span aria-hidden="true">/</span>
+        {idioma === 'en' ? <b aria-current="true">EN</b> : <a class="ul" href={enlaceEN} hreflang="en" lang="en">EN</a>}
+      </span>
+    </div>
+  </div>
+</div>
+
+<header class="cab" data-cab>
+  <div class="wrap cab__cont">
+    <Logo />
+    <nav class="cab__nav" aria-label="Principal">
+      {menu.map((m) => (
+        <a class="ul" href={url(m.href)} aria-current={activo(m.href) ? 'page' : undefined}>{m.texto}</a>
+      ))}
+    </nav>
+    <div class="cab__acc">
+      <a class="btn btn--blanco btn--s cab__reservar" href={url('tarifas/#reserva')}>{idioma === 'en' ? 'Book a berth' : 'Reservar amarre'}</a>
+      <button class="btn btn--cristal btn--s btn--icono cab__menu" type="button" data-menu-abrir aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
+        <Icono n="menu" />
+      </button>
+    </div>
+  </div>
+</header>
+
+<div id="menu" class="menu" role="dialog" aria-modal="true" aria-label="Menú" hidden>
+  <div class="wrap menu__cab">
+    <Logo />
+    <button class="btn btn--cristal btn--s btn--icono" type="button" data-menu-cerrar aria-label="Cerrar menú"><Icono n="cerrar" /></button>
+  </div>
+  <div class="wrap menu__cuerpo">
+    <nav aria-label="Menú principal" class="menu__principal d">
+      <a class="ul" href={url(idioma === 'en' ? 'en/' : '')}>{idioma === 'en' ? 'Home' : 'Inicio'}</a>
+      {menu.map((m) => <a class="ul" href={url(m.href)}>{m.texto}</a>)}
+      <a class="ul" href={url('directorio/')}>Plano del puerto</a>
+    </nav>
+    <div class="menu__lateral">
+      <p class="eb eb--coral">Información pública</p>
+      <a class="ul" href={url('transparencia/')}>Portal de Transparencia</a>
+      <a class="ul" href={url('transparencia/contratacion/')}>Perfil del contratante</a>
+      <a class="ul" href={url('transparencia/convocatorias/')}>Empleo y convocatorias</a>
+      <a class="ul" href={site.canalDenuncias} target="_blank" rel="noopener">Canal de denuncias</a>
+      <p class="eb eb--coral menu__eb2">Atención</p>
+      <a class="ul" href={site.telefonoHref}>{site.telefono}</a>
+      <a class="ul" href={`mailto:${site.email}`}>{site.email}</a>
+      <a class="btn btn--naranja menu__btn" href={url('tarifas/#reserva')}>Reservar amarre</a>
+      <span class="idioma menu__idioma">
+        {idioma === 'es' ? <b>ES</b> : <a href={enlaceES} hreflang="es">ES</a>}
+        <span aria-hidden="true">/</span>
+        {idioma === 'en' ? <b>EN</b> : <a href={enlaceEN} hreflang="en">EN</a>}
+      </span>
+    </div>
+  </div>
+</div>
+
+<style>
+  .inst { background: var(--negro); color: #d2d2d7; font-size: 13px; font-weight: 500; position: relative; z-index: 31; }
+  .inst__cont { display: flex; justify-content: space-between; align-items: center; gap: 24px; height: 42px; }
+  .inst__nav { display: flex; gap: 28px; }
+  .inst__der { display: flex; gap: 24px; letter-spacing: 0.06em; font-size: 12px; }
+  .idioma { display: inline-flex; gap: 6px; }
+  .idioma b { color: #fff; }
+  .idioma span { opacity: 0.4; }
+
+  /* Cabecera: transparente sobre la imagen; .cab--fija al hacer scroll */
+  .cab { position: absolute; top: 42px; left: 0; right: 0; z-index: 30; color: #fff; }
+  .cab__cont { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 96px; transition: height 0.4s var(--ease); }
+  .cab__nav { display: flex; gap: clamp(20px, 2.2vw, 34px); font-size: 15px; font-weight: 600; }
+  .cab__nav a[aria-current='page'] { box-shadow: inset 0 -2px 0 var(--naranja); padding-bottom: 4px; }
+  .cab__acc { display: flex; align-items: center; gap: 10px; }
+
+  :global(.cab.cab--fija) { position: fixed; top: 0; background: rgba(255, 255, 255, 0.94); backdrop-filter: saturate(180%) blur(18px); -webkit-backdrop-filter: saturate(180%) blur(18px); color: var(--tinta); box-shadow: 0 1px 0 var(--linea-suave); animation: bajar 0.45s var(--ease); }
+  :global(.cab--fija) .cab__cont { height: 76px; }
+  :global(.cab--fija) .cab__reservar { background: var(--oscuro); color: #fff; }
+  :global(.cab--fija) .cab__menu { color: var(--tinta); border-color: var(--linea); }
+  :global(.cab--fija) .cab__menu:hover { background: var(--oscuro); color: #fff; }
+  @keyframes bajar { from { transform: translateY(-100%); } to { transform: none; } }
+
+  @media (max-width: 1180px) { .cab__nav { display: none; } }
+  @media (max-width: 900px) { .cab { top: 0; } .cab__reservar { display: none; } }
+
+  /* Menú a pantalla completa */
+  .menu { position: fixed; inset: 0; z-index: 60; background: var(--negro); color: #fff; overflow: auto; }
+  .menu[hidden] { display: none; }
+  .menu__cab { display: flex; justify-content: space-between; align-items: center; height: 96px; }
+  .menu__cuerpo { display: flex; flex-wrap: wrap; gap: 48px 96px; padding-top: 32px; padding-bottom: 56px; }
+  .menu__principal { flex: 1 1 420px; display: flex; flex-direction: column; gap: 2px; font-size: clamp(40px, 5vw, 72px); line-height: 1.1; }
+  .menu__lateral { flex: 0 1 340px; display: flex; flex-direction: column; gap: 14px; font-size: 16px; }
+  .menu__lateral .eb { margin: 0 0 6px; }
+  .menu__eb2 { margin-top: 18px !important; }
+  .menu__btn { margin-top: 20px; align-self: flex-start; }
+  .menu__idioma { margin-top: 12px; font-size: 13px; }
+</style>

@@ -1,0 +1,22 @@
+---
+/** Logotipo de cabecera: emblema + «PUERTO DEPORTIVO / de Benalmádena». */
+import { url } from '../lib/url';
+interface Props { tam?: number }
+const { tam = 54 } = Astro.props;
+---
+<a class="logo" href={url()} aria-label="Puerto Deportivo de Benalmádena, inicio">
+  <svg width={tam} height={tam} aria-hidden="true"><use href="#emblema" /></svg>
+  <span class="logo__texto">
+    <span class="logo__sup">PUERTO DEPORTIVO</span>
+    <span class="logo__inf d">de Benalmádena</span>
+  </span>
+</a>
+
+<style>
+  .logo { display: flex; align-items: center; gap: 14px; color: inherit; }
+  .logo svg { flex: 0 0 auto; }
+  .logo__texto { display: flex; flex-direction: column; gap: 5px; }
+  .logo__sup { font: 800 10.5px/1 var(--f-texto); letter-spacing: 0.26em; }
+  .logo__inf { font-size: 27px; line-height: 0.9; white-space: nowrap; }
+  @media (max-width: 420px) { .logo { gap: 10px; } .logo svg { width: 46px; height: 46px; } .logo__inf { font-size: 23px; } }
+</style>

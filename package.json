@@ -1,0 +1,21 @@
+{
+  "name": "puerto-benalmadena-web",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Propuesta de nueva web del Puerto Deportivo de Benalmádena (DonDigital). Versión de trabajo publicada en GitHub Pages.",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "@fontsource-variable/manrope": "^5.1.0",
+    "@fontsource/instrument-serif": "^5.1.0",
+    "astro": "^5.0.0",
+    "gsap": "^3.13.0",
+    "leaflet": "^1.9.4",
+    "sweetalert2": "^11.14.0"
+  }
+}

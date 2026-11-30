@@ -1,0 +1,33 @@
+---
+/** Créditos: autoría de fotografías con licencia libre y tecnología del sitio. */
+import Pagina from '../../layouts/Pagina.astro';
+import { creditosFotos } from '../../data/colaboradores';
+import { url } from '../../lib/url';
+---
+<Pagina titulo="Créditos" antetitulo="Información legal">
+  <section class="sec">
+    <div class="wrap">
+      <h2 class="h2 creditos__t">Fotografías</h2>
+      <p class="lead creditos__intro">Salvo las indicadas, las imágenes proceden del Puerto Deportivo de Benalmádena y de los establecimientos del puerto. Estas fotografías se publican con licencia Creative Commons:</p>
+      <ul class="rejilla rejilla--4 creditos">
+        {creditosFotos.map((c) => (
+          <li class="tarjeta">
+            <span class="tarjeta__foto"><img src={url(c.imagen)} alt="" loading="lazy" /></span>
+            <span class="tarjeta__cuerpo"><b>{c.titulo}</b><span class="tarjeta__texto">Foto: {c.autor} · {c.licencia} · <a class="lnk" href={c.fuente} target="_blank" rel="noopener">Wikimedia Commons</a></span></span>
+          </li>
+        ))}
+      </ul>
+      <h2 class="h2 creditos__t creditos__t2">Mapas y datos</h2>
+      <p class="lead">Plano: © colaboradores de OpenStreetMap, teselas © CARTO. Previsión meteorológica: Open-Meteo.com (CC BY 4.0).</p>
+      <h2 class="h2 creditos__t creditos__t2">Diseño y desarrollo</h2>
+      <p class="lead">DonDigital.</p>
+    </div>
+  </section>
+</Pagina>
+
+<style>
+  .creditos { list-style: none; }
+  .creditos__t { margin-bottom: 20px; }
+  .creditos__t2 { margin-top: 72px; }
+  .creditos__intro { margin-bottom: 32px; max-width: 760px; }
+</style>

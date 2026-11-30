@@ -1,0 +1,76 @@
+---
+/** Solicitud de puerto base: campos de la web actual (datos personales y de la embarcación). */
+import Pagina from '../../layouts/Pagina.astro';
+import Icono from '../../components/Icono.astro';
+import Campo from '../../components/Campo.astro';
+import Consentimiento from '../../components/Consentimiento.astro';
+import { url } from '../../lib/url';
+---
+<Pagina
+  titulo="Solicitud de puerto base"
+  tituloHtml="Haz del puerto <em>tu base.</em>"
+  antetitulo="Navegantes"
+  entradilla="Rellena la solicitud y el equipo de administración se pondrá en contacto contigo. Consulta también la lista de espera de amarres."
+  imagen="img/servicios/amarres.jpg"
+  migas={[{ texto: 'Servicios', href: 'servicios/' }, { texto: 'Solicitud de puerto base' }]}
+>
+  <section class="sec">
+    <div class="wrap base">
+      <form class="form" data-peticion="base" novalidate>
+        <fieldset class="grupo">
+          <legend class="h3">Tus datos</legend>
+          <div class="form__fila">
+            <Campo id="nombre" etiqueta="Nombre" requerido autocomplete="given-name" />
+            <Campo id="apellidos" etiqueta="Apellidos" requerido autocomplete="family-name" />
+          </div>
+          <div class="form__fila">
+            <Campo id="nif" etiqueta="CIF / NIF" requerido />
+            <Campo id="empresa" etiqueta="Empresa" requerido autocomplete="organization" />
+          </div>
+          <div class="form__fila">
+            <Campo id="email" etiqueta="Correo electrónico" tipo="email" requerido autocomplete="email" />
+            <Campo id="telefono" etiqueta="Teléfono" tipo="tel" requerido autocomplete="tel" />
+          </div>
+        </fieldset>
+        <fieldset class="grupo">
+          <legend class="h3">Tu embarcación</legend>
+          <div class="form__fila">
+            <Campo id="embarcacion" etiqueta="Nombre de la embarcación" requerido />
+            <Campo id="matricula" etiqueta="Matrícula" requerido />
+          </div>
+          <div class="form__fila form__fila--3">
+            <Campo id="eslora" etiqueta="Eslora (m)" requerido inputmode="decimal" />
+            <Campo id="manga" etiqueta="Manga (m)" requerido inputmode="decimal" />
+            <Campo id="calado" etiqueta="Calado (m)" requerido inputmode="decimal" />
+          </div>
+          <Campo id="mensaje" etiqueta="Información adicional" area />
+        </fieldset>
+        <Consentimiento />
+        <div class="acciones"><button class="btn btn--naranja" type="submit">Enviar solicitud <Icono n="flecha" t={18} grosor={2} /></button></div>
+      </form>
+      <aside class="base__lado">
+        <div class="caja">
+          <p class="eb">Lista de espera</p>
+          <p class="base__t">Consulta la lista de espera de amarres publicada en el Portal de Transparencia.</p>
+          <a class="btn btn--oscuro" href={url('transparencia/amarres/')}>Ver lista de espera</a>
+        </div>
+        <div class="caja">
+          <p class="eb">Tarifas 2026</p>
+          <p class="base__t">Precios por eslora y manga, suministros y descuentos por pago anticipado.</p>
+          <a class="btn btn--linea" href={url('tarifas/')}>Ver tarifas</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+</Pagina>
+
+<style>
+  .base { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
+  .grupo { border: 0; padding: 0; margin: 0 0 16px; display: grid; gap: 18px; }
+  .grupo legend { margin-bottom: 18px; padding: 0; }
+  .form__fila--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .base__lado { position: sticky; top: 100px; display: flex; flex-direction: column; gap: 12px; }
+  .base__t { margin-bottom: 20px; color: var(--tinta-2); }
+  @media (max-width: 900px) { .base { grid-template-columns: 1fr; } .base__lado { position: static; } }
+  @media (max-width: 560px) { .form__fila--3 { grid-template-columns: 1fr; } }
+</style>

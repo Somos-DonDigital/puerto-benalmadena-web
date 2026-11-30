@@ -1,0 +1,122 @@
+---
+/**
+ * Plano interactivo del puerto con filtros, búsqueda, lista con foto y ficha.
+ * Lógica en src/scripts/plano.ts. Si se pasa `cat`, arranca prefiltrado
+ * (p. ej. «restauracion» en /restauracion/).
+ */
+import Icono from './Icono.astro';
+import { locales, categorias, fotoLocal, type Categoria } from '../data/locales';
+import { url, comoLlegar } from '../lib/url';
+
+interface Props { cat?: Categoria | 'todos'; alto?: number }
+const { cat = 'todos', alto = 720 } = Astro.props;
+
+const datos = locales.map((l) => ({
+  slug: l.slug,
+  nombre: l.nombre,
+  categoria: l.categoria,
+  catNombre: categorias[l.categoria].nombre,
+  color: categorias[l.categoria].color,
+  descripcion: l.descripcion,
+  direccion: l.direccion,
+  telefono: l.telefono,
+  web: l.web,
+  lat: l.lat,
+  lng: l.lng,
+  foto: url(fotoLocal(l)),
+  ficha: url(`locales/${l.slug}/`),
+  llegar: comoLlegar(l.lat, l.lng),
+}));
+const cuenta = (c: string) => locales.filter((l) => l.categoria === c).length;
+---
+<div class="plano" data-plano data-cat={cat} style={`--alto:${alto}px`}>
+  <script type="application/json" data-plano-datos set:html={JSON.stringify(datos)} />
+
+  <div class="plano__controles">
+    <div class="chips" role="group" aria-label="Filtrar por categoría">
+      <button type="button" class="chip" data-plano-chip="todos" aria-pressed={cat === 'todos'}>Todos <span class="chip__n">{locales.length}</span></button>
+      {Object.entries(categorias).map(([k, c]) => (
+        <button type="button" class="chip" data-plano-chip={k} aria-pressed={cat === k}>
+          <span class="punto" style={`background:${c.color}`}></span>{c.nombre} <span class="chip__n">{cuenta(k)}</span>
+        </button>
+      ))}
+    </div>
+    <label class="buscador plano__buscar">
+      <span class="sr">Buscar un local</span>
+      <Icono n="buscar" t={18} grosor={2} />
+      <input type="search" data-plano-buscar placeholder="Busca un restaurante, tienda…" autocomplete="off" />
+    </label>
+  </div>
+
+  <div class="plano__cuerpo">
+    <div class="plano__mapa" data-plano-mapa role="region" aria-label="Plano del puerto"></div>
+    <div class="plano__panel">
+      <p class="plano__contador" data-plano-contador aria-live="polite"></p>
+      <ul class="plano__lista" data-plano-lista></ul>
+      <div class="plano__ficha" data-plano-ficha hidden aria-live="polite"></div>
+    </div>
+  </div>
+</div>
+
+<style is:global>
+  .plano__controles { display: flex; flex-wrap: wrap; gap: 16px 24px; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+  .plano__buscar { flex: 0 1 360px; }
+  .plano__cuerpo { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 16px; height: var(--alto); }
+  .plano__mapa { border-radius: var(--r-l); overflow: hidden; background: var(--gris-2); box-shadow: var(--sombra); z-index: 0; }
+  .plano__mapa .leaflet-tile-pane { filter: grayscale(1) contrast(1.04); }
+  .plano__mapa .leaflet-control-zoom { border: 0; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18); }
+  .plano__mapa .leaflet-control-zoom a { width: 44px; height: 44px; line-height: 44px; font: 600 22px var(--f-texto); color: var(--tinta); }
+  .plano__mapa .leaflet-control-attribution { font: 11px var(--f-texto); background: rgba(255, 255, 255, 0.85); border-radius: 6px 0 0 0; }
+
+  /* Marcadores */
+  .pin { background: none; border: 0; }
+  .pin__punto { --c: var(--naranja); display: flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 50%; background: var(--c); color: #fff; border: 3px solid #fff; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3); font: 700 12px var(--f-texto); transition: transform 0.35s var(--ease); }
+  .pin:hover .pin__punto { transform: scale(1.15); }
+  .pin--activo .pin__punto { transform: scale(1.35); box-shadow: 0 0 0 8px color-mix(in srgb, var(--c) 30%, transparent), 0 8px 20px rgba(0, 0, 0, 0.35); }
+  .pin--activo { z-index: 1000 !important; }
+  .pin__tip { font: 600 13px var(--f-texto); background: var(--negro); color: #fff; border: 0; border-radius: 10px; padding: 8px 12px; box-shadow: none; }
+  .pin__tip::before { border-top-color: var(--negro) !important; }
+
+  /* Panel lateral: lista y ficha */
+  .plano__panel { position: relative; display: flex; flex-direction: column; min-height: 0; min-width: 0; }
+  .plano__contador { font-size: 13px; font-weight: 600; color: var(--tinta-2); margin: 0 0 10px 4px; }
+  .plano__lista { list-style: none; display: flex; flex-direction: column; gap: 8px; overflow: auto; padding-right: 4px; flex: 1; min-height: 0; }
+  .pl-item { width: 100%; text-align: left; cursor: pointer; background: #fff; border: 1px solid var(--linea-suave); border-radius: 20px; padding: 10px 16px 10px 10px; display: flex; gap: 16px; align-items: center; transition: border-color 0.25s, background 0.25s, transform 0.25s; }
+  .sec--gris .pl-item { border-color: transparent; }
+  .pl-item:hover { border-color: var(--tinta); transform: translateX(2px); }
+  .pl-item[aria-pressed='true'] { border-color: var(--tinta); box-shadow: inset 0 0 0 1px var(--tinta); }
+  /* Foto completa, sin recorte: contenedor con la proporción original de las fotos */
+  .pl-item__foto { flex: 0 0 96px; aspect-ratio: 266 / 250; border-radius: 14px; overflow: hidden; background: var(--gris); }
+  .pl-item__foto img { width: 100%; height: 100%; object-fit: contain; }
+  .pl-item__t { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+  .pl-item__cat { display: flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 700; color: var(--tinta-2); }
+  .pl-item__nombre { font-weight: 700; font-size: 16px; line-height: 1.25; }
+  .pl-item__dir { font-size: 13px; color: var(--tinta-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pl-vacio { color: var(--tinta-2); padding: 12px 4px; }
+
+  .plano__ficha { position: absolute; inset: 0; background: #fff; border-radius: var(--r-l); overflow: auto; box-shadow: var(--sombra); border: 1px solid var(--linea-suave); animation: ficha 0.45s var(--ease); }
+  @keyframes ficha { from { opacity: 0; transform: translateY(14px); } }
+  /* La foto se ve entera; detrás, la misma imagen desenfocada rellena el hueco */
+  .pl-ficha__foto { position: relative; aspect-ratio: 16 / 11; overflow: hidden; background: var(--gris); }
+  .pl-ficha__foto::before { content: ''; position: absolute; inset: -20px; background: var(--img) center / cover; filter: blur(24px) saturate(1.1); opacity: 0.55; }
+  .pl-ficha__foto img { position: relative; width: 100%; height: 100%; object-fit: contain; }
+  .pl-ficha__cerrar { position: absolute; right: 12px; top: 12px; width: 40px; height: 40px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, 0.95); font: 600 22px/1 var(--f-texto); cursor: pointer; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18); }
+  .pl-ficha__cuerpo { padding: 22px 26px 26px; display: flex; flex-direction: column; gap: 12px; }
+  .pl-ficha__cuerpo .eb { margin: 0; }
+  .pl-ficha__cuerpo p { font-size: 15px; line-height: 1.6; color: var(--tinta-2); }
+  .pl-ficha__datos { list-style: none; font-size: 14px; line-height: 1.5; display: flex; flex-direction: column; gap: 4px; }
+  .pl-web { color: var(--naranja-texto); font-weight: 600; }
+
+  @media (max-width: 1000px) {
+    .plano__cuerpo { grid-template-columns: minmax(0, 1fr); height: auto; }
+    .plano__mapa { aspect-ratio: 4 / 3; }
+    .plano__lista { max-height: 520px; }
+    .plano__ficha { position: relative; inset: auto; margin-top: 12px; }
+    .plano--ficha .plano__lista { display: none; }
+  }
+</style>
+
+<script>
+  import { iniciarPlanos } from '../scripts/plano';
+  iniciarPlanos();
+</script>

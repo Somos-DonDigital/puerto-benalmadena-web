@@ -1,0 +1,53 @@
+---
+/**
+ * Carrusel con flechas para tarjetas (carteles). Desplazamiento nativo con
+ * scroll-snap (funciona con teclado, rueda y gesto); las flechas solo avanzan.
+ */
+import Icono from './Icono.astro';
+interface Props { etiqueta: string }
+const { etiqueta } = Astro.props;
+---
+<div class="carrusel" data-carrusel>
+  <div class="carrusel__cab" data-r>
+    <div class="carrusel__titulo"><slot name="cabeza" /></div>
+    <div class="carrusel__flechas">
+      <button type="button" class="carrusel__btn" data-dir="-1" aria-label="Anterior"><Icono n="izq" grosor={2} /></button>
+      <button type="button" class="carrusel__btn" data-dir="1" aria-label="Siguiente"><Icono n="der" grosor={2} /></button>
+      <slot name="extra" />
+    </div>
+  </div>
+  <div class="carrusel__pista" role="region" aria-label={etiqueta} tabindex="0">
+    <slot />
+  </div>
+</div>
+
+<style>
+  .carrusel { position: relative; }
+  .carrusel__cab { display: flex; flex-wrap: wrap; gap: 28px; justify-content: space-between; align-items: flex-end; margin-bottom: clamp(36px, 3.5vw, 48px); }
+  .carrusel__flechas { display: flex; gap: 10px; align-items: center; }
+  .carrusel__btn { width: 56px; height: 56px; border-radius: 50%; border: 0; background: var(--oscuro); color: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: opacity 0.3s, transform 0.3s; }
+  .carrusel__btn:hover { transform: scale(1.06); }
+  .carrusel__btn:disabled { opacity: 0.25; cursor: default; transform: none; }
+  .carrusel__pista { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 2 * 24px) / 3); gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 12px; margin: -12px; }
+  .carrusel__pista::-webkit-scrollbar { display: none; }
+  .carrusel__pista > :global(*) { scroll-snap-align: start; }
+  @media (max-width: 1100px) { .carrusel__pista { grid-auto-columns: calc((100% - 24px) / 2); } }
+  @media (max-width: 700px) {
+    .carrusel__pista { grid-auto-columns: 86%; gap: 16px; }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-carrusel]').forEach((c) => {
+    const pista = c.querySelector<HTMLElement>('.carrusel__pista')!;
+    const [prev, next] = [...c.querySelectorAll<HTMLButtonElement>('.carrusel__btn')];
+    const paso = () => (pista.firstElementChild as HTMLElement)?.offsetWidth + 24;
+    const estado = () => {
+      prev.disabled = pista.scrollLeft < 8;
+      next.disabled = pista.scrollLeft + pista.clientWidth > pista.scrollWidth - 8;
+    };
+    [prev, next].forEach((b) => b.addEventListener('click', () => pista.scrollBy({ left: paso() * Number(b.dataset.dir), behavior: 'smooth' })));
+    pista.addEventListener('scroll', estado, { passive: true });
+    estado();
+  });
+</script>

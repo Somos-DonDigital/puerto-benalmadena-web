@@ -1,0 +1,12 @@
+---
+import Transparencia from '../../components/Transparencia.astro';
+import Documentos from '../../components/Documentos.astro';
+import { presupuestos, auditorias } from '../../data/transparencia';
+---
+<Transparencia slug="presupuestos">
+  <Documentos titulo="Presupuestos" docs={presupuestos} />
+  <Documentos titulo="Informes de auditoría" docs={auditorias} />
+  <div class="aviso nota"><strong>Pendiente de revisar con el puerto</strong>En la web actual, «Auditoría 2019» enlaza al presupuesto de 2019 (archivo PRESUPUESTO-2019.pdf). Aquí se muestra como presupuesto hasta disponer del informe de auditoría correcto.</div>
+</Transparencia>
+
+<style>.nota { margin-top: 40px; }</style>

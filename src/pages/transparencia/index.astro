@@ -1,0 +1,45 @@
+---
+/** Índice del Portal de Transparencia (Ley 19/2013 y Ley 1/2014 de Andalucía). */
+import Pagina from '../../layouts/Pagina.astro';
+import Icono from '../../components/Icono.astro';
+import CtaFinal from '../../components/CtaFinal.astro';
+import { bloques } from '../../data/transparencia';
+import { url, mesAnio } from '../../lib/url';
+---
+<Pagina
+  titulo="Portal de Transparencia"
+  tituloHtml="Portal de <em>Transparencia.</em>"
+  antetitulo="Información pública"
+  entradilla="Información institucional, organizativa, económica y de contratación del Puerto Deportivo de Benalmádena, S.A., conforme a la Ley 19/2013 de transparencia y la Ley 1/2014 de Transparencia Pública de Andalucía."
+>
+  <section class="sec">
+    <div class="wrap">
+      <ul class="rejilla rejilla--3 bloques">
+        {bloques.map((b, i) => (
+          <li data-r>
+            <a class="bloque" href={b.externo ?? url(`transparencia/${b.slug}/`)} {...(b.externo ? { target: '_blank', rel: 'noopener' } : {})}>
+              <span class="bloque__n d">{String(i + 1).padStart(2, '0')}</span>
+              <span class="bloque__t h3">{b.titulo}</span>
+              <span class="bloque__d">{b.descripcion}</span>
+              <span class="bloque__pie">
+                <span>{b.externo ? 'Enlace externo' : b.actualizado ? `Actualizado: ${mesAnio(b.actualizado)}` : 'Sin documentos publicados'}</span>
+                <Icono n={b.externo ? 'externo' : 'flecha'} />
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <CtaFinal texto="Solicitar información pública" accion="peticion" />
+    </div>
+  </section>
+</Pagina>
+
+<style>
+  .bloques { list-style: none; }
+  .bloque { display: flex; flex-direction: column; gap: 12px; height: 100%; min-height: 280px; background: var(--gris); border-radius: var(--r-l); padding: 30px; transition: background 0.3s, color 0.3s, transform 0.3s; }
+  .bloque:hover { background: var(--oscuro); color: #fff; transform: translateY(-3px); }
+  .bloque__n { font-size: 40px; line-height: 1; color: var(--naranja); }
+  .bloque__d { color: var(--tinta-2); font-size: 15px; line-height: 1.55; transition: color 0.3s; }
+  .bloque:hover .bloque__d, .bloque:hover .bloque__pie { color: var(--tinta-clara); }
+  .bloque__pie { margin-top: auto; padding-top: 16px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 600; color: var(--tinta-2); }
+</style>

@@ -1,0 +1,23 @@
+---
+/**
+ * Campo de formulario accesible: etiqueta asociada, obligatorio marcado,
+ * mensaje de error enlazado con aria-describedby (lo muestra ui.ts).
+ */
+interface Props {
+  id: string; etiqueta: string; tipo?: string; requerido?: boolean; autocomplete?: string;
+  opciones?: { valor: string; texto: string }[]; area?: boolean; ayuda?: string; inputmode?: string;
+}
+const { id, etiqueta, tipo = 'text', requerido = false, autocomplete, opciones, area, ayuda, inputmode } = Astro.props;
+const desc = [ayuda && `${id}-ayuda`, requerido && `${id}-error`].filter(Boolean).join(' ') || undefined;
+const comun = { id, name: id, required: requerido, 'aria-describedby': desc };
+---
+<div class="campo">
+  <label for={id}>{etiqueta}{requerido && <span class="req" aria-hidden="true"> *</span>}</label>
+  {opciones
+    ? <select {...comun}><option value="">Selecciona una opción</option>{opciones.map((o) => <option value={o.valor}>{o.texto}</option>)}</select>
+    : area
+      ? <textarea {...comun}></textarea>
+      : <input {...comun} type={tipo} autocomplete={autocomplete} inputmode={inputmode} />}
+  {ayuda && <span class="campo__ayuda" id={`${id}-ayuda`}>{ayuda}</span>}
+  {requerido && <span class="campo__error" id={`${id}-error`} hidden>Este campo es obligatorio.</span>}
+</div>

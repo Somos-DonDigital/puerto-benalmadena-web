@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import CtaFinal from '../components/CtaFinal.astro';
+import { url } from '../lib/url';
+---
+<Base titulo="Página no encontrada">
+  <section class="no sobre-oscuro">
+    <img src={url('img/portada/faro.jpg')} alt="" />
+    <div class="wrap no__t">
+      <p class="eb">Error 404</p>
+      <h1 class="h1">Esta página <em>se fue a la deriva.</em></h1>
+      <div class="acciones no__acc"><a class="btn btn--blanco" href={url()}>Volver al inicio</a><a class="btn btn--cristal" href={url('directorio/')}>Ver el plano del puerto</a></div>
+      <CtaFinal texto="Contactar" claro variante="btn--cristal" />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .no { position: relative; min-height: 100svh; display: flex; align-items: flex-end; color: #fff; background: var(--negro); }
+  .no img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.45; }
+  .no__t { position: relative; padding-bottom: 80px; }
+  .no__acc { margin-top: 40px; }
+</style>

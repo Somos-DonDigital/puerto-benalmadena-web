@@ -1,0 +1,59 @@
+---
+/**
+ * Tarjeta tipo cartel (inspirada en los carteles de Vive Ceuta):
+ * fondo de color con patrón náutico, título en serif (máx. 2 líneas),
+ * línea de fecha + píldora de categoría, imagen con máscara de forma
+ * distinta en cada cartel y firma del puerto con el emblema.
+ */
+import type { CollectionEntry } from 'astro:content';
+import { url } from '../lib/url';
+
+interface Props { n: CollectionEntry<'novedades'>; class?: string }
+const { n, class: clase } = Astro.props;
+const { cartel } = n.data;
+
+/** Forma → radio de la máscara (y proporción, para el círculo). */
+const FORMA = {
+  arco: { radio: '999px 999px 32px 32px' },
+  'arco-invertido': { radio: '32px 32px 999px 999px' },
+  hoja: { radio: '180px 28px 180px 28px' },
+  circulo: { radio: '50%', cuadrada: true },
+  redondeado: { radio: '48px' },
+  pildora: { radio: '999px' },
+} as const;
+const f = FORMA[cartel.forma];
+---
+<a href={url(`eventos-y-noticias/${n.id}/`)} class:list={['cartel zoom', clase]} style={`--fondo:${cartel.fondo};--tinta:${cartel.tinta}`}>
+  <svg class="cartel__patron" aria-hidden="true"><rect width="100%" height="100%" fill="url(#patron)" /></svg>
+  <span class="cartel__cab">
+    <span class="cartel__titulo d">{n.data.tituloCorto}</span>
+    <span class="cartel__meta">
+      <span>{cartel.linea}</span>
+      <span class="pildora">◆ {n.data.tipo === 'evento' ? 'Evento' : 'Noticia'}</span>
+    </span>
+  </span>
+  <span class="cartel__img-zona">
+    <span class:list={['cartel__mascara', { 'cartel__mascara--cuadrada': 'cuadrada' in f }]} style={`border-radius:${f.radio}`}>
+      <img src={url(n.data.imagen)} alt={n.data.alt} loading="lazy" style={`object-position:${cartel.encuadre}`} />
+    </span>
+  </span>
+  <span class="cartel__firma">
+    <span>Puerto Deportivo<br /><b>de Benalmádena</b></span>
+    <svg width="44" height="44" aria-hidden="true"><use href="#emblema" /></svg>
+  </span>
+</a>
+
+<style>
+  .cartel { position: relative; display: block; aspect-ratio: 5 / 7; border-radius: var(--r-l); overflow: hidden; background: var(--fondo); color: var(--tinta); container-type: inline-size; }
+  .cartel__patron { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .cartel__cab, .cartel__img-zona, .cartel__firma { position: absolute; left: clamp(22px, 8cqi, 34px); right: clamp(22px, 8cqi, 34px); }
+  .cartel__cab { top: clamp(22px, 8cqi, 34px); }
+  /* Título siempre en dos líneas de alto: las imágenes quedan alineadas */
+  .cartel__titulo { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2em; font-size: clamp(30px, 10.5cqi, 42px); line-height: 1; }
+  .cartel__meta { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 14px; font-size: 15px; font-weight: 500; line-height: 1.3; }
+  .cartel__img-zona { top: 31%; bottom: 96px; display: flex; align-items: center; justify-content: center; }
+  .cartel__mascara { display: block; width: 100%; height: 100%; overflow: hidden; }
+  .cartel__mascara--cuadrada { width: auto; aspect-ratio: 1 / 1; max-width: 100%; }
+  .cartel__mascara img { width: 100%; height: 100%; object-fit: cover; }
+  .cartel__firma { bottom: clamp(20px, 7cqi, 30px); display: flex; justify-content: space-between; align-items: center; gap: 16px; font-size: 14px; line-height: 1.3; }
+</style>

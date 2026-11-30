@@ -1,0 +1,18 @@
+---
+import Transparencia from '../../components/Transparencia.astro';
+import Documentos from '../../components/Documentos.astro';
+import { listaEspera } from '../../data/transparencia';
+import { url } from '../../lib/url';
+---
+<Transparencia slug="amarres">
+  <div class="caja caja--oscura sobre-oscuro solicitud" data-r>
+    <div><p class="eb">Solicitud de puerto base</p><p class="d solicitud__t">¿Quieres un amarre <em>de base en el puerto?</em></p></div>
+    <a class="btn btn--blanco" href={url('solicitud-de-puerto-base/')}>Rellenar la solicitud</a>
+  </div>
+  <Documentos docs={listaEspera} />
+</Transparencia>
+
+<style>
+  .solicitud { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between; margin-bottom: 40px; }
+  .solicitud__t { font-size: clamp(26px, 2.4vw, 36px); line-height: 1.1; }
+</style>
