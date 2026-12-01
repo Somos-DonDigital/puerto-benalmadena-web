@@ -1,14 +1,19 @@
 /**
- * Animaciones con GSAP + ScrollTrigger. Se declaran en el HTML con atributos:
+ * Animaciones con GSAP + ScrollTrigger y desplazamiento suave con Lenis.
+ * Se declaran en el HTML con atributos:
  *  data-a="hero-img"   imagen del hero (zoom de entrada + parallax)
  *  data-a="linea"      líneas del título (suben desde su máscara .ln)
  *  data-a="aparece"    aparición escalonada al cargar
- *  data-r              aparece al entrar en pantalla
+ *  data-r              aparece al entrar en pantalla (los hermanos, escalonados)
  *  data-a="recorte"    sección que se abre con clip-path al hacer scroll
  *  data-a="cinta"      marquesina infinita (data-dir="-1" para invertir)
  *  data-cuenta="1145"  contador animado
  *  data-a="anillo"     anillo del emblema del pie (gira) y data-a="velas"
  *  data-a="foto"       la foto se descubre con una cortina y un leve zoom al entrar
+ *
+ * Sin parpadeos: Base.astro pone la clase .anim en <html> antes de pintar y el
+ * CSS deja los elementos en su estado inicial; aquí se animan hasta el final.
+ * Si este script no llega a ejecutarse, la clase se retira sola a los 4 s.
  * Se respeta prefers-reduced-motion: sin animaciones, todo visible.
  */
 import { gsap } from 'gsap';
@@ -17,68 +22,126 @@ import Lenis from 'lenis';
 
 const miles = (n: number) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 
-export function iniciarAnimaciones() {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  gsap.registerPlugin(ScrollTrigger);
-  const $ = (s: string) => [...document.querySelectorAll<HTMLElement>(s)];
+/** Curvas comunes: todas las animaciones comparten las mismas para que se sientan de una pieza. */
+const SALIDA = 'expo.out';
+const ENTRADA_SALIDA = 'expo.inOut';
 
-  // Desplazamiento suave (Lenis) sincronizado con ScrollTrigger
-  const lenis = new Lenis({ duration: 1.1, smoothWheel: true });
+/** Altura de la cabecera fija + aire, para que los anclas no queden tapados. */
+const desfase = () => -((document.querySelector('[data-cab]') as HTMLElement | null)?.offsetHeight ?? 76) - 24;
+
+export function iniciarAnimaciones() {
+  const html = document.documentElement;
+  (window as unknown as { __anim?: boolean }).__anim = true;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { html.classList.remove('anim'); return; }
+
+  gsap.registerPlugin(ScrollTrigger);
+  gsap.defaults({ ease: SALIDA });
+  const $ = (s: string, raiz: ParentNode = document) => [...raiz.querySelectorAll<HTMLElement>(s)];
+
+  /* ── Desplazamiento suave ─────────────────────────────────────────── */
+  const lenis = new Lenis({
+    lerp: 0.085,               // inercia suave pero con respuesta inmediata
+    wheelMultiplier: 1,
+    smoothWheel: true,         // en táctil se mantiene el scroll nativo del sistema
+    anchors: false,            // los anclas los gestionamos abajo (con desfase de cabecera)
+    // Zonas con su propio scroll o zoom: el mapa, carruseles, modales y el menú
+    prevent: (n: HTMLElement) => !!n.closest?.('.leaflet-container, .swal2-container, [data-lenis-prevent], .menu'),
+  });
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add((t) => lenis.raf(t * 1000));
   gsap.ticker.lagSmoothing(0);
-  // Los enlaces internos (#ancla) también se desplazan con suavidad
+  (window as unknown as { lenis?: Lenis }).lenis = lenis;
+
+  const irA = (destino: HTMLElement, inmediato = false) =>
+    lenis.scrollTo(destino, { offset: desfase(), duration: inmediato ? 0 : 1.4, immediate: inmediato, easing: (x) => 1 - Math.pow(1 - x, 4) });
+
+  // Enlaces internos (#ancla o /misma-pagina/#ancla)
   document.addEventListener('click', (e) => {
-    const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href^="#"]');
-    if (!a || a.getAttribute('href') === '#') return;
-    const destino = document.querySelector(a.getAttribute('href')!);
-    if (destino) { e.preventDefault(); lenis.scrollTo(destino as HTMLElement, { offset: -100 }); }
+    const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href*="#"]');
+    if (!a || e.defaultPrevented || a.target === '_blank') return;
+    const url = new URL(a.href, location.href);
+    if (url.pathname !== location.pathname || !url.hash || url.hash === '#') return;
+    const destino = document.getElementById(decodeURIComponent(url.hash.slice(1)));
+    if (!destino) return;
+    e.preventDefault();
+    history.pushState(null, '', url.hash);
+    irA(destino);
   });
-  // El menú a pantalla completa bloquea el scroll: Lenis se detiene mientras está abierto
-  new MutationObserver(() => (document.documentElement.style.overflow === 'hidden' ? lenis.stop() : lenis.start()))
-    .observe(document.documentElement, { attributes: true, attributeFilter: ['style'] });
+  // Llegar a una página con #ancla: colocar bien una vez cargada (fuentes e imágenes ya medidas)
+  if (location.hash) {
+    const destino = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (destino) addEventListener('load', () => requestAnimationFrame(() => irA(destino, true)), { once: true });
+  }
+
+  // Bloqueos de scroll: menú a pantalla completa (overflow en <html>) y modales (SweetAlert)
+  const revisarBloqueo = () => {
+    const bloqueado = html.style.overflow === 'hidden' || document.body.classList.contains('swal2-shown');
+    if (bloqueado) lenis.stop(); else lenis.start();
+  };
+  new MutationObserver(revisarBloqueo).observe(html, { attributes: true, attributeFilter: ['style'] });
+  new MutationObserver(revisarBloqueo).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+
+  /* ── Entrada del hero ─────────────────────────────────────────────── */
+  const heroImg = $('[data-a="hero-img"]');
+  if (heroImg.length) {
+    gsap.fromTo(heroImg, { scale: 1.16 }, { scale: 1, duration: 2.4 });
+    gsap.to(heroImg, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: heroImg[0].parentElement, start: 'top top', end: 'bottom top', scrub: true } });
+  }
+  gsap.to($('[data-a="linea"]'), { y: 0, duration: 1.3, stagger: 0.12, delay: 0.1 });
+  gsap.to($('[data-a="aparece"]'), { y: 0, opacity: 1, duration: 1.2, stagger: 0.09, delay: 0.45 });
+
+  /* ── Apariciones al hacer scroll ──────────────────────────────────── */
+  // Por lotes: lo que entra a la vez aparece escalonado, de izquierda a derecha
+  ScrollTrigger.batch('[data-r]', {
+    start: 'top 92%',
+    once: true,
+    onEnter: (lote) => gsap.to(lote, { y: 0, opacity: 1, duration: 1.1, stagger: 0.08, overwrite: true }),
+  });
 
   // Fotos que se descubren con cortina
   $('[data-a="foto"]').forEach((el) => {
     const img = el.querySelector('img');
-    const tl = gsap.timeline({ scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
-    tl.fromTo(el, { clipPath: 'inset(100% 0% 0% 0% round 28px)' }, { clipPath: 'inset(0% 0% 0% 0% round 28px)', duration: 1.2, ease: 'power4.inOut' });
-    if (img) tl.from(img, { scale: 1.25, duration: 1.6, ease: 'power3.out' }, 0);
+    const tl = gsap.timeline({ scrollTrigger: { trigger: el, start: 'top 90%', once: true } });
+    tl.to(el, { clipPath: 'inset(0% 0% 0% 0% round 28px)', duration: 1.3, ease: ENTRADA_SALIDA });
+    if (img) tl.fromTo(img, { scale: 1.22 }, { scale: 1, duration: 1.8 }, 0);
   });
 
-  // Entrada del hero
-  const heroImg = $('[data-a="hero-img"]');
-  if (heroImg.length) {
-    gsap.from(heroImg, { scale: 1.14, duration: 2.6, ease: 'power3.out' });
-    gsap.to(heroImg, { yPercent: 8, ease: 'none', scrollTrigger: { trigger: heroImg[0].parentElement, start: 'top top', end: 'bottom top', scrub: true } });
-  }
-  gsap.from($('[data-a="linea"]'), { yPercent: 110, duration: 1.2, stagger: 0.14, ease: 'power4.out', delay: 0.15 });
-  gsap.from($('[data-a="aparece"]'), { y: 26, opacity: 0, duration: 1, stagger: 0.1, delay: 0.5, ease: 'power3.out' });
+  // Secciones que se abren con clip-path, ligadas al scroll
+  $('[data-a="recorte"]').forEach((el) =>
+    gsap.fromTo(el, { clipPath: 'inset(8% 5% 8% 5% round 40px)' }, { clipPath: 'inset(0% 0% 0% 0% round 0px)', ease: 'none', scrollTrigger: { trigger: el, start: 'top 92%', end: 'top 20%', scrub: 0.6 } }),
+  );
 
-  // Marquesinas infinitas: el contenido va duplicado, se desplaza la mitad
+  /* ── Contadores ───────────────────────────────────────────────────── */
+  $('[data-cuenta]').forEach((el) => {
+    const n = Number(el.dataset.cuenta), o = { v: 0 };
+    el.textContent = '0';
+    gsap.to(o, { v: n, duration: 2.4, ease: 'power3.out', onUpdate: () => (el.textContent = miles(o.v)), scrollTrigger: { trigger: el, start: 'top 92%', once: true } });
+  });
+
+  /* ── Marquesinas: solo se mueven mientras se ven ──────────────────── */
   $('[data-a="cinta"]').forEach((el) => {
     const dir = Number(el.dataset.dir || 1);
     const dur = Number(el.dataset.dur || 34);
-    gsap.fromTo(el, { xPercent: dir > 0 ? 0 : -50 }, { xPercent: dir > 0 ? -50 : 0, duration: dur, ease: 'none', repeat: -1 });
+    const tw = gsap.fromTo(el, { xPercent: dir > 0 ? 0 : -50 }, { xPercent: dir > 0 ? -50 : 0, duration: dur, ease: 'none', repeat: -1 });
+    ScrollTrigger.create({ trigger: el, start: 'top bottom', end: 'bottom top', onToggle: (s) => (s.isActive ? tw.play() : tw.pause()) });
   });
 
-  // Contadores
-  $('[data-cuenta]').forEach((el) => {
-    const n = Number(el.dataset.cuenta), o = { v: 0 };
-    gsap.to(o, { v: n, duration: 2.2, ease: 'power3.out', onUpdate: () => (el.textContent = miles(o.v)), scrollTrigger: { trigger: el, start: 'top 92%', once: true } });
-  });
+  /* ── Emblema del pie ──────────────────────────────────────────────── */
+  const anillo = gsap.to('[data-a="anillo"]', { rotation: 360, svgOrigin: '200 200', duration: 38, ease: 'none', repeat: -1, paused: true });
+  if (document.querySelector('[data-a="marca"]')) {
+    ScrollTrigger.create({ trigger: '[data-a="marca"]', start: 'top bottom', end: 'bottom top', onToggle: (s) => (s.isActive ? anillo.play() : anillo.pause()) });
+    gsap.from('[data-a="velas"] path', { scaleY: 0, transformOrigin: '50% 100%', duration: 1.4, stagger: 0.1, scrollTrigger: { trigger: '[data-a="marca"]', start: 'top 85%', once: true } });
+  }
 
-  // Apariciones al hacer scroll
-  $('[data-r]').forEach((el) =>
-    gsap.from(el, { y: 56, opacity: 0, duration: 1.1, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 90%', once: true } }),
-  );
+  /* ── Medidas siempre al día ───────────────────────────────────────── */
+  // Las imágenes diferidas y las fuentes cambian la altura de la página:
+  // se recalculan los puntos de disparo cuando terminan de cargar.
+  let pendiente = 0;
+  const recalcular = () => { cancelAnimationFrame(pendiente); pendiente = requestAnimationFrame(() => ScrollTrigger.refresh()); };
+  addEventListener('load', recalcular, { once: true });
+  document.fonts?.ready.then(recalcular);
+  $('img[loading="lazy"]').forEach((img) => { if (!(img as HTMLImageElement).complete) img.addEventListener('load', recalcular, { once: true }); });
+  new ResizeObserver(recalcular).observe(document.body);
 
-  // Secciones que se abren con clip-path
-  $('[data-a="recorte"]').forEach((el) =>
-    gsap.fromTo(el, { clipPath: 'inset(8% 5% 8% 5% round 40px)' }, { clipPath: 'inset(0% 0% 0% 0% round 0px)', ease: 'none', scrollTrigger: { trigger: el, start: 'top 92%', end: 'top 20%', scrub: true } }),
-  );
-
-  // Emblema del pie
-  gsap.to('[data-a="anillo"]', { rotation: 360, svgOrigin: '200 200', duration: 38, ease: 'none', repeat: -1 });
-  gsap.from('[data-a="velas"] path', { scaleY: 0, transformOrigin: '50% 100%', duration: 1.2, stagger: 0.1, ease: 'power4.out', scrollTrigger: { trigger: '[data-a="marca"]', start: 'top 85%', once: true } });
+  html.classList.add('anim-lista');
 }

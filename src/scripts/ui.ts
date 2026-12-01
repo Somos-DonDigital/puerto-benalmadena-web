@@ -5,13 +5,38 @@
  */
 import { enlazarAcciones, registrarPeticion, swal } from './avisos';
 
-/* Cabecera: se fija en blanco al bajar */
+/* Cabecera inteligente:
+ *  - arriba del todo, transparente sobre la imagen;
+ *  - al bajar se fija en blanco y se esconde para dejar ver el contenido;
+ *  - en cuanto se sube un poco, vuelve a aparecer deslizándose. */
 function cabecera() {
   const cab = document.querySelector<HTMLElement>('[data-cab]');
   if (!cab) return;
-  const limite = () => (window.innerWidth > 900 ? 260 : 180);
-  const actualizar = () => cab.classList.toggle('cab--fija', window.scrollY > limite());
-  addEventListener('scroll', actualizar, { passive: true });
+  const limite = () => (window.innerWidth > 900 ? 260 : 160);
+  let ultimo = window.scrollY, pendiente = false;
+
+  const actualizar = () => {
+    pendiente = false;
+    const y = window.scrollY, delta = y - ultimo;
+    const fija = cab.classList.contains('cab--fija');
+    const menuAbierto = document.documentElement.style.overflow === 'hidden';
+
+    if (!fija && y > limite()) {
+      // Entra en modo fijo ya escondida (sin animar la salida) si estamos bajando
+      cab.classList.add('cab--sin-trans', 'cab--fija');
+      cab.classList.toggle('cab--oculta', delta > 0);
+      void cab.offsetHeight;
+      cab.classList.remove('cab--sin-trans');
+    } else if (fija && y <= 4) {
+      cab.classList.remove('cab--fija', 'cab--oculta');
+    } else if (fija && !menuAbierto && Math.abs(delta) > 6) {
+      cab.classList.toggle('cab--oculta', delta > 0 && y > limite());
+    }
+    if (Math.abs(delta) > 6) ultimo = y;
+  };
+  addEventListener('scroll', () => { if (!pendiente) { pendiente = true; requestAnimationFrame(actualizar); } }, { passive: true });
+  // Al usar el teclado dentro de la cabecera, que no se esconda
+  cab.addEventListener('focusin', () => cab.classList.remove('cab--oculta'));
   actualizar();
 }
 

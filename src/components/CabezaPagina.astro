@@ -5,7 +5,7 @@
  */
 import { url } from '../lib/url';
 interface Props {
-  titulo: string;           // admite <em> para el acento en cursiva
+  titulo: string;           // admite <em>: esa parte va en gris (titular a dos tonos)
   antetitulo?: string;
   entradilla?: string;
   imagen?: string;
@@ -14,7 +14,7 @@ interface Props {
 }
 const { titulo, antetitulo, entradilla, imagen, encuadre = '50% 50%', migas = [] } = Astro.props;
 ---
-<section class:list={['pagina-cabeza', { 'pagina-cabeza--sin-foto': !imagen }]}>
+<section class:list={['pagina-cabeza', { 'pagina-cabeza--sin-foto': !imagen, 'sobre-oscuro': !!imagen }]}>
   {imagen && <img class="pagina-cabeza__img" data-a="hero-img" src={url(imagen)} alt="" style={`object-position:${encuadre}`} />}
   <div class="wrap pagina-cabeza__cont">
     <nav class="migas" aria-label="Migas de pan" data-a="aparece">

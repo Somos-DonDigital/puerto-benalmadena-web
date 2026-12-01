@@ -3,13 +3,12 @@
  * Plantilla base de todas las páginas.
  * - Metadatos SEO y Open Graph, canonical y alternativas de idioma.
  * - noindex mientras sea versión de trabajo (STAGING ≠ 'false').
- * - Tipografías alojadas en el propio sitio (sin Google Fonts: privacidad).
+ * - Tipografía (Geologica) alojada en el propio sitio, sin Google Fonts: privacidad.
  * - Cabecera, pie, aviso de cookies y scripts comunes.
  */
 import { CODIGOS, IDIOMAS, UI, enlaceIdioma, inicio, type Idioma } from '../lib/idiomas';
-import '@fontsource/instrument-serif/400.css';
-import '@fontsource/instrument-serif/400-italic.css';
-import '@fontsource-variable/manrope';
+// Geologica: una sola familia para títulos y textos (como en Óptica Andalus), con cirílico para la versión en ruso
+import '@fontsource-variable/geologica/wght.css';
 import '../styles/global.css';
 import EmblemaDefs from '../components/EmblemaDefs.astro';
 import Cabecera from '../components/Cabecera.astro';
@@ -45,6 +44,16 @@ const staging = import.meta.env.STAGING !== 'false';
 <html lang={idioma}>
   <head>
     <meta charset="utf-8" />
+    <script is:inline>
+      /* Antes de pintar: activa los estados iniciales de las animaciones (ver animaciones.ts).
+         Si el script de animaciones no llega a ejecutarse, se retira a los 4 s para no ocultar nada. */
+      (function () {
+        var h = document.documentElement;
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        h.classList.add('anim');
+        setTimeout(function () { if (!window.__anim) h.classList.remove('anim'); }, 4000);
+      })();
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{tituloCompleto}</title>
     <meta name="description" content={descripcion} />

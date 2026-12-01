@@ -14,7 +14,7 @@ está marcado en la web con avisos «Revisión pendiente» / «Nota editorial» 
 | SweetAlert2 | Ventanas: reserva, cámara, peticiones, compartir (`src/scripts/avisos.ts`) |
 | Leaflet + teselas OpenStreetMap | Plano interactivo de locales (`src/scripts/plano.ts`). En producción conviene un proveedor con clave (MapTiler, Stadia) por volumen de tráfico |
 | Open-Meteo | Previsión del tiempo a 7 días, sin clave ni cookies (`src/scripts/tiempo.ts`) |
-| Fontsource | Instrument Serif (títulos) y Manrope (resto), alojadas en el propio sitio |
+| Fontsource | Geologica (títulos y textos), alojada en el propio sitio |
 
 ## Puesta en marcha
 
@@ -55,7 +55,7 @@ public/img/              Imágenes (portada, locales, servicios, novedades, cola
 
 ## Sistema de diseño
 
-- **Tipografía:** Instrument Serif para títulos (acento en cursiva con `<em>`), Manrope para todo lo demás.
+- **Tipografía:** Geologica para todo, como en Óptica Andalus. Títulos seminegros y apretados; el `<em>` de un título pone esa parte en gris (titular a dos tonos). Tiene cirílico, así que el ruso se ve con la misma letra.
 - **Color:** monocromo, sin azul ni naranja. Blanco y gris Apple (`#F5F5F7`) alternos; texto y acento `#1D1D1F`;
   antetítulos `#6E6E73`; oscuros `#111111`; gris claro `#D2D2D7` sobre oscuro. El color lo ponen las fotos,
   los carteles y las categorías del plano.
@@ -86,7 +86,7 @@ Aviso legal · Privacidad · Cookies · Accesibilidad · Créditos · 404 · Por
 - `src/components/AvisoIdioma.astro` detecta el idioma del navegador (es, en, it, ru) y, si no coincide con el de la página, ofrece cambiar con una tarjeta escrita en el idioma del visitante. La elección se guarda en `localStorage` (`puerto-idioma`).
 - El pie y la barra superior permiten cambiar de idioma en cualquier momento.
 - Las portadas traducidas usan `src/components/PortadaIntl.astro`; los textos de cada idioma están en `src/pages/<código>/index.astro`.
-- Pendiente: traducir el resto de páginas con el gestor de contenidos. La tipografía de titulares no tiene alfabeto cirílico, así que en ruso los titulares usan una serif del sistema.
+- Pendiente: traducir el resto de páginas con el gestor de contenidos.
 
 ## Cumplimiento del pliego
 

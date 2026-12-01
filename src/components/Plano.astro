@@ -55,8 +55,8 @@ const cuenta = (c: string) => locales.filter((l) => l.categoria === c).length;
     </div>
     <div class="plano__panel">
       <p class="plano__contador" data-plano-contador aria-live="polite"></p>
-      <ul class="plano__lista" data-plano-lista></ul>
-      <div class="plano__ficha" data-plano-ficha hidden aria-live="polite" role="dialog" aria-label="Ficha del local"></div>
+      <ul class="plano__lista" data-plano-lista data-lenis-prevent></ul>
+      <div class="plano__ficha" data-lenis-prevent data-plano-ficha hidden aria-live="polite" role="dialog" aria-label="Ficha del local"></div>
     </div>
     <div class="plano__fondo" data-plano-fondo hidden></div>
   </div>
