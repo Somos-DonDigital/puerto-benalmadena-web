@@ -193,6 +193,9 @@ const actual = idiomas.find((i) => i.codigo === idioma)!;
   .pie__emblema { width: 1.84em; height: 1.84em; flex: none; display: block; }
   .pie__gigante { display: flex; flex-direction: column; font-size: 1em; line-height: 0.92; letter-spacing: -0.045em; white-space: nowrap; }
   .pie__gigante span, .pie__gigante em { display: block; width: max-content; }
+  .pie__emblema [data-a='anillo'] { transform-box: view-box; transform-origin: 200px 200px; animation: pie-girar 30s linear infinite; }
+  @keyframes pie-girar { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .pie__emblema [data-a='anillo'] { animation: none; } }
   .pie__lockup:focus-visible { outline: 2px solid #fff; outline-offset: 8px; border-radius: 8px; }
   @media (max-width: 700px) {
     .pie__lockup { flex-direction: column; align-items: flex-start; gap: 22px; }

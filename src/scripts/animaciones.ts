@@ -127,9 +127,8 @@ export function iniciarAnimaciones() {
   });
 
   /* ── Emblema del pie ──────────────────────────────────────────────── */
-  const anillo = gsap.to('[data-a="anillo"]', { rotation: 360, svgOrigin: '200 200', duration: 38, ease: 'none', repeat: -1, paused: true });
+  // El anillo gira por CSS (.pie__emblema [data-a="anillo"]), siempre
   if (document.querySelector('[data-a="marca"]')) {
-    ScrollTrigger.create({ trigger: '[data-a="marca"]', start: 'top bottom', end: 'bottom top', onToggle: (s) => (s.isActive ? anillo.play() : anillo.pause()) });
     gsap.from('[data-a="velas"] path', { scaleY: 0, transformOrigin: '50% 100%', duration: 1.4, stagger: 0.1, scrollTrigger: { trigger: '[data-a="marca"]', start: 'top 85%', once: true } });
   }
 

@@ -1,22 +1,17 @@
 ---
-/** Logotipo de cabecera: emblema + «PUERTO DEPORTIVO / de Benalmádena». */
+/** Logotipo de cabecera: solo el isotipo (emblema); el nombre va en el aria-label. */
 import { url } from '../lib/url';
 interface Props { tam?: number }
-const { tam = 54 } = Astro.props;
+const { tam = 64 } = Astro.props;
 ---
 <a class="logo" href={url()} aria-label="Puerto Deportivo de Benalmádena, inicio">
-  <svg width={tam} height={tam} aria-hidden="true"><use href="#emblema" /></svg>
-  <span class="logo__texto">
-    <span class="logo__sup">PUERTO DEPORTIVO</span>
-    <span class="logo__inf d">de Benalmádena</span>
-  </span>
+  <svg width={tam} height={tam} viewBox="0 0 400 400" aria-hidden="true"><use href="#emblema" /></svg>
 </a>
 
 <style>
-  .logo { display: flex; align-items: center; gap: 14px; color: inherit; }
-  .logo svg { flex: 0 0 auto; }
-  .logo__texto { display: flex; flex-direction: column; gap: 5px; }
-  .logo__sup { font: 800 10.5px/1 var(--f-texto); letter-spacing: 0.26em; }
-  .logo__inf { font-size: 27px; line-height: 0.9; white-space: nowrap; }
-  @media (max-width: 420px) { .logo { gap: 10px; } .logo svg { width: 46px; height: 46px; } .logo__inf { font-size: 23px; } }
+  .logo { display: flex; align-items: center; color: inherit; border-radius: 50%; }
+  .logo svg { display: block; flex: 0 0 auto; transition: width 0.4s var(--ease), height 0.4s var(--ease), transform 0.6s var(--ease); }
+  .logo:hover svg { transform: rotate(-12deg); }
+  :global(.cab--fija) .logo svg { width: 54px; height: 54px; border-radius: 50%; box-shadow: 0 0 0 1px var(--linea); }
+  @media (max-width: 420px) { .logo svg { width: 54px; height: 54px; } :global(.cab--fija) .logo svg { width: 48px; height: 48px; } }
 </style>

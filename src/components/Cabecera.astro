@@ -74,7 +74,6 @@ const activo = (href: string) => actual.startsWith(url(href));
   <div class="wrap menu__cuerpo">
     <a class="menu__marca" href={enlaceIdioma(idioma)} aria-label="Puerto Deportivo de Benalmádena, inicio">
       <svg class="menu__emblema" viewBox="0 0 400 400" aria-hidden="true"><use href="#emblema" /></svg>
-      <span class="menu__nombre d"><span>Puerto Deportivo</span><em>de Benalmádena</em></span>
     </a>
     <nav aria-label="Menú principal" class="menu__principal d">
       {menu.map((m, i) => <a href={url(m.href)} style={`--i:${i}`} aria-current={activo(m.href) ? 'page' : undefined}>{m.texto}</a>)}
@@ -148,7 +147,7 @@ const activo = (href: string) => actual.startsWith(url(href));
     .menu__cab { height: 72px; }
     .menu__cuerpo { grid-template-columns: 1fr; align-items: start; align-content: center; gap: 36px; }
     .menu__marca { gap: 18px; }
-    .menu__emblema { width: clamp(104px, 30vw, 150px); }
+    .menu__emblema { width: clamp(150px, 46vw, 220px); }
     .menu__nombre { font-size: clamp(30px, 9.6vw, 48px); }
     .menu__principal { font-size: clamp(28px, 8.4vw, 40px); }
     .menu__tel { font-size: 16px; }

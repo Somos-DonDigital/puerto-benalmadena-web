@@ -5,38 +5,30 @@
  */
 import { enlazarAcciones, registrarPeticion, swal } from './avisos';
 
-/* Cabecera inteligente:
+/* Cabecera fija:
  *  - arriba del todo, transparente sobre la imagen;
- *  - al bajar se fija en blanco y se esconde para dejar ver el contenido;
- *  - en cuanto se sube un poco, vuelve a aparecer deslizándose. */
+ *  - al pasar el límite se fija en blanco entrando deslizada desde arriba
+ *    y se queda siempre visible (sticky); al volver arriba recupera su sitio. */
 function cabecera() {
   const cab = document.querySelector<HTMLElement>('[data-cab]');
   if (!cab) return;
   const limite = () => (window.innerWidth > 900 ? 260 : 160);
-  let ultimo = window.scrollY, pendiente = false;
-
+  let pendiente = false;
   const actualizar = () => {
     pendiente = false;
-    const y = window.scrollY, delta = y - ultimo;
+    const y = window.scrollY;
     const fija = cab.classList.contains('cab--fija');
-    const menuAbierto = document.documentElement.style.overflow === 'hidden';
-
     if (!fija && y > limite()) {
-      // Entra en modo fijo ya escondida (sin animar la salida) si estamos bajando
-      cab.classList.add('cab--sin-trans', 'cab--fija');
-      cab.classList.toggle('cab--oculta', delta > 0);
+      // Se fija escondida sin transición y entra deslizándose
+      cab.classList.add('cab--sin-trans', 'cab--fija', 'cab--oculta');
       void cab.offsetHeight;
       cab.classList.remove('cab--sin-trans');
+      requestAnimationFrame(() => cab.classList.remove('cab--oculta'));
     } else if (fija && y <= 4) {
       cab.classList.remove('cab--fija', 'cab--oculta');
-    } else if (fija && !menuAbierto && Math.abs(delta) > 6) {
-      cab.classList.toggle('cab--oculta', delta > 0 && y > limite());
     }
-    if (Math.abs(delta) > 6) ultimo = y;
   };
   addEventListener('scroll', () => { if (!pendiente) { pendiente = true; requestAnimationFrame(actualizar); } }, { passive: true });
-  // Al usar el teclado dentro de la cabecera, que no se esconda
-  cab.addEventListener('focusin', () => cab.classList.remove('cab--oculta'));
   actualizar();
 }
 
