@@ -134,6 +134,10 @@ export function iniciarAnimaciones() {
     gsap.from('[data-a="velas"] path', { scaleY: 0, transformOrigin: '50% 100%', duration: 1.4, stagger: 0.1, scrollTrigger: { trigger: '[data-a="marca"]', start: 'top 85%', once: true } });
   }
 
+  /* ── Pie por debajo del contenido: sube más despacio que la página ── */
+  const pie = document.querySelector<HTMLElement>('.pie');
+  if (pie) gsap.fromTo(pie, { yPercent: -22 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: pie, start: 'top bottom', end: 'bottom bottom', scrub: true, invalidateOnRefresh: true } });
+
   /* ── Medidas siempre al día ───────────────────────────────────────── */
   // Las imágenes diferidas y las fuentes cambian la altura de la página:
   // se recalculan los puntos de disparo cuando terminan de cargar.
