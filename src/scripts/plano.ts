@@ -40,6 +40,7 @@ export function iniciarPlanos() {
 
 function iniciar(raiz: HTMLElement) {
   const datos: LocalPlano[] = JSON.parse(raiz.querySelector('[data-plano-datos]')!.textContent || '[]');
+  const tx: Record<string, string> = JSON.parse(raiz.dataset.textos || '{}');
   const lienzo = raiz.querySelector<HTMLElement>('[data-plano-mapa]')!;
   const lista = raiz.querySelector<HTMLElement>('[data-plano-lista]')!;
   const ficha = raiz.querySelector<HTMLElement>('[data-plano-ficha]')!;
@@ -55,7 +56,7 @@ function iniciar(raiz: HTMLElement) {
   // Mapa: sin rueda de ratón (ni arrastre en móvil) para no secuestrar el scroll de la página
   const mapa = L.map(lienzo, { scrollWheelZoom: false, zoomControl: false, attributionControl: true, dragging: !movil.matches, tap: false, fadeAnimation: !movil.matches, preferCanvas: true } as L.MapOptions);
   mapa.attributionControl.setPrefix(false);
-  L.control.zoom({ position: 'bottomright', zoomInTitle: 'Acercar', zoomOutTitle: 'Alejar' }).addTo(mapa);
+  L.control.zoom({ position: 'bottomright', zoomInTitle: tx.acercar ?? 'Acercar', zoomOutTitle: tx.alejar ?? 'Alejar' }).addTo(mapa);
   // Teselas de OpenStreetMap (sin clave); el gris se aplica a la capa por CSS.
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 19,
@@ -66,7 +67,7 @@ function iniciar(raiz: HTMLElement) {
   // La rueda siempre desplaza la página. Zoom con Ctrl/⌘ + rueda (como Google Maps)
   // o con los botones +/−; la etiqueta de la esquina se resalta al pasar la rueda.
   const aviso = raiz.querySelector<HTMLElement>('[data-plano-aviso]');
-  if (aviso) aviso.textContent = /Mac|iPhone|iPad/.test(navigator.platform) ? '⌘ + rueda para hacer zoom' : 'Ctrl + rueda para hacer zoom';
+  if (aviso) aviso.textContent = /Mac|iPhone|iPad/.test(navigator.platform) ? tx.zoomMac : tx.zoomPc;
   let tAviso = 0, acumulado = 0, tZoom = 0;
   lienzo.addEventListener('wheel', (e) => {
     if (e.ctrlKey || e.metaKey) {
@@ -119,7 +120,7 @@ function iniciar(raiz: HTMLElement) {
     const ids = new Set(v.map((l) => l.slug));
     marcadores.forEach((m, slug) => (ids.has(slug) ? m.addTo(mapa) : m.remove()));
     chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.planoChip === cat)));
-    if (contador) contador.textContent = `${v.length} ${v.length === 1 ? 'resultado' : 'resultados'}`;
+    if (contador) contador.textContent = `${v.length} ${v.length === 1 ? tx.resultado : tx.resultados}`;
     lista.innerHTML = v.length
       ? v.map((l) => `
         <li><button type="button" class="pl-item" data-slug="${l.slug}" aria-pressed="${sel === l.slug}">
@@ -130,7 +131,7 @@ function iniciar(raiz: HTMLElement) {
             <span class="pl-item__dir">${esc(l.direccion)}</span>
           </span>
         </button></li>`).join('')
-      : '<li class="pl-vacio">No hay locales que coincidan con tu búsqueda.</li>';
+      : `<li class="pl-vacio">${tx.sinResultados}</li>`;
     if (encuadrar && v.length) mapa.fitBounds(L.latLngBounds(v.map((l) => [l.lat, l.lng])), { padding: movil.matches ? [20, 20] : [48, 48], maxZoom: 18 });
   }
 
@@ -161,7 +162,7 @@ function iniciar(raiz: HTMLElement) {
       <span class="pl-ficha__asa" aria-hidden="true"></span>
       <div class="pl-ficha__foto" style="--img:${fondoAvif(l.foto)}">
         ${picture(l.foto, `<img src="${l.foto}" alt="${esc(l.nombre)}">`)}
-        <button type="button" class="pl-ficha__cerrar" data-cerrar aria-label="Cerrar ficha">×</button>
+        <button type="button" class="pl-ficha__cerrar" data-cerrar aria-label="${tx.cerrar}">×</button>
       </div>
       <div class="pl-ficha__cuerpo">
         <span class="eb" style="color:${l.color === '#1D1D1F' ? 'var(--tinta)' : l.color}">${esc(l.catNombre)}</span>
@@ -173,8 +174,8 @@ function iniciar(raiz: HTMLElement) {
           ${l.web ? `<li><a class="pl-web" href="https://${l.web}" target="_blank" rel="noopener">${esc(l.web)}</a></li>` : ''}
         </ul>
         <div class="acciones">
-          <a class="btn btn--oscuro btn--s" href="${l.ficha}">Ver ficha</a>
-          <a class="btn btn--linea btn--s" href="${l.llegar}" target="_blank" rel="noopener">Cómo llegar</a>
+          <a class="btn btn--oscuro btn--s" href="${l.ficha}">${tx.verFicha}</a>
+          <a class="btn btn--linea btn--s" href="${l.llegar}" target="_blank" rel="noopener">${tx.comoLlegar}</a>
         </div>
       </div>`;
     ficha.hidden = false;

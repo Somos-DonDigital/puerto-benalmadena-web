@@ -4,6 +4,8 @@
  * antetítulo, título en serif y entradilla. La cabecera del sitio queda encima.
  */
 import { url } from '../lib/url';
+import type { Idioma } from '../lib/idiomas';
+import { t } from '../lib/i18n';
 interface Props {
   titulo: string;           // admite <em>: esa parte va en gris (titular a dos tonos)
   antetitulo?: string;
@@ -11,14 +13,16 @@ interface Props {
   imagen?: string;
   encuadre?: string;
   migas?: { texto: string; href?: string }[];
+  idioma?: Idioma;
 }
-const { titulo, antetitulo, entradilla, imagen, encuadre = '50% 50%', migas = [] } = Astro.props;
+const { titulo, antetitulo, entradilla, imagen, encuadre = '50% 50%', migas = [], idioma = 'es' } = Astro.props;
+const tx = t(idioma);
 ---
 <section class:list={['pagina-cabeza', { 'pagina-cabeza--sin-foto': !imagen, 'sobre-oscuro': !!imagen }]}>
   {imagen && <img class="pagina-cabeza__img" data-a="hero-img" src={url(imagen)} alt="" style={`object-position:${encuadre}`} />}
   <div class="wrap pagina-cabeza__cont">
-    <nav class="migas" aria-label="Migas de pan" data-a="aparece">
-      <a href={url()}>Inicio</a>
+    <nav class="migas" aria-label={tx.migas} data-a="aparece">
+      <a href={url(idioma === 'en' ? 'en/' : '')}>{tx.inicio}</a>
       {migas.map((m) => (
         <>
           <span aria-hidden="true">/</span>

@@ -7,57 +7,63 @@
 import Icono from './Icono.astro';
 import { locales, categorias, fotoLocal, type Categoria } from '../data/locales';
 import { url, comoLlegar } from '../lib/url';
+import type { Idioma } from '../lib/idiomas';
+import { t } from '../lib/i18n';
+import { categoriasEn, descripcionesEn } from '../data/locales-en';
 
-interface Props { cat?: Categoria | 'todos'; alto?: number }
-const { cat = 'todos', alto = 720 } = Astro.props;
+interface Props { cat?: Categoria | 'todos'; alto?: number; idioma?: Idioma }
+const { cat = 'todos', alto = 720, idioma = 'es' } = Astro.props;
+const en = idioma === 'en';
+const tx = t(idioma);
+const nombreCat = (c: Categoria) => (en ? categoriasEn[c] : categorias[c].nombre);
 
 const datos = locales.map((l) => ({
   slug: l.slug,
   nombre: l.nombre,
   categoria: l.categoria,
-  catNombre: categorias[l.categoria].nombre,
+  catNombre: nombreCat(l.categoria),
   color: categorias[l.categoria].color,
-  descripcion: l.descripcion,
+  descripcion: en ? descripcionesEn[l.slug] ?? l.descripcion : l.descripcion,
   direccion: l.direccion,
   telefono: l.telefono,
   web: l.web,
   lat: l.lat,
   lng: l.lng,
   foto: url(fotoLocal(l)),
-  ficha: url(`locales/${l.slug}/`),
+  ficha: url(en ? `en/businesses/${l.slug}/` : `locales/${l.slug}/`),
   llegar: comoLlegar(l.lat, l.lng),
 }));
 const cuenta = (c: string) => locales.filter((l) => l.categoria === c).length;
 ---
-<div class="plano" data-plano data-cat={cat} style={`--alto:${alto}px`}>
+<div class="plano" data-plano data-cat={cat} style={`--alto:${alto}px`} data-textos={JSON.stringify(tx)}>
   <script type="application/json" data-plano-datos set:html={JSON.stringify(datos)} />
 
   <div class="plano__controles">
-    <div class="chips" role="group" aria-label="Filtrar por categoría">
-      <button type="button" class="chip" data-plano-chip="todos" aria-pressed={cat === 'todos'}>Todos <span class="chip__n">{locales.length}</span></button>
+    <div class="chips" role="group" aria-label={tx.filtrarCat}>
+      <button type="button" class="chip" data-plano-chip="todos" aria-pressed={cat === 'todos'}>{tx.todos} <span class="chip__n">{locales.length}</span></button>
       {Object.entries(categorias).map(([k, c]) => (
         <button type="button" class="chip" data-plano-chip={k} aria-pressed={cat === k}>
-          <span class="punto" style={`background:${c.color}`}></span>{c.nombre} <span class="chip__n">{cuenta(k)}</span>
+          <span class="punto" style={`background:${c.color}`}></span>{nombreCat(k as Categoria)} <span class="chip__n">{cuenta(k)}</span>
         </button>
       ))}
     </div>
     <label class="buscador plano__buscar">
-      <span class="sr">Buscar un local</span>
+      <span class="sr">{tx.buscarSr}</span>
       <Icono n="buscar" t={18} grosor={2} />
-      <input type="search" data-plano-buscar placeholder="Busca un restaurante, tienda…" autocomplete="off" />
+      <input type="search" data-plano-buscar placeholder={tx.buscar} autocomplete="off" />
     </label>
   </div>
 
   <div class="plano__cuerpo">
     <div class="plano__mapa-caja">
-      <div class="plano__mapa" data-plano-mapa role="region" aria-label="Plano del puerto"></div>
+      <div class="plano__mapa" data-plano-mapa role="region" aria-label={tx.planoAria}></div>
       <p class="plano__aviso" data-plano-aviso aria-hidden="true"></p>
-      <button type="button" class="plano__activar" data-plano-activar><Icono n="pin" t={18} />Toca para explorar el mapa</button>
+      <button type="button" class="plano__activar" data-plano-activar><Icono n="pin" t={18} />{tx.explorar}</button>
     </div>
     <div class="plano__panel">
       <p class="plano__contador" data-plano-contador aria-live="polite"></p>
       <ul class="plano__lista" data-plano-lista></ul>
-      <div class="plano__ficha" data-plano-ficha hidden aria-live="polite" role="dialog" aria-label="Ficha del local"></div>
+      <div class="plano__ficha" data-plano-ficha hidden aria-live="polite" role="dialog" aria-label={en ? 'Business details' : 'Ficha del local'}></div>
     </div>
     <div class="plano__fondo" data-plano-fondo hidden></div>
   </div>

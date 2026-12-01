@@ -1,0 +1,101 @@
+---
+/** Contacto (español e inglés): formulario (motivos de la web actual), vías de contacto, horario y cómo llegar. */
+import Pagina from '../layouts/Pagina.astro';
+import Icono from './Icono.astro';
+import Campo from './Campo.astro';
+import Consentimiento from './Consentimiento.astro';
+import { site } from '../data/site';
+import { servicios, serviciosEn } from '../data/servicios';
+import { TIPOS_PETICION, TIPOS_EN } from '../data/peticiones';
+import type { Idioma } from '../lib/idiomas';
+interface Props { idioma?: Idioma }
+const { idioma = 'es' } = Astro.props;
+const en = idioma === 'en';
+const tipos = en ? TIPOS_EN : TIPOS_PETICION;
+const motivos = Object.entries(tipos).map(([valor, t]) => ({ valor, texto: t.texto }));
+const horario = (en ? serviciosEn : servicios).find((s) => s.id === 'capitania')?.lista ?? [];
+const mapa = `https://www.openstreetmap.org/export/embed.html?bbox=${site.coordenadas.lng - 0.006}%2C${site.coordenadas.lat - 0.003}%2C${site.coordenadas.lng + 0.006}%2C${site.coordenadas.lat + 0.003}&layer=mapnik&marker=${site.coordenadas.lat}%2C${site.coordenadas.lng}`;
+const T = en ? {
+  titulo: 'Contact', tituloHtml: 'How can we <em>help you?</em>', entr: 'Write to us and you will receive an acknowledgement with a reference number. Your request goes straight to the right department.',
+  form: 'Contact <em>form.</em>', motivo: 'Reason for your enquiry', nombre: 'First name', apellidos: 'Surname', tel: 'Phone', email: 'Email', empresa: 'Company', msg: 'Message', adj: 'Attachments', adjAyuda: 'Optional. PDF, JPG or PNG, maximum 10 MB.',
+  enviar: 'Send enquiry', consultar: 'Check my request', llamanos: 'Call us', escribenos: 'Email us', horario: 'Harbour office hours',
+  llegar: 'How to get here', llegarT: 'We look forward to seeing you <em>at the harbour office.</em>', google: 'Directions in Google Maps', apple: 'Directions in Apple Maps', mapaT: 'Location of the harbour office on the map',
+} : {
+  titulo: 'Contacto', tituloHtml: '¿En qué podemos <em>ayudarte?</em>', entr: 'Escríbenos y recibirás un acuse con número de referencia. Tu petición llegará directamente al departamento que corresponde.',
+  form: 'Formulario <em>de contacto.</em>', motivo: 'Motivo de la consulta', nombre: 'Nombre', apellidos: 'Apellidos', tel: 'Teléfono', email: 'Correo electrónico', empresa: 'Empresa', msg: 'Mensaje', adj: 'Adjuntos', adjAyuda: 'Opcional. PDF, JPG o PNG, máximo 10 MB.',
+  enviar: 'Enviar consulta', consultar: 'Consultar mi petición', llamanos: 'Llámanos', escribenos: 'Escríbenos', horario: 'Horario de Capitanía',
+  llegar: 'Cómo llegar', llegarT: 'Te esperamos <em>en Capitanía.</em>', google: 'Ruta en Google Maps', apple: 'Ruta en Apple Maps', mapaT: 'Ubicación de Capitanía en el mapa',
+};
+---
+
+<Pagina
+  titulo={T.titulo}
+  tituloHtml={T.tituloHtml}
+  antetitulo={T.titulo}
+  entradilla={T.entr}
+  idioma={idioma}
+  ruta="contacto/"
+  imagen="img/portada/capitania.jpg"
+>
+  <section class="sec">
+    <div class="wrap contacto">
+      <form class="form" data-peticion="otras" novalidate aria-labelledby="form-t">
+        <h2 id="form-t" class="h2" set:html={T.form} />
+        <Campo id="motivo" etiqueta={T.motivo} requerido opciones={motivos} idioma={idioma} />
+        <div class="form__fila">
+          <Campo id="nombre" etiqueta={T.nombre} requerido autocomplete="given-name" idioma={idioma} />
+          <Campo id="apellidos" etiqueta={T.apellidos} requerido autocomplete="family-name" idioma={idioma} />
+        </div>
+        <div class="form__fila">
+          <Campo id="telefono" etiqueta={T.tel} tipo="tel" requerido autocomplete="tel" idioma={idioma} />
+          <Campo id="email" etiqueta={T.email} tipo="email" requerido autocomplete="email" idioma={idioma} />
+        </div>
+        <Campo id="empresa" etiqueta={T.empresa} requerido autocomplete="organization" idioma={idioma} />
+        <Campo id="mensaje" etiqueta={T.msg} area idioma={idioma} />
+        <Campo id="adjuntos" etiqueta={T.adj} tipo="file" ayuda={T.adjAyuda} idioma={idioma} />
+        <Consentimiento idioma={idioma} />
+        <div class="acciones"><button class="btn btn--acento" type="submit">{T.enviar} <Icono n="flecha" t={18} grosor={2} /></button><button class="btn btn--linea" type="button" data-accion="consultar">{T.consultar}</button></div>
+      </form>
+
+      <aside class="contacto__lado">
+        <a class="fila-contacto" href={site.telefonoHref}><span class="fila-contacto__icono"><Icono n="tel" t={22} /></span><span class="fila-contacto__texto"><span class="fila-contacto__etq">{T.llamanos}</span><span class="fila-contacto__valor">952 577 022</span></span></a>
+        <a class="fila-contacto" href={`mailto:${site.email}`}><span class="fila-contacto__icono"><Icono n="mail" t={22} /></span><span class="fila-contacto__texto"><span class="fila-contacto__etq">{T.escribenos}</span><span class="fila-contacto__valor">{site.email}</span></span></a>
+        <div class="caja horario">
+          <p class="eb">{T.horario}</p>
+          <ul>{horario.map((h) => { const [t, r] = h.split(': '); return <li><span>{t}</span><b>{r}</b></li>; })}</ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="como-llegar" class="sec sec--gris" aria-labelledby="llegar-t">
+    <div class="wrap llegar">
+      <div data-r>
+        <p class="eb">{T.llegar}</p>
+        <h2 id="llegar-t" class="h2" set:html={T.llegarT} />
+        <address class="lead llegar__dir">{site.direccion.linea}<br />{site.direccion.cp} {site.direccion.localidad}, {site.direccion.provincia}</address>
+        <div class="acciones">
+          <a class="btn btn--oscuro" href={site.rutas.google} target="_blank" rel="noopener">{T.google} <Icono n="diagonal" t={18} /></a>
+          <a class="btn btn--linea" href={site.rutas.apple} target="_blank" rel="noopener">{T.apple}</a>
+        </div>
+      </div>
+      <div class="llegar__mapa" data-r>
+        <iframe title={T.mapaT} src={mapa} loading="lazy"></iframe>
+      </div>
+    </div>
+  </section>
+</Pagina>
+
+<style>
+  .contacto { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
+  .contacto .h2 { margin-bottom: 12px; }
+  .contacto__lado { position: sticky; top: 100px; display: flex; flex-direction: column; gap: 12px; }
+  .horario ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .horario li { display: flex; flex-direction: column; gap: 2px; font-size: 14px; color: var(--tinta-2); }
+  .horario b { color: var(--tinta); font-size: 16px; }
+  .llegar { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 80px); align-items: center; }
+  .llegar__dir { font-style: normal; margin: 24px 0 32px; }
+  .llegar__mapa { border-radius: var(--r-xl); overflow: hidden; aspect-ratio: 16 / 11; background: var(--gris-2); }
+  .llegar__mapa iframe { width: 100%; height: 100%; border: 0; filter: grayscale(1); }
+  @media (max-width: 900px) { .contacto, .llegar { grid-template-columns: 1fr; } .contacto__lado { position: static; } }
+</style>

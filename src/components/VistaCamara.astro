@@ -1,0 +1,57 @@
+---
+/** Cámara en directo (español e inglés): visor, aviso de privacidad y notas técnicas (pliego). */
+import Pagina from '../layouts/Pagina.astro';
+import Icono from './Icono.astro';
+import { url } from '../lib/url';
+import type { Idioma } from '../lib/idiomas';
+interface Props { idioma?: Idioma }
+const { idioma = 'es' } = Astro.props;
+const T = idioma === 'en' ? {
+  titulo: 'Live camera', tituloHtml: 'The marina, <em>right now.</em>', entr: 'Real-time image from the control tower of Benalmádena Marina.',
+  alt: 'Fallback image: Puerto Marina basin', estado: 'SIGNAL NOT YET CONNECTED',
+  p1: 'Privacy', p1t: 'The framing and resolution are designed so that people and number plates cannot be identified. No images are recorded or stored on this website.',
+  p2: 'Secure streaming', p2t: 'The signal is delivered through an intermediate streaming service over HTTPS, so the camera is never exposed directly to the internet.',
+  p3: 'Fallback image', p3t: 'If the camera is unavailable, a still image of the marina is shown automatically.',
+} : {
+  titulo: 'Cámara en directo', tituloHtml: 'El puerto, <em>ahora mismo.</em>', entr: 'Imagen en tiempo real desde la torre de control del Puerto Deportivo de Benalmádena.',
+  alt: 'Imagen de respaldo: dársena de Puerto Marina', estado: 'SEÑAL PENDIENTE DE CONECTAR',
+  p1: 'Privacidad', p1t: 'El encuadre y la resolución están pensados para que no se pueda identificar a personas ni matrículas. No se graban ni se conservan imágenes en esta web.',
+  p2: 'Emisión segura', p2t: 'La señal se sirve a través de un servicio de streaming intermedio, con HTTPS, para no exponer la cámara directamente a Internet.',
+  p3: 'Imagen de respaldo', p3t: 'Si la cámara no está disponible, se muestra automáticamente una imagen fija del puerto.',
+};
+---
+
+<Pagina
+  titulo={T.titulo}
+  tituloHtml={T.tituloHtml}
+  antetitulo={T.titulo}
+  entradilla={T.entr}
+  idioma={idioma}
+  ruta="camara/"
+  imagen="img/portada/panoramica-noria.jpg"
+>
+  <section class="sec">
+    <div class="wrap">
+      <div class="visor" data-r>
+        <img src={url('img/portada/panoramica-noria.jpg')} alt={T.alt} />
+        <span class="visor__estado"><span></span>{T.estado}</span>
+      </div>
+      <div class="rejilla rejilla--3 notas">
+        <div class="caja" data-r><Icono n="usuario" t={26} /><h2 class="h3">{T.p1}</h2><p>{T.p1t}</p></div>
+        <div class="caja" data-r><Icono n="web" t={26} /><h2 class="h3">{T.p2}</h2><p>{T.p2t}</p></div>
+        <div class="caja" data-r><Icono n="reloj" t={26} /><h2 class="h3">{T.p3}</h2><p>{T.p3t}</p></div>
+      </div>
+    </div>
+  </section>
+</Pagina>
+
+<style>
+  .visor { position: relative; border-radius: var(--r-xl); overflow: hidden; aspect-ratio: 16 / 9; background: var(--negro); }
+  .visor img { width: 100%; height: 100%; object-fit: cover; }
+  .visor__estado { position: absolute; left: 20px; top: 20px; display: flex; align-items: center; gap: 8px; background: rgba(0, 0, 0, 0.72); color: #fff; font-size: 12px; font-weight: 700; letter-spacing: 0.16em; padding: 10px 14px; border-radius: 999px; }
+  .visor__estado span { width: 8px; height: 8px; border-radius: 50%; background: var(--acento-claro); }
+  .notas { margin-top: 16px; }
+  .notas .caja { display: flex; flex-direction: column; gap: 14px; }
+  .notas :global(svg) { color: var(--acento); }
+  .notas p { color: var(--tinta-2); font-size: 15px; line-height: 1.6; }
+</style>

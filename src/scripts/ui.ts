@@ -75,9 +75,10 @@ function boletin() {
       if ((f.elements.namedItem('web') as HTMLInputElement)?.value) return;
       const email = f.elements.namedItem('email') as HTMLInputElement;
       const priv = f.elements.namedItem('privacidad') as HTMLInputElement;
-      if (!email.checkValidity()) return swal.fire({ icon: 'warning', title: 'Revisa tu correo', text: 'Escribe una dirección de correo válida.' });
-      if (!priv.checked) return swal.fire({ icon: 'warning', title: 'Falta un paso', text: 'Para suscribirte tienes que aceptar la política de privacidad.' });
-      swal.fire({ icon: 'success', title: '¡Ya estás dentro!', html: 'Te enviaremos un correo para confirmar la suscripción.<p style="margin-top:12px;font-size:13px">Versión de trabajo: el alta real se activará con el gestor de contenidos.</p>' });
+      const en = document.documentElement.lang === 'en';
+      if (!email.checkValidity()) return swal.fire({ icon: 'warning', title: en ? 'Check your email' : 'Revisa tu correo', text: en ? 'Enter a valid email address.' : 'Escribe una dirección de correo válida.' });
+      if (!priv.checked) return swal.fire({ icon: 'warning', title: en ? 'One more step' : 'Falta un paso', text: en ? 'To subscribe you need to accept the privacy policy.' : 'Para suscribirte tienes que aceptar la política de privacidad.' });
+      swal.fire({ icon: 'success', title: en ? 'You’re in!' : '¡Ya estás dentro!', html: en ? 'We will send you an email to confirm your subscription.<p style="margin-top:12px;font-size:13px">Working version: real sign-up will be enabled with the CMS.</p>' : 'Te enviaremos un correo para confirmar la suscripción.<p style="margin-top:12px;font-size:13px">Versión de trabajo: el alta real se activará con el gestor de contenidos.</p>' });
       f.reset();
     }),
   );

@@ -11,6 +11,7 @@ import Icono from './Icono.astro';
 import { site } from '../data/site';
 import { url, miles } from '../lib/url';
 import type { Idioma } from '../lib/idiomas';
+import { enlace } from '../lib/i18n';
 
 export interface TextosPortada {
   titulo: string;
@@ -58,8 +59,10 @@ const horas = ['8:00 – 14:30', '8:00 – 17:30', '8:00 – 19:30'];
       <h1 class="h1"><span class="ln"><span data-a="linea">{t.linea1}</span></span><span class="ln"><span data-a="linea"><em>{t.linea2}</em></span></span></h1>
       <p class="hero__p" data-a="aparece">{t.entradilla}</p>
       <div class="acciones" data-a="aparece">
-        <a class="btn btn--blanco" href={`mailto:${site.email}`}>{t.reservar} <Icono n="flecha" t={18} grosor={2} /></a>
-        <a class="btn btn--cristal" href={url('directorio/')}>{t.explorar}</a>
+        {idioma === 'en'
+          ? <button class="btn btn--blanco" type="button" data-accion="reservar">{t.reservar} <Icono n="flecha" t={18} grosor={2} /></button>
+          : <a class="btn btn--blanco" href={`mailto:${site.email}`}>{t.reservar} <Icono n="flecha" t={18} grosor={2} /></a>}
+        <a class="btn btn--cristal" href={enlace(idioma, 'directorio/')}>{t.explorar}</a>
       </div>
     </div>
   </section>
@@ -74,18 +77,18 @@ const horas = ['8:00 – 14:30', '8:00 – 17:30', '8:00 – 19:30'];
     <div class="wrap">
       <div class="cabeza" data-r>
         <div class="cabeza__titulo"><p class="eb">{t.serviciosEb}</p><h2 class="h2">{t.serviciosT} <em>{t.serviciosEm}</em></h2></div>
-        <a class="btn btn--oscuro" href={url('tarifas/')}>{t.tarifas}</a>
+        <a class="btn btn--oscuro" href={enlace(idioma, 'tarifas/')}>{t.tarifas}</a>
       </div>
       <div class="rejilla rejilla--3">
         {servicios.map((s) => (
-          <a class="tarjeta zoom" href={url(`servicios/#${s.id}`)} data-r>
+          <a class="tarjeta zoom" href={enlace(idioma, `servicios/#${s.id}`)} data-r>
             <span class="tarjeta__foto"><img src={url(s.img)} alt="" loading="lazy" /></span>
             <span class="tarjeta__cuerpo"><span class="eb">{s.tag}</span><span class="h3">{s.t}</span><span class="tarjeta__texto">{s.d}</span></span>
           </a>
         ))}
       </div>
       <div class="cta-fin">
-        <a class="btn btn--oscuro" href={`mailto:${site.email}`}>{t.contactar} <Icono n="flecha" t={18} grosor={2} /></a>
+        <a class="btn btn--oscuro" href={idioma === 'en' ? url('en/contact/') : `mailto:${site.email}`}>{t.contactar} <Icono n="flecha" t={18} grosor={2} /></a>
         <span>{t.llamanos} <a class="tel" href={site.telefonoHref}>+34 952 577 022</a></span>
       </div>
     </div>

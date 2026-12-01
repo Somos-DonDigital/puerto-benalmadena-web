@@ -1,0 +1,98 @@
+---
+/** Página de evento o noticia (español e inglés): cabecera con la foto, ficha, texto, calendario y compartir. */
+import { render, type CollectionEntry } from 'astro:content';
+import Pagina from '../layouts/Pagina.astro';
+import Icono from './Icono.astro';
+import Cartel from './Cartel.astro';
+import CtaFinal from './CtaFinal.astro';
+import { url, fechaLarga } from '../lib/url';
+import type { Idioma } from '../lib/idiomas';
+
+interface Props { n: CollectionEntry<'novedades'>; todas: CollectionEntry<'novedades'>[]; trad?: CollectionEntry<'novedadesEn'>; trads?: CollectionEntry<'novedadesEn'>[]; idioma?: Idioma }
+const { n, todas, trad, trads = [], idioma = 'es' } = Astro.props;
+const en = idioma === 'en' && !!trad;
+const { Content } = await render(en ? trad! : n);
+const d = { ...n.data, ...(en ? trad!.data : {}) };
+const otras = todas.filter((x) => x.id !== n.id).sort((a, b) => b.data.fecha.valueOf() - a.data.fecha.valueOf()).slice(0, 3);
+const esEvento = d.tipo === 'evento';
+const enDe = (id: string) => (en ? trads.find((x) => x.id === id)?.data : undefined);
+const T = en ? {
+  evento: 'Event', noticia: 'News', migas: 'Events & news', migasHref: 'en/events/', publicado: 'Published', cuando: 'When', donde: 'Where', inscribete: 'Register', calendario: 'Add to calendar', compartir: 'Share',
+  nota: 'Editorial note', galeria: 'Gallery', galeriaAria: 'Photo gallery', mas: 'Keep <em>exploring.</em>', verTodos: 'View all', contactar: 'Contact the marina', fecha: (x: Date) => x.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Madrid' }),
+} : {
+  evento: 'Evento', noticia: 'Noticia', migas: 'Eventos y noticias', migasHref: 'eventos-y-noticias/', publicado: 'Publicado', cuando: 'Cuándo', donde: 'Dónde', inscribete: 'Inscríbete', calendario: 'Añadir al calendario', compartir: 'Compartir',
+  nota: 'Nota editorial', galeria: 'Galería', galeriaAria: 'Galería de fotos', mas: 'Sigue <em>descubriendo.</em>', verTodos: 'Ver todos', contactar: 'Contactar con el puerto', fecha: fechaLarga,
+};
+---
+
+<Pagina
+  titulo={d.titulo}
+  tituloHtml={d.titulo}
+  descripcion={d.resumen}
+  antetitulo={esEvento ? T.evento : T.noticia}
+  idioma={idioma}
+  ruta={`eventos-y-noticias/${n.id}/`}
+  imagen={d.imagen}
+  encuadre={d.cartel.encuadre}
+  migas={[{ texto: T.migas, href: T.migasHref }, { texto: d.tituloCorto }]}
+>
+  <article class="sec">
+    <div class="wrap articulo">
+      <aside class="articulo__lado" data-r>
+        <div class="caja articulo__ficha">
+          <dl>
+            <div><dt>{T.publicado}</dt><dd><time datetime={d.fecha.toISOString().slice(0, 10)}>{T.fecha(d.fecha)}</time></dd></div>
+            {d.cuando && <div><dt>{T.cuando}</dt><dd>{d.cuando}</dd></div>}
+            {d.lugar && <div><dt>{T.donde}</dt><dd>{d.lugar}</dd></div>}
+          </dl>
+          <div class="acciones">
+            {d.inscripcion && <a class="btn btn--acento" href={d.inscripcion} target="_blank" rel="noopener">{T.inscribete} <Icono n="diagonal" t={18} /></a>}
+            {esEvento && d.inicio && <a class="btn btn--linea" href={url(`eventos-y-noticias/${n.id}.ics`)} download={`${n.id}.ics`}><Icono n="calendario" t={18} />{T.calendario}</a>}
+            <button class="btn btn--linea" type="button" data-accion="compartir" data-titulo={d.titulo}><Icono n="compartir" t={18} />{T.compartir}</button>
+          </div>
+        </div>
+        {d.nota && !en && <div class="aviso"><strong>{T.nota}</strong>{d.nota}</div>}
+      </aside>
+      <div class="articulo__cuerpo" data-r>
+        <p class="articulo__entradilla d">{d.resumen}</p>
+        <figure class="articulo__fig"><img src={url(d.imagen)} alt={d.alt} /></figure>
+        <div class="prosa"><Content /></div>
+        {d.galeria.length > 0 && (
+          <section class="galeria" aria-label={T.galeriaAria}>
+            <h2 class="h3">{T.galeria}</h2>
+            <ul class="galeria__lista">
+              {d.galeria.map((g) => <li><a href={url(g.src)} target="_blank" rel="noopener"><img src={url(g.src)} alt={g.alt} loading="lazy" /></a></li>)}
+            </ul>
+          </section>
+        )}
+      </div>
+    </div>
+  </article>
+
+  <section class="sec sec--gris" aria-labelledby="mas-t">
+    <div class="wrap">
+      <div class="cabeza" data-r>
+        <div class="cabeza__titulo"><p class="eb">{T.migas}</p><h2 id="mas-t" class="h2" set:html={T.mas} /></div>
+        <a class="btn btn--linea" href={url(T.migasHref)}>{T.verTodos}</a>
+      </div>
+      <ul class="rejilla rejilla--3 mas">{otras.map((x) => <li data-r><Cartel n={x} en={enDe(x.id)} /></li>)}</ul>
+      <CtaFinal texto={T.contactar} idioma={idioma} />
+    </div>
+  </section>
+</Pagina>
+
+<style>
+  .galeria { margin-top: 48px; }
+  .galeria__lista { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; margin-top: 20px; }
+  .galeria__lista img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r-m); display: block; }
+  .articulo { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
+  .articulo__lado { position: sticky; top: 100px; display: flex; flex-direction: column; gap: 12px; }
+  .articulo__ficha dl { margin: 0 0 24px; display: flex; flex-direction: column; gap: 16px; }
+  .articulo__ficha dt { font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--tinta-2); }
+  .articulo__ficha dd { margin: 4px 0 0; font-weight: 700; font-size: 17px; }
+  .articulo__entradilla { font-size: clamp(28px, 2.6vw, 40px); line-height: 1.12; max-width: 820px; }
+  .articulo__fig { margin: 40px 0; border-radius: var(--r-xl); overflow: hidden; background: var(--gris); max-width: 820px; }
+  .articulo__fig img { width: 100%; max-height: 640px; object-fit: contain; margin: 0 auto; }
+  .mas { list-style: none; gap: 24px; }
+  @media (max-width: 1000px) { .articulo { grid-template-columns: 1fr; } .articulo__lado { position: static; order: 2; } }
+</style>

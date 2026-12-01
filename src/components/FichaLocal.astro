@@ -1,0 +1,125 @@
+---
+/** Ficha de establecimiento (español e inglés): foto completa, descripción, datos de contacto y otros locales. */
+import Pagina from '../layouts/Pagina.astro';
+import Icono from './Icono.astro';
+import TarjetaLocal from './TarjetaLocal.astro';
+import CtaFinal from './CtaFinal.astro';
+import { locales, categorias, fotosLocal, type Local } from '../data/locales';
+import { categoriasEn, etiquetasEn, descripcionesEn } from '../data/locales-en';
+import { url, comoLlegar } from '../lib/url';
+import { rutaEn } from '../lib/i18n';
+import type { Idioma } from '../lib/idiomas';
+
+interface Props { l: Local; idioma?: Idioma }
+const { l, idioma = 'es' } = Astro.props;
+const en = idioma === 'en';
+const c = categorias[l.categoria];
+const cNombre = en ? categoriasEn[l.categoria] : c.nombre;
+const [cBase, cQuery] = c.ruta.split('?');
+const cRuta = en ? (rutaEn(cBase) ?? 'en/marina-map/') + (cQuery ? `?${cQuery}` : '') : c.ruta;
+const descripcion = en ? descripcionesEn[l.slug] ?? l.descripcion : l.descripcion;
+const etiquetas = en ? l.etiquetas.map((e) => etiquetasEn[e] ?? e) : l.etiquetas;
+const otros = locales.filter((x) => x.categoria === l.categoria && x.slug !== l.slug).slice(0, 4);
+const tel = l.telefono ? `tel:+34${l.telefono.replace(/\s/g, '')}` : undefined;
+const fotos = fotosLocal(l).map((f) => url(f));
+const zona = `https://www.openstreetmap.org/?mlat=${l.lat}&mlon=${l.lng}#map=19/${l.lat}/${l.lng}`;
+const tx = en
+  ? { fotos: 'Photos', foto: (i: number, n: number) => `Photo ${i} of ${n}`, llamar: 'Call', llegar: 'Directions', mapa: 'View on map', compartir: 'Share', tambien: 'Also <em>at the marina.</em>', verPlano: 'View the map', contactar: 'Contact the marina' }
+  : { fotos: 'Fotos', foto: (i: number, n: number) => `Foto ${i} de ${n}`, llamar: 'Llamar', llegar: 'Cómo llegar', mapa: 'Ver en el mapa', compartir: 'Compartir', tambien: 'También <em>en el puerto.</em>', verPlano: 'Ver el plano', contactar: 'Contactar con el puerto' };
+---
+
+<Pagina
+  titulo={l.nombre}
+  descripcion={descripcion}
+  antetitulo={cNombre}
+  imagen="img/portada/dia-paseo.jpg"
+  migas={[{ texto: cNombre, href: cRuta }, { texto: l.nombre }]}
+  idioma={idioma}
+  ruta={`locales/${l.slug}/`}
+>
+  <section class="sec">
+    <div class="wrap ficha">
+      <!-- Galería: foto principal completa + miniaturas (si el local tiene más de una) -->
+      <div class="galeria" data-galeria data-r>
+        <div class="ficha__foto" style={`--img:url('${fotos[0]}')`} data-galeria-principal>
+          <img src={fotos[0]} alt={l.nombre} />
+          {fotos.length > 1 && <span class="galeria__n num" data-galeria-n>1 / {fotos.length}</span>}
+        </div>
+        {fotos.length > 1 && (
+          <ul class="galeria__miniaturas" aria-label={tx.fotos}>
+            {fotos.map((f, i) => (
+              <li><button type="button" data-foto={f} aria-label={tx.foto(i + 1, fotos.length)} aria-pressed={i === 0 ? 'true' : 'false'} style={`--img:url('${f}')`}><img src={f} alt="" loading="lazy" /></button></li>
+            ))}
+          </ul>
+        )}
+      </div>
+      <div class="ficha__t" data-r>
+        <ul class="ficha__etq">{etiquetas.map((e) => <li class="pildora">{e}</li>)}</ul>
+        <p class="lead ficha__desc">{descripcion}</p>
+        <ul class="ficha__datos">
+          <li><Icono n="pin" /><span>{l.direccion}</span></li>
+          {l.telefono && <li><Icono n="tel" /><a href={tel}><b>{l.telefono}</b></a></li>}
+          {l.web && <li><Icono n="web" /><a class="lnk" href={`https://${l.web}`} target="_blank" rel="noopener">{l.web}</a></li>}
+        </ul>
+        <div class="acciones">
+          {tel && <a class="btn btn--acento" href={tel}><Icono n="tel" t={18} />{tx.llamar}</a>}
+          <a class="btn btn--oscuro" href={comoLlegar(l.lat, l.lng)} target="_blank" rel="noopener">{tx.llegar} <Icono n="diagonal" t={18} /></a>
+          <a class="btn btn--linea" href={zona} target="_blank" rel="noopener">{tx.mapa}</a>
+          <button class="btn btn--linea btn--icono btn--l" type="button" data-accion="compartir" data-titulo={l.nombre} aria-label={tx.compartir}><Icono n="compartir" /></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {otros.length > 0 && (
+    <section class="sec sec--gris" aria-labelledby="otros-t">
+      <div class="wrap">
+        <div class="cabeza" data-r>
+          <div class="cabeza__titulo"><p class="eb">{cNombre}</p><h2 id="otros-t" class="h2" set:html={tx.tambien} /></div>
+          <a class="btn btn--linea" href={url(en ? 'en/marina-map/' : 'directorio/')}>{tx.verPlano}</a>
+        </div>
+        <div class="rejilla rejilla--4">{otros.map((o) => <div data-r><TarjetaLocal l={o} idioma={idioma} /></div>)}</div>
+        <CtaFinal texto={tx.contactar} idioma={idioma} />
+      </div>
+    </section>
+  )}
+</Pagina>
+
+<style>
+  .ficha { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
+  /* Foto completa sobre la misma imagen desenfocada: nunca se recorta */
+  .ficha__foto { position: relative; border-radius: var(--r-xl); overflow: hidden; aspect-ratio: 4 / 3.4; background: var(--gris); }
+  .ficha__foto::before { content: ''; position: absolute; inset: -30px; background: var(--img) center / cover; filter: blur(30px); opacity: 0.5; }
+  .ficha__foto img { position: relative; width: 100%; height: 100%; object-fit: contain; }
+  .galeria__n { position: absolute; right: 16px; bottom: 16px; background: rgba(0, 0, 0, 0.65); color: #fff; font-size: 13px; font-weight: 700; padding: 6px 12px; border-radius: 999px; }
+  .galeria__miniaturas { list-style: none; display: flex; gap: 10px; margin-top: 12px; overflow-x: auto; }
+  .galeria__miniaturas button { position: relative; width: 88px; height: 88px; border-radius: 14px; overflow: hidden; border: 2px solid transparent; padding: 0; cursor: pointer; background: var(--gris); }
+  .galeria__miniaturas button[aria-pressed='true'] { border-color: var(--tinta); }
+  .galeria__miniaturas img { width: 100%; height: 100%; object-fit: cover; }
+  .ficha__etq { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+  .ficha__desc { color: var(--tinta); font-size: clamp(18px, 1.45vw, 21px); }
+  .ficha__datos { list-style: none; margin: 32px 0; border-top: 1px solid var(--linea-suave); }
+  .ficha__datos li { display: flex; gap: 14px; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--linea-suave); }
+  .ficha__datos :global(svg) { flex: 0 0 auto; color: var(--acento); }
+  @media (max-width: 900px) { .ficha { grid-template-columns: 1fr; } }
+</style>
+
+<script>
+  import { avif, fondo } from '../lib/avif';
+  // Cambiar la foto principal al pulsar una miniatura
+  document.querySelectorAll<HTMLElement>('[data-galeria]').forEach((g) => {
+    const principal = g.querySelector<HTMLElement>('[data-galeria-principal]')!;
+    const img = principal.querySelector('img')!;
+    const n = g.querySelector('[data-galeria-n]');
+    const botones = [...g.querySelectorAll<HTMLButtonElement>('[data-foto]')];
+    botones.forEach((b, i) => b.addEventListener('click', () => {
+      const foto = b.dataset.foto!;
+      const fuente = img.parentElement?.querySelector('source');
+      if (fuente) { fuente.srcset = avif(foto); fuente.removeAttribute('sizes'); }
+      img.src = foto;
+      principal.style.setProperty('--img', fondo(foto));
+      botones.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      if (n) n.textContent = `${i + 1} / ${botones.length}`;
+    }));
+  });
+</script>

@@ -5,6 +5,8 @@
  */
 import Base from './Base.astro';
 import CabezaPagina from '../components/CabezaPagina.astro';
+import type { Idioma } from '../lib/idiomas';
+import { pareja } from '../lib/i18n';
 
 interface Props {
   titulo: string;            // <title> (texto plano)
@@ -15,10 +17,15 @@ interface Props {
   imagen?: string;
   encuadre?: string;
   migas?: { texto: string; href?: string }[];
+  idioma?: Idioma;
+  /** Ruta española de esta página (p. ej. 'servicios/'): enlaza su pareja en inglés. */
+  ruta?: string;
 }
 const p = Astro.props;
+const idioma = p.idioma ?? 'es';
+const alternativas = p.ruta !== undefined ? pareja(p.ruta) : {};
 ---
-<Base titulo={p.titulo} descripcion={p.descripcion ?? p.entradilla} imagen={p.imagen}>
+<Base titulo={p.titulo} descripcion={p.descripcion ?? p.entradilla} imagen={p.imagen} idioma={idioma} alternativas={alternativas}>
   <CabezaPagina
     titulo={p.tituloHtml ?? p.titulo}
     antetitulo={p.antetitulo}
@@ -26,6 +33,7 @@ const p = Astro.props;
     imagen={p.imagen}
     encuadre={p.encuadre}
     migas={p.migas ?? [{ texto: p.titulo }]}
+    idioma={idioma}
   >
     <slot name="cabeza" />
   </CabezaPagina>

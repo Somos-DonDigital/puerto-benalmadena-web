@@ -122,3 +122,41 @@ export const enlacesLegales = [
   { texto: 'Declaración de accesibilidad', href: 'accesibilidad/' },
   { texto: 'Créditos', href: 'creditos/' },
 ];
+
+/** Pie en inglés: mismas columnas; Transparencia y textos legales se publican en español. */
+export const columnasPieEn = [
+  { titulo: 'Sailors', enlaces: [
+    { texto: 'Berth management', href: 'en/services/#amarres' },
+    { texto: '2026 rates', href: 'en/rates/' },
+    { texto: 'Home berth application', href: 'en/home-berth/' },
+    { texto: 'Berth waiting list (ES)', href: 'transparencia/amarres/' },
+    { texto: 'Boatyard services', href: 'en/services/#varadero' },
+    { texto: 'Boat charter', href: 'en/services/#charter' },
+  ] },
+  { titulo: 'Enjoy the marina', enlaces: [
+    { texto: 'Restaurants', href: 'en/restaurants/' },
+    { texto: 'Shops', href: 'en/shops/' },
+    { texto: 'Marina map', href: 'en/marina-map/' },
+    { texto: 'Events & news', href: 'en/events/' },
+    { texto: 'Live camera', href: 'en/live-camera/' },
+  ] },
+  { titulo: 'Transparency', enlaces: [
+    { texto: 'Transparency portal', href: 'en/transparency/' },
+    { texto: 'Procurement (ES)', href: 'transparencia/contratacion/' },
+    { texto: 'Jobs (ES)', href: 'empleo/' },
+    { texto: 'Budgets (ES)', href: 'transparencia/presupuestos/' },
+  ] },
+  { titulo: 'Contact', enlaces: [
+    { texto: 'Contact form', href: 'en/contact/' },
+    { texto: 'How to get here', href: 'en/contact/#como-llegar' },
+    { texto: 'info@puertobenalmadena.es', href: 'mailto:info@puertobenalmadena.es' },
+    { texto: '+34 952 577 022', href: 'tel:+34952577022' },
+  ] },
+];
+export const enlacesLegalesEn = [
+  { texto: 'Legal notice (ES)', href: 'aviso-legal/' },
+  { texto: 'Privacy policy (ES)', href: 'politica-de-privacidad/' },
+  { texto: 'Cookie policy (ES)', href: 'politica-de-cookies/' },
+  { texto: 'Accessibility statement (ES)', href: 'accesibilidad/' },
+  { texto: 'Credits (ES)', href: 'creditos/' },
+];

@@ -10,6 +10,7 @@ import Logo from './Logo.astro';
 import Icono from './Icono.astro';
 import { menuPrincipal, menuInstitucional, site } from '../data/site';
 import { url, esExterno } from '../lib/url';
+import { rutaEn } from '../lib/i18n';
 import { CODIGOS, IDIOMAS, MENU, UI, enlaceIdioma, type Idioma } from '../lib/idiomas';
 
 interface Props { idioma?: Idioma; alternativas?: Partial<Record<Idioma, string>> }
@@ -17,19 +18,22 @@ const { idioma = 'es', alternativas = {} } = Astro.props;
 const actual = Astro.url.pathname;
 /** Etiquetas traducidas. Mientras no haya traducción completa, enlazan a las páginas en español. */
 const etiquetas = MENU[idioma] ?? {};
-const menu = menuPrincipal.map((m) => ({ ...m, texto: etiquetas[m.texto] ?? m.texto }));
+const menu = menuPrincipal.map((m) => ({ ...m, texto: etiquetas[m.texto] ?? m.texto, href: idioma === 'en' ? rutaEn(m.href) ?? m.href : m.href }));
+/** Barra de información pública: en inglés, con etiquetas traducidas (los contenidos oficiales están en español). */
+const INST_EN: Record<string, string> = { 'Portal de Transparencia': 'Transparency', 'Contratación': 'Procurement', 'Empleo': 'Jobs', 'Canal de denuncias': 'Whistleblowing channel' };
+const inst = menuInstitucional.map((m) => idioma === 'en' ? { ...m, texto: INST_EN[m.texto] ?? m.texto, href: m.href === 'transparencia/' ? 'en/transparency/' : m.href } : m);
 const ui = UI[idioma];
 const activo = (href: string) => actual.startsWith(url(href));
 ---
 <div class="inst solo-escritorio">
   <div class="wrap inst__cont">
     <nav aria-label="Información pública" class="inst__nav">
-      {menuInstitucional.map((m) => (
+      {inst.map((m) => (
         <a class="ul" href={url(m.href)} {...(esExterno(m.href) ? { target: '_blank', rel: 'noopener' } : {})}>{m.texto}</a>
       ))}
     </nav>
     <div class="inst__der num">
-      <span>36°35′ N · 4°31′ O</span>
+      <span>{idioma === 'en' ? '36°35′ N · 4°31′ W' : '36°35′ N · 4°31′ O'}</span>
       <span class="idioma">
         {CODIGOS.map((c, i) => (
           <>
@@ -51,7 +55,7 @@ const activo = (href: string) => actual.startsWith(url(href));
       ))}
     </nav>
     <div class="cab__acc">
-      <a class="btn btn--blanco btn--s cab__reservar" href={url('tarifas/#reserva')}>{ui.reservar}</a>
+      <a class="btn btn--blanco btn--s cab__reservar" href={url(idioma === 'en' ? 'en/rates/#reserva' : 'tarifas/#reserva')}>{ui.reservar}</a>
       <button class="btn btn--cristal btn--s btn--icono cab__menu" type="button" data-menu-abrir aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
         <Icono n="menu" />
       </button>
@@ -80,13 +84,13 @@ const activo = (href: string) => actual.startsWith(url(href));
     </nav>
   </div>
   <nav class="wrap menu__inst" aria-label="Información pública">
-    {menuInstitucional.map((m) => (
+    {inst.map((m) => (
       <a href={url(m.href)} {...(esExterno(m.href) ? { target: '_blank', rel: 'noopener' } : {})}>{m.texto}</a>
     ))}
   </nav>
   <div class="wrap menu__pie">
     <a class="menu__tel" href={site.telefonoHref}>{site.telefono}</a>
-    <a class="btn btn--blanco menu__btn" href={url('tarifas/#reserva')}>{ui.reservar}</a>
+    <a class="btn btn--blanco menu__btn" href={url(idioma === 'en' ? 'en/rates/#reserva' : 'tarifas/#reserva')}>{ui.reservar}</a>
   </div>
 </div>
 

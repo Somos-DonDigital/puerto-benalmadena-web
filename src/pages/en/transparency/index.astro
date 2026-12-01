@@ -1,0 +1,97 @@
+---
+/**
+ * Transparency (English): access page to the Transparency Portal. The official
+ * documents are published in Spanish (Law 19/2013 and Andalusian Law 1/2014).
+ */
+import Pagina from '../../../layouts/Pagina.astro';
+import Icono from '../../../components/Icono.astro';
+import CtaFinal from '../../../components/CtaFinal.astro';
+import { categorias } from '../../../data/transparencia';
+import { site } from '../../../data/site';
+import { url } from '../../../lib/url';
+
+const CAT: Record<string, string> = {
+  institucional: 'Institutional and organisational', normativa: 'Regulations', economica: 'Economic and budgetary',
+  contratos: 'Contracts, agreements and grants', retribuciones: 'Remuneration', otros: 'Other information',
+};
+const ITEM: Record<string, string> = {
+  'Organigrama y Consejo de Administración': 'Organisation chart and Board of Directors',
+  'Empleo: procesos de selección y bolsa': 'Jobs: recruitment processes and job pool',
+  'Listado de consejeros 2023-2027': 'Board members 2023-2027',
+  'Datos para atención al ciudadano': 'Public information contact details',
+  'Estatutos del Puerto Deportivo de Benalmádena': 'Articles of association',
+  'Regulación chárter': 'Charter regulations',
+  'Presupuestos anuales': 'Annual budgets',
+  'Informes de auditoría': 'Audit reports',
+  'Inmovilizado material': 'Fixed assets',
+  'Perfil del contratante y expedientes': 'Contractor profile and tenders',
+  'Retribuciones de las personas de máxima responsabilidad': 'Remuneration of senior management',
+  'Lista de espera de amarres': 'Berth waiting list',
+  'Censo de actividades': 'Register of activities',
+};
+---
+<Pagina
+  titulo="Transparency"
+  tituloHtml="Transparency <em>portal.</em>"
+  antetitulo="Public information"
+  entradilla="Institutional, organisational, economic and procurement information of Puerto Deportivo de Benalmádena, S.A., under Spanish Law 19/2013 and Andalusian Law 1/2014 on transparency. Official documents are published in Spanish."
+  idioma="en"
+  ruta="transparencia/"
+>
+  <section class="sec">
+    <div class="wrap">
+      <ul class="rejilla rejilla--3 cats">
+        {categorias.map((c, i) => (
+          <li class="cat" data-r>
+            <span class="cat__n d">{String(i + 1).padStart(2, '0')}</span>
+            <h2 class="cat__t h3">{CAT[c.id] ?? c.titulo}</h2>
+            <ul class="cat__lista">
+              {c.items.map((x) => (
+                <li><a href={x.externo ? x.href : url(x.href)} lang="es" hreflang="es"><span>{ITEM[x.texto] ?? x.texto} <small>(ES)</small></span><Icono n="flecha" t={16} /></a></li>
+              ))}
+            </ul>
+            {c.id === 'contratos' && <p class="cat__vacio">Agreements and grants: no information published.</p>}
+          </li>
+        ))}
+      </ul>
+      <div class="transp-pie">
+        <div class="caja descargas" data-r>
+          <p class="eb">Open data</p>
+          <p class="d descargas__t">Every document in the portal <em>in one sheet.</em></p>
+          <div class="acciones">
+            <a class="btn btn--oscuro" href={url('transparencia/documentos.xlsx')} download>Download Excel <Icono n="descarga" t={18} /></a>
+            <a class="btn btn--linea" href={url('transparencia/documentos.csv')} download>Download CSV</a>
+          </div>
+        </div>
+        <a class="caja caja--oscura sobre-oscuro denuncias" href={site.canalDenuncias} target="_blank" rel="noopener" data-r>
+          <p class="eb">Spanish Law 2/2023 on whistleblower protection</p>
+          <p class="d descargas__t">Whistleblowing <em>channel.</em></p>
+          <p class="denuncias__txt">Confidential channel to report irregularities or breaches.</p>
+          <span class="btn btn--blanco">Open the channel <Icono n="externo" t={18} /></span>
+        </a>
+      </div>
+      <CtaFinal texto="Request public information" accion="peticion" idioma="en" />
+    </div>
+  </section>
+</Pagina>
+
+<style>
+  .cats { list-style: none; }
+  .cat { display: flex; flex-direction: column; gap: 14px; background: var(--gris); border-radius: var(--r-l); padding: 30px; min-height: 280px; }
+  .cat__n { font-size: 40px; line-height: 1; color: var(--acento); }
+  .cat__t { margin: 0; }
+  .cat__lista { list-style: none; display: flex; flex-direction: column; margin-top: 4px; }
+  .cat__lista a { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--linea-suave); font-weight: 600; font-size: 15px; transition: padding 0.3s var(--ease); }
+  .cat__lista li:last-child a { border-bottom: 0; }
+  .cat__lista a:hover { padding-left: 6px; }
+  .cat__lista small { font-weight: 500; color: var(--tinta-2); }
+  .cat__lista :global(svg) { flex: none; color: var(--tinta-2); }
+  .cat__vacio { font-size: 14px; color: var(--tinta-2); margin: 0; }
+  .transp-pie { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+  .descargas, .denuncias { display: flex; flex-direction: column; gap: 14px; }
+  .descargas__t { font-size: clamp(24px, 2.2vw, 34px); line-height: 1.1; }
+  .denuncias__txt { color: rgba(255, 255, 255, 0.72); }
+  .denuncias .btn { align-self: flex-start; margin-top: auto; }
+  .descargas .acciones { margin-top: auto; }
+  @media (max-width: 800px) { .transp-pie { grid-template-columns: 1fr; } }
+</style>

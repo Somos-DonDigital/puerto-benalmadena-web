@@ -60,6 +60,7 @@ const staging = import.meta.env.STAGING !== 'false';
     {staging && <meta name="robots" content="noindex, nofollow" />}
     <link rel="canonical" href={canonical} />
     {multilingue && CODIGOS.map((c) => <link rel="alternate" hreflang={c} href={new URL(enlaceIdioma(c, alternativas), Astro.site)} />)}
+    {!multilingue && Object.keys(alternativas).length > 0 && (Object.entries(alternativas) as [Idioma, string][]).map(([c, h]) => <link rel="alternate" hreflang={c} href={new URL(h, Astro.site)} />)}
     {multilingue && <link rel="alternate" hreflang="x-default" href={new URL(inicio('es'), Astro.site)} />}
     <meta name="theme-color" content="#000000" />
     <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
@@ -93,11 +94,13 @@ const staging = import.meta.env.STAGING !== 'false';
     <Pie idioma={idioma} alternativas={alternativas} />
 
     <!-- Aviso de cookies: primera capa. Solo se guarda la elección. -->
-    <div id="cookies" class="cookies" role="dialog" aria-label="Aviso de cookies" hidden>
-      <p><b>Tu privacidad, primero.</b> Esta web solo usa el almacenamiento imprescindible para funcionar y recordar esta elección. No instalamos cookies publicitarias. <a href={url('politica-de-cookies/')}>Más información</a></p>
+    <div id="cookies" class="cookies" role="dialog" aria-label={idioma === 'en' ? 'Cookie notice' : 'Aviso de cookies'} hidden>
+      {idioma === 'en'
+        ? <p><b>Your privacy comes first.</b> This website only uses the storage it needs to work and to remember this choice. We do not use advertising cookies. <a href={url('politica-de-cookies/')}>More information (ES)</a></p>
+        : <p><b>Tu privacidad, primero.</b> Esta web solo usa el almacenamiento imprescindible para funcionar y recordar esta elección. No instalamos cookies publicitarias. <a href={url('politica-de-cookies/')}>Más información</a></p>}
       <div class="acciones">
-        <button class="btn btn--linea btn--s" type="button" data-cookies="rechazar">Rechazar opcionales</button>
-        <button class="btn btn--oscuro btn--s" type="button" data-cookies="aceptar">Aceptar</button>
+        <button class="btn btn--linea btn--s" type="button" data-cookies="rechazar">{idioma === 'en' ? 'Reject optional' : 'Rechazar opcionales'}</button>
+        <button class="btn btn--oscuro btn--s" type="button" data-cookies="aceptar">{idioma === 'en' ? 'Accept' : 'Aceptar'}</button>
       </div>
     </div>
 

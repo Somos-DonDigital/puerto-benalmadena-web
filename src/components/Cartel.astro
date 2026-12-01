@@ -8,8 +8,8 @@
 import type { CollectionEntry } from 'astro:content';
 import { url } from '../lib/url';
 
-interface Props { n: CollectionEntry<'novedades'>; class?: string }
-const { n, class: clase } = Astro.props;
+interface Props { n: CollectionEntry<'novedades'>; class?: string; en?: CollectionEntry<'novedadesEn'>['data'] }
+const { n, class: clase, en } = Astro.props;
 const { cartel } = n.data;
 
 /** Forma → radio de la máscara (y proporción, para el círculo). */
@@ -23,22 +23,22 @@ const FORMA = {
 } as const;
 const f = FORMA[cartel.forma];
 ---
-<a href={url(`eventos-y-noticias/${n.id}/`)} class:list={['cartel zoom', clase]} style={`--fondo:${cartel.fondo};--tinta:${cartel.tinta}`}>
+<a href={url(en ? `en/events/${n.id}/` : `eventos-y-noticias/${n.id}/`)} class:list={['cartel zoom', clase]} style={`--fondo:${cartel.fondo};--tinta:${cartel.tinta}`}>
   <svg class="cartel__patron" aria-hidden="true"><rect width="100%" height="100%" fill="url(#patron)" /></svg>
   <span class="cartel__cab">
-    <span class="cartel__titulo d">{n.data.tituloCorto}</span>
+    <span class="cartel__titulo d">{en?.tituloCorto ?? n.data.tituloCorto}</span>
     <span class="cartel__meta">
-      <span>{cartel.linea}</span>
-      <span class="pildora">◆ {n.data.tipo === 'evento' ? 'Evento' : 'Noticia'}</span>
+      <span>{en?.linea ?? cartel.linea}</span>
+      <span class="pildora">◆ {n.data.tipo === 'evento' ? (en ? 'Event' : 'Evento') : (en ? 'News' : 'Noticia')}</span>
     </span>
   </span>
   <span class="cartel__img-zona">
     <span class:list={['cartel__mascara', { 'cartel__mascara--cuadrada': 'cuadrada' in f }]} style={`border-radius:${f.radio}`}>
-      <img src={url(n.data.imagen)} alt={n.data.alt} loading="lazy" style={`object-position:${cartel.encuadre}`} />
+      <img src={url(n.data.imagen)} alt={en?.alt ?? n.data.alt} loading="lazy" style={`object-position:${cartel.encuadre}`} />
     </span>
   </span>
   <span class="cartel__firma">
-    <span>Puerto Deportivo<br /><b>de Benalmádena</b></span>
+    <span>{en ? <>Benalmádena<br /><b>Marina</b></> : <>Puerto Deportivo<br /><b>de Benalmádena</b></>}</span>
     <svg width="44" height="44" aria-hidden="true"><use href="#emblema" /></svg>
   </span>
 </a>

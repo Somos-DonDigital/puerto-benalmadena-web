@@ -8,30 +8,32 @@ import Plano from './Plano.astro';
 import TarjetaLocal from './TarjetaLocal.astro';
 import CtaFinal from './CtaFinal.astro';
 import { locales, type Categoria } from '../data/locales';
+import type { Idioma } from '../lib/idiomas';
 
-interface Props { titulo: string; tituloHtml: string; antetitulo: string; entradilla: string; imagen: string; cat?: Categoria; categorias?: Categoria[] }
-const { titulo, tituloHtml, antetitulo, entradilla, imagen, cat, categorias } = Astro.props;
+interface Props { titulo: string; tituloHtml: string; antetitulo: string; entradilla: string; imagen: string; cat?: Categoria; categorias?: Categoria[]; idioma?: Idioma; ruta?: string }
+const { titulo, tituloHtml, antetitulo, entradilla, imagen, cat, categorias, idioma = 'es', ruta } = Astro.props;
+const en = idioma === 'en';
 const lista = categorias ? locales.filter((l) => categorias.includes(l.categoria)) : locales;
 ---
-<Pagina titulo={titulo} tituloHtml={tituloHtml} antetitulo={antetitulo} entradilla={entradilla} imagen={imagen}>
-  <section class="sec" aria-label="Plano del puerto">
-    <div class="wrap"><Plano cat={cat ?? 'todos'} /></div>
+<Pagina titulo={titulo} tituloHtml={tituloHtml} antetitulo={antetitulo} entradilla={entradilla} imagen={imagen} idioma={idioma} ruta={ruta}>
+  <section class="sec" aria-label={en ? 'Marina map' : 'Plano del puerto'}>
+    <div class="wrap"><Plano cat={cat ?? 'todos'} idioma={idioma} /></div>
   </section>
   <section class="sec sec--gris" aria-labelledby="fichas-t">
     <div class="wrap">
       <div class="cabeza" data-r>
-        <div class="cabeza__titulo"><p class="eb">{lista.length} establecimientos</p><h2 id="fichas-t" class="h2">Todas <em>las fichas.</em></h2></div>
+        <div class="cabeza__titulo"><p class="eb">{lista.length} {en ? 'businesses' : 'establecimientos'}</p><h2 id="fichas-t" class="h2" set:html={en ? 'All <em>businesses.</em>' : 'Todas <em>las fichas.</em>'} /></div>
       </div>
       <div class="rejilla rejilla--4">
-        {lista.map((l) => <div data-r><TarjetaLocal l={l} /></div>)}
+        {lista.map((l) => <div data-r><TarjetaLocal l={l} idioma={idioma} /></div>)}
       </div>
       <div class="caja directorio__alta" data-r>
         <div>
-          <p class="eb">¿Tienes un local en el puerto?</p>
-          <p class="d directorio__alta-t">Propón cambios en tu ficha: <em>el puerto los revisa y los publica.</em></p>
+          <p class="eb">{en ? 'Do you run a business at the marina?' : '¿Tienes un local en el puerto?'}</p>
+          <p class="d directorio__alta-t" set:html={en ? 'Suggest changes to your listing: <em>the marina reviews and publishes them.</em>' : 'Propón cambios en tu ficha: <em>el puerto los revisa y los publica.</em>'} />
         </div>
       </div>
-      <CtaFinal texto="Proponer un cambio" accion="peticion" />
+      <CtaFinal texto={en ? 'Suggest a change' : 'Proponer un cambio'} accion="peticion" idioma={idioma} />
     </div>
   </section>
 </Pagina>

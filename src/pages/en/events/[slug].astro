@@ -1,0 +1,11 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import VistaNovedad from '../../../components/VistaNovedad.astro';
+export async function getStaticPaths() {
+  const todas = await getCollection('novedades');
+  const trads = await getCollection('novedadesEn');
+  return todas.filter((n) => trads.some((t) => t.id === n.id)).map((n) => ({ params: { slug: n.id }, props: { n, todas, trads, trad: trads.find((t) => t.id === n.id) } }));
+}
+const p = Astro.props as { n: CollectionEntry<'novedades'>; todas: CollectionEntry<'novedades'>[]; trads: CollectionEntry<'novedadesEn'>[]; trad: CollectionEntry<'novedadesEn'> };
+---
+<VistaNovedad n={p.n} todas={p.todas} trad={p.trad} trads={p.trads} idioma="en" />

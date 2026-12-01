@@ -6,13 +6,18 @@
 import Icono from './Icono.astro';
 import { site } from '../data/site';
 import { url } from '../lib/url';
-interface Props { texto?: string; href?: string; accion?: string; claro?: boolean; variante?: string }
-const { texto = 'Contactar', href = 'contacto/', accion, claro = false, variante } = Astro.props;
+import type { Idioma } from '../lib/idiomas';
+import { t } from '../lib/i18n';
+interface Props { texto?: string; href?: string; accion?: string; claro?: boolean; variante?: string; idioma?: Idioma }
+const { idioma = 'es', accion, claro = false, variante } = Astro.props;
+const tx = t(idioma);
+const texto = Astro.props.texto ?? tx.contactar;
+const href = Astro.props.href ?? (idioma === 'en' ? 'en/contact/' : 'contacto/');
 const clase = variante ?? (claro ? 'btn--blanco' : 'btn--oscuro');
 ---
 <div class:list={['cta-fin', { 'cta-fin--claro': claro }]}>
   {accion
     ? <button type="button" class:list={['btn', clase]} data-accion={accion}>{texto} <Icono n="flecha" t={18} grosor={2} /></button>
     : <a class:list={['btn', clase]} href={url(href)}>{texto} <Icono n="flecha" t={18} grosor={2} /></a>}
-  <span>o llámanos al <a class="tel" href={site.telefonoHref}>952 577 022</a></span>
+  <span>{tx.llamanos} <a class="tel" href={site.telefonoHref}>952 577 022</a></span>
 </div>

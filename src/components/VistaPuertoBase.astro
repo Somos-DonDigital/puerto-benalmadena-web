@@ -1,0 +1,94 @@
+---
+/** Solicitud de puerto base (español e inglés): campos de la web actual (datos personales y de la embarcación). */
+import Pagina from '../layouts/Pagina.astro';
+import Icono from './Icono.astro';
+import Campo from './Campo.astro';
+import Consentimiento from './Consentimiento.astro';
+import { url } from '../lib/url';
+import type { Idioma } from '../lib/idiomas';
+interface Props { idioma?: Idioma }
+const { idioma = 'es' } = Astro.props;
+const en = idioma === 'en';
+const T = en ? {
+  titulo: 'Home berth application', tituloHtml: 'Make the marina <em>your base.</em>', ante: 'Sailors', entr: 'Fill in the application and the administration team will contact you. You can also check the berth waiting list.', servicios: 'Services', serviciosHref: 'en/services/',
+  datos: 'Your details', nombre: 'First name', apellidos: 'Surname', nif: 'Tax ID (CIF / NIF)', empresa: 'Company', email: 'Email', tel: 'Phone',
+  barco: 'Your boat', embarcacion: 'Boat name', matricula: 'Registration', eslora: 'Length (m)', manga: 'Beam (m)', calado: 'Draught (m)', info: 'Additional information', enviar: 'Send application',
+  lista: 'Waiting list', listaT: 'Check the berth waiting list published in the Transparency Portal (in Spanish).', listaBtn: 'View waiting list', tarifas: '2026 rates', tarifasT: 'Prices by length and beam, utilities and advance payment discounts.', tarifasBtn: 'View rates', tarifasHref: 'en/rates/',
+} : {
+  titulo: 'Solicitud de puerto base', tituloHtml: 'Haz del puerto <em>tu base.</em>', ante: 'Navegantes', entr: 'Rellena la solicitud y el equipo de administración se pondrá en contacto contigo. Consulta también la lista de espera de amarres.', servicios: 'Servicios', serviciosHref: 'servicios/',
+  datos: 'Tus datos', nombre: 'Nombre', apellidos: 'Apellidos', nif: 'CIF / NIF', empresa: 'Empresa', email: 'Correo electrónico', tel: 'Teléfono',
+  barco: 'Tu embarcación', embarcacion: 'Nombre de la embarcación', matricula: 'Matrícula', eslora: 'Eslora (m)', manga: 'Manga (m)', calado: 'Calado (m)', info: 'Información adicional', enviar: 'Enviar solicitud',
+  lista: 'Lista de espera', listaT: 'Consulta la lista de espera de amarres publicada en el Portal de Transparencia.', listaBtn: 'Ver lista de espera', tarifas: 'Tarifas 2026', tarifasT: 'Precios por eslora y manga, suministros y descuentos por pago anticipado.', tarifasBtn: 'Ver tarifas', tarifasHref: 'tarifas/',
+};
+---
+
+<Pagina
+  titulo={T.titulo}
+  tituloHtml={T.tituloHtml}
+  antetitulo={T.ante}
+  entradilla={T.entr}
+  idioma={idioma}
+  ruta="solicitud-de-puerto-base/"
+  imagen="img/portada/panoramica-noria.jpg"
+  migas={[{ texto: T.servicios, href: T.serviciosHref }, { texto: T.titulo }]}
+>
+  <section class="sec">
+    <div class="wrap base">
+      <form class="form" data-peticion="base" novalidate>
+        <fieldset class="grupo">
+          <legend class="h3">{T.datos}</legend>
+          <div class="form__fila">
+            <Campo id="nombre" etiqueta={T.nombre} idioma={idioma} requerido autocomplete="given-name" />
+            <Campo id="apellidos" etiqueta={T.apellidos} idioma={idioma} requerido autocomplete="family-name" />
+          </div>
+          <div class="form__fila">
+            <Campo id="nif" etiqueta={T.nif} idioma={idioma} requerido />
+            <Campo id="empresa" etiqueta={T.empresa} idioma={idioma} requerido autocomplete="organization" />
+          </div>
+          <div class="form__fila">
+            <Campo id="email" etiqueta={T.email} idioma={idioma} tipo="email" requerido autocomplete="email" />
+            <Campo id="telefono" etiqueta={T.tel} idioma={idioma} tipo="tel" requerido autocomplete="tel" />
+          </div>
+        </fieldset>
+        <fieldset class="grupo">
+          <legend class="h3">{T.barco}</legend>
+          <div class="form__fila">
+            <Campo id="embarcacion" etiqueta={T.embarcacion} idioma={idioma} requerido />
+            <Campo id="matricula" etiqueta={T.matricula} idioma={idioma} requerido />
+          </div>
+          <div class="form__fila form__fila--3">
+            <Campo id="eslora" etiqueta={T.eslora} idioma={idioma} requerido inputmode="decimal" />
+            <Campo id="manga" etiqueta={T.manga} idioma={idioma} requerido inputmode="decimal" />
+            <Campo id="calado" etiqueta={T.calado} idioma={idioma} requerido inputmode="decimal" />
+          </div>
+          <Campo id="mensaje" etiqueta={T.info} idioma={idioma} area />
+        </fieldset>
+        <Consentimiento idioma={idioma} />
+        <div class="acciones"><button class="btn btn--acento" type="submit">{T.enviar} <Icono n="flecha" t={18} grosor={2} /></button></div>
+      </form>
+      <aside class="base__lado">
+        <div class="caja">
+          <p class="eb">{T.lista}</p>
+          <p class="base__t">{T.listaT}</p>
+          <a class="btn btn--oscuro" href={url('transparencia/amarres/')}>{T.listaBtn}</a>
+        </div>
+        <div class="caja">
+          <p class="eb">{T.tarifas}</p>
+          <p class="base__t">{T.tarifasT}</p>
+          <a class="btn btn--linea" href={url(T.tarifasHref)}>{T.tarifasBtn}</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+</Pagina>
+
+<style>
+  .base { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
+  .grupo { border: 0; padding: 0; margin: 0 0 16px; display: grid; gap: 18px; }
+  .grupo legend { margin-bottom: 18px; padding: 0; }
+  .form__fila--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .base__lado { position: sticky; top: 100px; display: flex; flex-direction: column; gap: 12px; }
+  .base__t { margin-bottom: 20px; color: var(--tinta-2); }
+  @media (max-width: 900px) { .base { grid-template-columns: 1fr; } .base__lado { position: static; } }
+  @media (max-width: 560px) { .form__fila--3 { grid-template-columns: 1fr; } }
+</style>

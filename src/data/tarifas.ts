@@ -90,5 +90,19 @@ export const suministros = {
 };
 
 /** Formatea un importe con el número de decimales publicado y coma decimal. */
-export const euros = (n: number, decimales = 4) =>
-  n.toLocaleString('es-ES', { minimumFractionDigits: decimales, maximumFractionDigits: decimales });
+export const euros = (n: number, decimales = 4, locale = 'es-ES') =>
+  n.toLocaleString(locale, { minimumFractionDigits: decimales, maximumFractionDigits: decimales });
+
+/** Versión en inglés de los textos de tarifas (importes idénticos). */
+export const condicionesEn = [
+  'These prices do not include water or electricity.',
+  'Daily rates are multiplied by a coefficient of 1.2 for the first three days of stays shorter than 30 days.',
+  'Spanish and foreign-flagged boats are subject to Tasa 0 (aids to navigation fee).',
+  'For multihulls, the rate for their length is increased by 50 %. Please ask for prices and availability.',
+  'Advance payment means payment made within 48 hours of the request.',
+];
+export const descuentosEn: Record<string, string> = { Mensual: 'Monthly', Trimestral: 'Quarterly', Semestral: 'Six-monthly', Anual: 'Annual' };
+/** Etiquetas de suministros en inglés. */
+export const suministroEn = (s: string) =>
+  s.replace('Barcos a motor mayores de', 'Motor boats over').replace('Veleros mayores de', 'Sailing boats over').replace('Barcos mayores de', 'Boats over')
+    .replace(/^De 32 A$/, '32 A').replace(/^De 16 A y (\d) vástagos/, '16 A, $1-pin');

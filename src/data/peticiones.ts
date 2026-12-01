@@ -11,3 +11,13 @@ export const TIPOS_PETICION: Record<string, { texto: string; departamento: strin
   sugerencia: { texto: 'Sugerencias', departamento: 'Dirección' },
   otras: { texto: 'Otras consultas', departamento: 'Atención al cliente' },
 };
+
+/** Textos de los tipos de petición y departamentos en inglés. */
+export const TIPOS_EN: Record<string, { texto: string; departamento: string }> = {
+  transito: { texto: 'Visitor berth booking', departamento: 'Mooring staff' },
+  base: { texto: 'Home berth', departamento: 'Administration' },
+  administracion: { texto: 'Administration and invoicing', departamento: 'Administration' },
+  queja: { texto: 'Complaints', departamento: 'Management' },
+  sugerencia: { texto: 'Suggestions', departamento: 'Management' },
+  otras: { texto: 'Other enquiries', departamento: 'Customer service' },
+};

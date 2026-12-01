@@ -1,0 +1,9 @@
+---
+import FichaLocal from '../../../components/FichaLocal.astro';
+import { locales, type Local } from '../../../data/locales';
+export function getStaticPaths() {
+  return locales.map((l) => ({ params: { slug: l.slug }, props: { l } }));
+}
+const { l } = Astro.props as { l: Local };
+---
+<FichaLocal l={l} idioma="en" />

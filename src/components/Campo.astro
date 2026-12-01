@@ -5,19 +5,20 @@
  */
 interface Props {
   id: string; etiqueta: string; tipo?: string; requerido?: boolean; autocomplete?: string;
-  opciones?: { valor: string; texto: string }[]; area?: boolean; ayuda?: string; inputmode?: string;
+  opciones?: { valor: string; texto: string }[]; area?: boolean; ayuda?: string; inputmode?: string; idioma?: 'es' | 'en' | 'it' | 'ru';
 }
-const { id, etiqueta, tipo = 'text', requerido = false, autocomplete, opciones, area, ayuda, inputmode } = Astro.props;
+const { id, etiqueta, tipo = 'text', requerido = false, autocomplete, opciones, area, ayuda, inputmode, idioma = 'es' } = Astro.props;
+const en = idioma === 'en';
 const desc = [ayuda && `${id}-ayuda`, requerido && `${id}-error`].filter(Boolean).join(' ') || undefined;
 const comun = { id, name: id, required: requerido, 'aria-describedby': desc };
 ---
 <div class="campo">
   <label for={id}>{etiqueta}{requerido && <span class="req" aria-hidden="true"> *</span>}</label>
   {opciones
-    ? <select {...comun}><option value="">Selecciona una opción</option>{opciones.map((o) => <option value={o.valor}>{o.texto}</option>)}</select>
+    ? <select {...comun}><option value="">{en ? 'Select an option' : 'Selecciona una opción'}</option>{opciones.map((o) => <option value={o.valor}>{o.texto}</option>)}</select>
     : area
       ? <textarea {...comun}></textarea>
       : <input {...comun} type={tipo} autocomplete={autocomplete} inputmode={inputmode} />}
   {ayuda && <span class="campo__ayuda" id={`${id}-ayuda`}>{ayuda}</span>}
-  {requerido && <span class="campo__error" id={`${id}-error`} hidden>Este campo es obligatorio.</span>}
+  {requerido && <span class="campo__error" id={`${id}-error`} hidden>{en ? 'This field is required.' : 'Este campo es obligatorio.'}</span>}
 </div>

@@ -150,3 +150,13 @@ Al compilar, `integraciones/avif.mjs` convierte cada JPG/PNG de `public/img` a A
 cada `<img>` local pasa a `<picture>` con AVIF y el original como respaldo; los fondos
 `--img` usan `image-set()`. Los AVIF se guardan también en `public/img` como caché:
 si cambias una foto, borra sus `.avif` y se regeneran en la siguiente compilación.
+
+## Inglés
+
+Páginas interiores en inglés bajo `/en/` (servicios, tarifas, restauración, tiendas, plano,
+fichas de locales, eventos y noticias, contacto, cámara, solicitud de puerto base y acceso a
+Transparencia). Cada página es una vista bilingüe en `src/components/Vista*.astro`; los
+textos traducidos están en `src/data/*` (`serviciosEn`, `locales-en.ts`, `condicionesEn`…) y
+las noticias en `src/content/novedades-en/`. `src/lib/i18n.ts` empareja las rutas ES ↔ EN
+(selector de idioma y `hreflang`). Transparencia, empleo y textos legales se publican en
+español (información oficial).

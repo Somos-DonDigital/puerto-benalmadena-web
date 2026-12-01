@@ -56,4 +56,18 @@ const legal = defineCollection({
   }),
 });
 
-export const collections = { novedades, legal };
+/** Traducción al inglés de cada novedad (mismo id que en «novedades»). */
+const novedadesEn = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/novedades-en' }),
+  schema: z.object({
+    titulo: z.string(),
+    tituloCorto: z.string(),
+    resumen: z.string(),
+    cuando: z.string().optional(),
+    lugar: z.string().optional(),
+    alt: z.string(),
+    linea: z.string(),
+  }),
+});
+
+export const collections = { novedades, novedadesEn, legal };

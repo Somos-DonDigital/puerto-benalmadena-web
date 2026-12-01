@@ -4,7 +4,7 @@
  * boletín → 4 columnas de enlaces (acordeón en móvil) → dirección y redes →
  * bloque de marca con el emblema vectorial girando (GSAP) y enlaces legales.
  */
-import { columnasPie, enlacesLegales, site } from '../data/site';
+import { columnasPie, enlacesLegales, columnasPieEn, enlacesLegalesEn, site } from '../data/site';
 import { url, esExterno } from '../lib/url';
 import Icono from './Icono.astro';
 import { CODIGOS, IDIOMAS, enlaceIdioma, type Idioma } from '../lib/idiomas';
@@ -14,25 +14,31 @@ const anio = new Date().getFullYear();
 /** Selector de idioma: la opción del otro idioma lleva a su versión (o a su portada). */
 const idiomas = CODIGOS.map((c) => ({ codigo: c, nombre: IDIOMAS[c].nombre, bandera: IDIOMAS[c].bandera, href: c === idioma ? undefined : enlaceIdioma(c, alternativas) }));
 const actual = idiomas.find((i) => i.codigo === idioma)!;
+const en = idioma === 'en';
+const columnas = en ? columnasPieEn : columnasPie;
+const legales = en ? enlacesLegalesEn : enlacesLegales;
+const tx = en
+  ? { bt: 'Stay up to date', bem: 'with the marina', btxt: 'Events, news and notices to sailors in your inbox.', email: 'Email address', ph: 'Your email address', sus: 'Subscribe', acepto: 'I have read and accept the', priv: 'privacy policy', lema: 'Where the sea brings everything together.', ent: 'Institutions' }
+  : { bt: 'No te pierdas', bem: 'nada del puerto', btxt: 'Eventos, novedades y avisos a navegantes en tu correo.', email: 'Correo electrónico', ph: 'Tu correo electrónico', sus: 'Suscribirme', acepto: 'He leído y acepto la', priv: 'política de privacidad', lema: site.lema, ent: 'Entidades' };
 ---
 <footer class="pie sobre-oscuro">
   <div class="wrap">
     <form class="pie__boletin" data-boletin novalidate>
       <div class="pie__boletin-t">
-        <p class="d pie__boletin-titulo">No te pierdas <em>nada del puerto</em></p>
-        <p>Eventos, novedades y avisos a navegantes en tu correo.</p>
+        <p class="d pie__boletin-titulo">{tx.bt} <em>{tx.bem}</em></p>
+        <p>{tx.btxt}</p>
       </div>
       <div class="pie__boletin-f">
         <div class="pie__boletin-campos">
           <label class="pie__email">
-            <span class="sr">Correo electrónico</span>
-            <input type="email" name="email" required placeholder="Tu correo electrónico" autocomplete="email" />
+            <span class="sr">{tx.email}</span>
+            <input type="email" name="email" required placeholder={tx.ph} autocomplete="email" />
           </label>
-          <button class="btn btn--blanco" type="submit">Suscribirme</button>
+          <button class="btn btn--blanco" type="submit">{tx.sus}</button>
         </div>
         <label class="check pie__check">
           <input type="checkbox" name="privacidad" required />
-          <span>He leído y acepto la <a href={url('politica-de-privacidad/')}>política de privacidad</a></span>
+          <span>{tx.acepto} <a href={url('politica-de-privacidad/')}>{tx.priv}</a></span>
         </label>
         <input class="trampa" type="text" name="web" tabindex="-1" autocomplete="off" aria-hidden="true" />
       </div>
@@ -40,7 +46,7 @@ const actual = idiomas.find((i) => i.codigo === idioma)!;
 
     <!-- Columnas: rejilla en escritorio, acordeones <details> en móvil -->
     <div class="pie__cols">
-      {columnasPie.map((col) => (
+      {columnas.map((col) => (
         <details class="pie__col" open>
           <summary>{col.titulo}<Icono n="mas" t={18} grosor={2} /></summary>
           <ul>
@@ -79,9 +85,9 @@ const actual = idiomas.find((i) => i.codigo === idioma)!;
   <!-- Marca: emblema vectorial cuyo anillo gira -->
   <div class="pie__marca" data-a="marca">
     <div class="wrap pie__marca-cont">
-      <p class="eb pie__lema">{site.lema}</p>
+      <p class="eb pie__lema">{tx.lema}</p>
       <!-- Logotipo a todo el ancho: emblema + nombre en dos líneas; el tamaño lo ajusta el script -->
-      <a class="pie__lockup" href={url()} data-ajustar aria-label="Puerto Deportivo de Benalmádena, inicio">
+      <a class="pie__lockup" href={url(en ? 'en/' : '')} data-ajustar aria-label="Puerto Deportivo de Benalmádena">
         <svg class="pie__emblema" viewBox="0 0 400 400" aria-hidden="true">
           <circle cx="200" cy="200" r="196" fill="#FFFFFF" />
           <g data-a="anillo">
@@ -102,13 +108,13 @@ const actual = idiomas.find((i) => i.codigo === idioma)!;
       </a>
     </div>
     <div class="wrap"><div class="pie__base">
-      <ul class="pie__inst" aria-label="Entidades">
+      <ul class="pie__inst" aria-label={tx.ent}>
         <li><img src={url('img/colaboradores/junta-andalucia-blanco.png')} alt="Junta de Andalucía" loading="lazy" /></li>
         <li><img src={url('img/colaboradores/ayuntamiento-benalmadena-blanco.png')} alt="Ayuntamiento de Benalmádena" loading="lazy" /></li>
       </ul>
       <div class="pie__legal">
         <nav aria-label="Legal">
-          {enlacesLegales.map((e) => <a class="ul" href={url(e.href)}>{e.texto}</a>)}
+          {legales.map((e) => <a class="ul" href={url(e.href)}>{e.texto}</a>)}
         </nav>
         <span>© {anio} {site.razonSocial} · <span class="nw">CIF {site.cif}</span></span>
       </div>

@@ -3,14 +3,17 @@
 import type { Local } from '../data/locales';
 import { categorias, fotoLocal } from '../data/locales';
 import { url } from '../lib/url';
-interface Props { l: Local }
-const { l } = Astro.props;
+import type { Idioma } from '../lib/idiomas';
+import { categoriasEn } from '../data/locales-en';
+interface Props { l: Local; idioma?: Idioma }
+const { l, idioma = 'es' } = Astro.props;
 const c = categorias[l.categoria];
+const en = idioma === 'en';
 ---
-<a class="local zoom" href={url(`locales/${l.slug}/`)} data-cat={l.categoria} data-texto={`${l.nombre} ${l.etiquetas.join(' ')}`.toLowerCase()}>
+<a class="local zoom" href={url(en ? `en/businesses/${l.slug}/` : `locales/${l.slug}/`)} data-cat={l.categoria} data-texto={`${l.nombre} ${l.etiquetas.join(' ')}`.toLowerCase()}>
   <span class="local__foto" style={`--img:url('${url(fotoLocal(l))}')`}><img src={url(fotoLocal(l))} alt="" loading="lazy" /></span>
   <span class="local__cuerpo">
-    <span class="local__cat"><span class="punto" style={`background:${c.color}`}></span>{c.nombre}</span>
+    <span class="local__cat"><span class="punto" style={`background:${c.color}`}></span>{en ? categoriasEn[l.categoria] : c.nombre}</span>
     <span class="local__nombre">{l.nombre}</span>
     <span class="local__dir">{l.direccion}</span>
   </span>

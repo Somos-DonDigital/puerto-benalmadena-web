@@ -88,3 +88,55 @@ export const servicios: Servicio[] = [
     cta: { texto: 'Llamar al varadero', href: 'tel:+34952564700' },
   },
 ];
+
+/** Servicios en inglés (traducción de los textos anteriores, mismos ids e imágenes). */
+const EN: Record<string, Pick<Servicio, 'etiqueta' | 'titulo' | 'resumen' | 'texto' | 'lista' | 'cta'>> = {
+  amarres: {
+    etiqueta: 'Berths', titulo: 'Berth management',
+    resumen: 'Berths for different lengths, for short stays or as your permanent base.',
+    texto: [
+      'Finding the perfect place for your boat is easier than you think. We offer a wide range of berths for different lengths, whether you are passing through and looking for a short stay or want to make our marina your permanent base.',
+      'You can check availability and conditions at our offices, by phone or email, and join the waiting list with ease. If you are looking for a home berth contract, just fill in the online form and our administration team will contact you straight away.',
+    ],
+    cta: { texto: 'Home berth application', href: 'en/home-berth/' },
+  },
+  capitania: {
+    etiqueta: 'Harbour office', titulo: 'Harbour office',
+    resumen: 'Management, administration, maintenance and mooring staff, with seasonal opening hours.',
+    texto: ['Behind every great experience at sea there is a coordinated team on land making sure everything runs smoothly. At the harbour office you will find the management and all our essential departments: administration, maintenance and mooring staff. We are here to make things easy and help with anything you need during your stay.'],
+    lista: [
+      'Low season (November to March): 8:00 to 14:30',
+      'Mid season (April, May, September and October): 8:00 to 17:30',
+      'High season (June, July and August): 8:00 to 19:30',
+    ],
+  },
+  gasolinera: {
+    etiqueta: 'Fuel', titulo: '24-hour fuel station',
+    resumen: 'Harbour fuel station open 24 hours a day.',
+    texto: ['So that nothing interrupts your voyage, our harbour fuel station is open 24 hours a day. Use it whenever you need, with no time restrictions and with full safety and convenience. All you have to do is enjoy your sailing.'],
+  },
+  parking: {
+    etiqueta: 'Parking', titulo: 'Parking and EV charging',
+    resumen: 'Three car parks monitored 24 hours and two charging points in the boatyard area.',
+    texto: [
+      'Arrive, park and start enjoying the marina. We have three exclusive car parks within the marina (two outdoor and one underground), so you can leave your car a short walk from the boats and the leisure area. Both the underground and the surface car parks are open and monitored 24 hours a day for your peace of mind.',
+      'We also support sustainable mobility: there are now two electric charging points in the open-air car park in the boatyard area, so your car can recharge while you are out at sea.',
+    ],
+  },
+  charter: {
+    etiqueta: 'Charter', titulo: 'Boat charter',
+    resumen: 'Hire a boat with or without skipper, suited to the kind of sailing you want.',
+    texto: [
+      'The Costa del Sol is best enjoyed from the water. Our charter service makes it easy to enjoy the sea your way: hire the perfect boat, with or without skipper, suited to the kind of sailing you want and always with full safety guarantees.',
+      'Are you a charter professional? If you run charter services and want to operate from a first-class marina, we invite you to work with us as an authorised provider. Apply through our form and check the marina’s specific regulations.',
+    ],
+    cta: { texto: 'Charter regulations (ES)', href: 'transparencia/regulacion-charter/' },
+  },
+  varadero: {
+    etiqueta: 'Boatyard', titulo: 'Boatyard services',
+    resumen: 'Hauling out, launching, cleaning, antifouling, repairs and winter storage.',
+    texto: ['Hauling out, launching, cleaning, antifouling, repairs, winter storage and more.'],
+    cta: { texto: 'Call the boatyard', href: 'tel:+34952564700' },
+  },
+};
+export const serviciosEn: Servicio[] = servicios.map((s) => ({ ...s, ...EN[s.id] }));
