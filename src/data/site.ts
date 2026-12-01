@@ -66,7 +66,7 @@ export const menuPrincipal = [
 export const menuInstitucional = [
   { texto: 'Portal de Transparencia', href: 'transparencia/' },
   { texto: 'Contratación', href: 'transparencia/contratacion/' },
-  { texto: 'Convocatorias', href: 'transparencia/convocatorias/' },
+  { texto: 'Empleo', href: 'empleo/' },
   { texto: 'Canal de denuncias', href: site.canalDenuncias, externo: true },
 ];
 
@@ -99,7 +99,7 @@ export const columnasPie = [
       { texto: 'Organigrama', href: 'transparencia/organigrama/' },
       { texto: 'Contratación', href: 'transparencia/contratacion/' },
       { texto: 'Presupuestos', href: 'transparencia/presupuestos/' },
-      { texto: 'Convocatorias', href: 'transparencia/convocatorias/' },
+      { texto: 'Empleo y convocatorias', href: 'empleo/' },
       { texto: 'Documentación', href: 'transparencia/documentacion/' },
       { texto: 'Regulación chárter', href: 'transparencia/regulacion-charter/' },
     ],

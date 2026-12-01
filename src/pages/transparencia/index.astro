@@ -17,7 +17,7 @@ import { url, mesAnio } from '../../lib/url';
       <ul class="rejilla rejilla--3 bloques">
         {bloques.map((b, i) => (
           <li data-r>
-            <a class="bloque" href={b.externo ?? url(`transparencia/${b.slug}/`)} {...(b.externo ? { target: '_blank', rel: 'noopener' } : {})}>
+            <a class="bloque" href={b.externo ?? url(b.ruta ?? `transparencia/${b.slug}/`)} {...(b.externo ? { target: '_blank', rel: 'noopener' } : {})}>
               <span class="bloque__n d">{String(i + 1).padStart(2, '0')}</span>
               <span class="bloque__t h3">{b.titulo}</span>
               <span class="bloque__d">{b.descripcion}</span>

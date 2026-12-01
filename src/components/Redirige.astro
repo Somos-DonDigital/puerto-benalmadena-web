@@ -1,0 +1,17 @@
+---
+/** Página puente: redirige a la nueva dirección (enlaces antiguos de la maqueta). */
+import { url } from '../lib/url';
+interface Props { a: string }
+const destino = url(Astro.props.a);
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={destino} />
+    <meta http-equiv="refresh" content={`0; url=${destino}`} />
+    <title>Redirigiendo…</title>
+  </head>
+  <body><p><a href={destino}>Esta página se ha movido. Continuar.</a></p></body>
+</html>

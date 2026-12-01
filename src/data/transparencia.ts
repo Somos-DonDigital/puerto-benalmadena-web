@@ -26,16 +26,17 @@ export interface Bloque {
   descripcion: string;
   actualizado?: string;
   externo?: string;
+  /** Ruta interna fuera del portal (p. ej. la sección propia de Empleo). */
+  ruta?: string;
 }
 
 /** Bloques del índice del portal (orden de la web actual). */
 export const bloques: Bloque[] = [
   { slug: 'organigrama', titulo: 'Organigrama', descripcion: 'Estructura organizativa y responsables del Puerto de Benalmádena.', actualizado: '2026-06' },
   { slug: 'contratacion', titulo: 'Contratación', descripcion: 'Información sobre procesos de contratación y licitaciones públicas.', actualizado: '2026-01' },
-  { slug: 'convocatorias', titulo: 'Convocatorias', descripcion: 'Procesos abiertos de selección y contratación de personal.', actualizado: '2026-03' },
+  { slug: 'convocatorias', titulo: 'Empleo y convocatorias', descripcion: 'Procesos de selección de personal, su estado y documentación, y bolsa de trabajo.', actualizado: '2026-03', ruta: 'empleo/' },
   { slug: 'presupuestos', titulo: 'Presupuestos y auditorías', descripcion: 'Presupuestos anuales e informes de auditoría de cuentas.', actualizado: '2026-01' },
   { slug: 'documentacion', titulo: 'Documentación', descripcion: 'Estatutos, retribuciones, consejeros y documentación general.', actualizado: '2026-01' },
-  { slug: 'bolsa-de-trabajo', titulo: 'Empleo', descripcion: 'Registro de candidaturas para futuras oportunidades laborales.' },
   { slug: 'regulacion-charter', titulo: 'Regulación chárter', descripcion: 'Normativa aplicable a la actividad de chárter náutico.', actualizado: '2026-03' },
   { slug: 'amarres', titulo: 'Lista de espera de amarres', descripcion: 'Acceso a la lista de solicitudes de amarre de puerto base.', actualizado: '2026-06' },
   { slug: 'canal-de-denuncias', titulo: 'Canal de denuncias', descripcion: 'Canal confidencial para comunicar irregularidades o incumplimientos.', externo: 'https://canaldenuncia.datagestion.net/puertodeportivobenalmadena' },
@@ -115,8 +116,24 @@ export const expedientes: { titulo: string; url: string; anio: number }[] = (
 
 /**
  * Convocatorias de personal con sus documentos (pliego: página por convocatoria,
- * histórico y fecha de publicación).
+ * estado, histórico y fecha de publicación de cada documento).
+ *
+ * Estado: hasta que el puerto lo marque en el CMS, se deduce de los documentos
+ * publicados (con resolución → cerrada; con listas o examen → en resolución;
+ * solo convocatoria → abierta). Fecha de cada documento: mes de subida en la web
+ * actual (carpeta /uploads/AAAA/MM/), pendiente de que el puerto dé la fecha exacta.
  */
+export type EstadoConvocatoria = 'abierta' | 'resolucion' | 'cerrada';
+export const ESTADOS: Record<EstadoConvocatoria, string> = { abierta: 'Abierta', resolucion: 'En resolución', cerrada: 'Cerrada' };
+export const estadoDe = (docs: Documento[]): EstadoConvocatoria =>
+  docs.some((d) => /resoluci[oó]n/i.test(d.titulo)) ? 'cerrada'
+  : docs.some((d) => /admitidos|examen|calificaciones|acta/i.test(d.titulo)) ? 'resolucion'
+  : 'abierta';
+/** «2026-02» a partir de la ruta del archivo; null si es un enlace externo. */
+export const mesDoc = (d: Documento) =>
+  d.url.match(/\/uploads\/(\d{4})\/(\d{2})\//)?.slice(1, 3).join('-') ??
+  d.url.match(/edicto=(\d{4})(\d{2})\d{2}/)?.slice(1, 3).join('-') ?? null; // BOP: fecha del edicto
+
 export const convocatorias = [
   {
     slug: 'jefe-de-logistica',

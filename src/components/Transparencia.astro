@@ -33,7 +33,7 @@ const t = titulo ?? b.titulo;
         <ul>
           {bloques.map((x) => (
             <li>
-              <a href={x.externo ?? url(`transparencia/${x.slug}/`)} aria-current={x.slug === slug ? 'page' : undefined} {...(x.externo ? { target: '_blank', rel: 'noopener' } : {})}>
+              <a href={x.externo ?? url(x.ruta ?? `transparencia/${x.slug}/`)} aria-current={x.slug === slug ? 'page' : undefined} {...(x.externo ? { target: '_blank', rel: 'noopener' } : {})}>
                 {x.titulo}{x.externo && <Icono n="externo" t={14} />}
               </a>
             </li>

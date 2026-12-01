@@ -1,0 +1,131 @@
+---
+/**
+ * Empleo: sección propia (pliego, «Empleo / Convocatorias»), enlazada también
+ * desde el Portal de Transparencia. Convocatorias con estado y filtro, histórico
+ * y bolsa de trabajo.
+ */
+import Pagina from '../../layouts/Pagina.astro';
+import CtaFinal from '../../components/CtaFinal.astro';
+import Icono from '../../components/Icono.astro';
+import { convocatorias, estadoDe, ESTADOS, mesDoc, type EstadoConvocatoria } from '../../data/transparencia';
+import { url, fechaLarga, mesAnio } from '../../lib/url';
+
+const lista = convocatorias
+  .map((c) => {
+    const meses = c.documentos.map(mesDoc).filter(Boolean) as string[];
+    return { ...c, estado: estadoDe(c.documentos), ultimo: meses.sort().at(-1) ?? null };
+  })
+  .sort((a, b) => b.publicada.localeCompare(a.publicada));
+const cuenta = (e: EstadoConvocatoria) => lista.filter((c) => c.estado === e).length;
+const filtros: { id: 'todas' | EstadoConvocatoria; texto: string; n: number }[] = [
+  { id: 'todas', texto: 'Todas', n: lista.length },
+  { id: 'abierta', texto: 'Abiertas', n: cuenta('abierta') },
+  { id: 'resolucion', texto: 'En resolución', n: cuenta('resolucion') },
+  { id: 'cerrada', texto: 'Cerradas', n: cuenta('cerrada') },
+];
+---
+<Pagina
+  titulo="Empleo y convocatorias"
+  tituloHtml="Trabaja en <em>el puerto.</em>"
+  antetitulo="Empleo · Convocatorias"
+  entradilla="Procesos de selección del Puerto Deportivo de Benalmádena, con sus bases, plazos y resultados, conforme a los principios de publicidad, igualdad, mérito y capacidad."
+  imagen="img/portada/dia-darsena.jpg"
+  migas={[{ texto: 'Empleo' }]}
+>
+  <section class="sec" aria-labelledby="convocatorias-t">
+    <div class="wrap">
+      <div class="emp__cab" data-r>
+        <div>
+          <p class="eb">Convocatorias</p>
+          <h2 id="convocatorias-t" class="h2">Procesos <em>de selección.</em></h2>
+        </div>
+        <div class="emp__filtros" role="group" aria-label="Filtrar por estado">
+          {filtros.map((f, i) => (
+            <button type="button" class="emp__filtro" data-filtro={f.id} aria-pressed={i === 0 ? 'true' : 'false'} disabled={f.n === 0}>
+              {f.id !== 'todas' && <span class={`punto punto--${f.id}`} aria-hidden="true"></span>}{f.texto} <span class="emp__n">{f.n}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <ul class="emp__lista" data-lista>
+        {lista.map((c) => (
+          <li data-estado={c.estado} data-r>
+            <a class="conv" href={url(`empleo/${c.slug}/`)}>
+              <span class={`estado estado--${c.estado}`}><span class={`punto punto--${c.estado}`} aria-hidden="true"></span>{ESTADOS[c.estado]}</span>
+              <span class="conv__titulo h3">{c.puesto}</span>
+              <span class="conv__datos">
+                <span><Icono n="calendario" t={16} />Publicada el {fechaLarga(new Date(c.publicada))}</span>
+                {c.ultimo && <span>Último documento: {mesAnio(c.ultimo)}</span>}
+                <span>{c.documentos.length} documentos</span>
+              </span>
+              <span class="conv__flecha" aria-hidden="true"><Icono n="flecha" /></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p class="emp__vacio" data-vacio hidden>No hay convocatorias con este estado.</p>
+      <p class="emp__nota">El estado de cada proceso se actualiza con la publicación de sus documentos: listas de admitidos, exámenes, calificaciones y resolución.</p>
+    </div>
+  </section>
+
+  <section class="sec sec--gris" id="bolsa" aria-labelledby="bolsa-t">
+    <div class="wrap emp__bolsa" data-r>
+      <div>
+        <p class="eb">Bolsa de trabajo</p>
+        <h2 id="bolsa-t" class="h2">Bolsa <em>de trabajo.</em></h2>
+      </div>
+      <div>
+        <p class="lead">No hay información publicada en esta sección.</p>
+        <p class="emp__txt">Cuando se abra una bolsa de trabajo, aquí se publicarán sus bases, el plazo de inscripción y los listados.</p>
+        <CtaFinal texto="Consultar sobre empleo" href="contacto/" />
+      </div>
+    </div>
+  </section>
+</Pagina>
+
+<style>
+  .emp__cab { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px 48px; flex-wrap: wrap; margin-bottom: clamp(28px, 3vw, 48px); }
+  .emp__cab .h2 { margin-top: 10px; }
+  .emp__filtros { display: flex; flex-wrap: wrap; gap: 8px; }
+  .emp__filtro { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--linea-suave); background: #fff; border-radius: 999px; padding: 11px 18px; font: 600 14px var(--f-texto); color: var(--tinta); cursor: pointer; transition: background 0.25s, color 0.25s, border-color 0.25s; }
+  .emp__filtro:hover:not(:disabled) { border-color: var(--tinta); }
+  .emp__filtro[aria-pressed='true'] { background: var(--oscuro); border-color: var(--oscuro); color: #fff; }
+  .emp__filtro:disabled { opacity: 0.45; cursor: default; }
+  .emp__n { font-weight: 500; opacity: 0.6; }
+  .punto { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex: none; }
+  .punto--abierta { background: #2e9d5b; }
+  .punto--resolucion { background: #b8860b; }
+  .punto--cerrada { background: var(--tinta-clara); }
+  .emp__lista { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .emp__lista li[hidden] { display: none; }
+  .conv { position: relative; display: flex; flex-direction: column; gap: 18px; height: 100%; background: var(--gris); border-radius: var(--r-xl); padding: clamp(24px, 2.4vw, 36px); transition: background 0.3s, color 0.3s; }
+  .conv:hover { background: var(--oscuro); color: #fff; }
+  .estado { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; background: #fff; border-radius: 999px; padding: 7px 14px; font-size: 13px; font-weight: 600; color: var(--tinta); }
+  .conv__titulo { padding-right: 48px; }
+  .conv__datos { display: flex; flex-direction: column; gap: 6px; margin-top: auto; font-size: 14px; color: var(--tinta-2); }
+  .conv__datos span { display: inline-flex; align-items: center; gap: 8px; }
+  .conv:hover .conv__datos { color: var(--tinta-clara); }
+  .conv__flecha { position: absolute; top: clamp(24px, 2.4vw, 36px); right: clamp(24px, 2.4vw, 36px); width: 44px; height: 44px; border-radius: 50%; background: #fff; color: var(--tinta); display: grid; place-items: center; transition: transform 0.4s var(--ease); }
+  .conv:hover .conv__flecha { transform: rotate(-45deg); }
+  .emp__vacio { margin-top: 16px; color: var(--tinta-2); }
+  .emp__nota { margin-top: 24px; font-size: 14px; color: var(--tinta-2); max-width: 70ch; }
+  .emp__bolsa { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: clamp(24px, 6vw, 120px); align-items: start; }
+  .emp__bolsa .h2 { margin-top: 10px; }
+  .emp__txt { margin-top: 12px; color: var(--tinta-2); max-width: 56ch; }
+  @media (max-width: 1100px) { .emp__lista { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 700px) { .emp__lista { grid-template-columns: 1fr; } .emp__bolsa { grid-template-columns: 1fr; } }
+</style>
+
+<script>
+  const botones = document.querySelectorAll<HTMLButtonElement>('[data-filtro]');
+  const items = document.querySelectorAll<HTMLElement>('[data-lista] > li');
+  const vacio = document.querySelector<HTMLElement>('[data-vacio]');
+  botones.forEach((b) => b.addEventListener('click', () => {
+    botones.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    const f = b.dataset.filtro;
+    let visibles = 0;
+    items.forEach((li) => { const ver = f === 'todas' || li.dataset.estado === f; li.hidden = !ver; if (ver) visibles++; });
+    if (vacio) vacio.hidden = visibles > 0;
+  }));
+</script>
