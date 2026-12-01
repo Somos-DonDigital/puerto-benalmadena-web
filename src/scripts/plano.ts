@@ -56,8 +56,7 @@ function iniciar(raiz: HTMLElement) {
   const mapa = L.map(lienzo, { scrollWheelZoom: false, zoomControl: false, attributionControl: true, dragging: !movil.matches, tap: false, fadeAnimation: !movil.matches, preferCanvas: true } as L.MapOptions);
   mapa.attributionControl.setPrefix(false);
   L.control.zoom({ position: 'bottomright', zoomInTitle: 'Acercar', zoomOutTitle: 'Alejar' }).addTo(mapa);
-  // Teselas de OpenStreetMap (sin clave). El gris se aplica tesela a tesela (.leaflet-tile)
-  // y no a toda la capa: en móvil se pinta mucho más rápido.
+  // Teselas de OpenStreetMap (sin clave); el gris se aplica a la capa por CSS.
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 19,
     updateWhenIdle: false,
