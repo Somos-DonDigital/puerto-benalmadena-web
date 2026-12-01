@@ -27,4 +27,6 @@ export const creditosFotos = [
   { imagen: 'img/portada/dia-paseo.jpg', titulo: 'Paseo junto a los pantalanes', autor: 'Michelle Maria', licencia: 'CC BY 3.0', fuente: 'https://commons.wikimedia.org/wiki/File:Malaga_Spain_-_panoramio_(3).jpg' },
   { imagen: 'img/portada/dia-reflejos.jpg', titulo: 'Reflejos en la dársena', autor: 'Bjørn from Oslo', licencia: 'CC BY-SA 2.0', fuente: 'https://commons.wikimedia.org/wiki/File:Puerto_Benalm%C3%A1dena2.jpg' },
   { imagen: 'img/portada/cupulas.jpg', titulo: 'Cúpulas de Puerto Marina', autor: 'Bjørn from Oslo', licencia: 'CC BY-SA 2.0', fuente: 'https://commons.wikimedia.org/wiki/File:Domes_Benalm%C3%A1dena.jpg' },
+  { imagen: 'img/portada/paseo-tiendas.jpg', titulo: 'Paseo de Puerto Marina Shopping', autor: 'Zarateman', licencia: 'CC0', fuente: 'https://commons.wikimedia.org/wiki/File:Benalm%C3%A1dena_-_Puerto_Marina_Shopping_23.jpg' },
+  { imagen: 'img/portada/pantalanes.jpg', titulo: 'Pantalanes de Puerto Marina', autor: 'Hombre1896', licencia: 'CC BY-SA 3.0', fuente: 'https://commons.wikimedia.org/wiki/File:Benalm%C3%A1dena_Puerto_Marinas_(02).JPG' },
 ];
