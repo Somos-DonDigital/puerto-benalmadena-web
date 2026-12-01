@@ -70,6 +70,8 @@ const cuenta = (c: string) => locales.filter((l) => l.categoria === c).length;
   .plano__mapa-caja { position: relative; min-height: 0; }
   .plano__mapa { height: 100%; border-radius: var(--r-l); overflow: hidden; background: var(--gris-2); box-shadow: var(--sombra); z-index: 0; }
   .plano__mapa .leaflet-tile { filter: grayscale(1) contrast(0.92) brightness(1.06); }
+  /* Evita las juntas finas entre teselas al aplicar el filtro por tesela */
+  .plano__mapa .leaflet-tile-container img.leaflet-tile { width: 256.6px !important; height: 256.6px !important; }
   .plano__mapa .leaflet-control-zoom { border: 0; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18); }
   .plano__mapa .leaflet-control-zoom a { width: 44px; height: 44px; line-height: 44px; font: 600 22px var(--f-texto); color: var(--tinta); }
   .plano__mapa .leaflet-control-attribution { font: 11px var(--f-texto); background: rgba(255, 255, 255, 0.85); border-radius: 6px 0 0 0; }
