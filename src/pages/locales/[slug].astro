@@ -26,7 +26,7 @@ const zona = `https://www.openstreetmap.org/?mlat=${l.lat}&mlon=${l.lng}#map=19/
   <section class="sec">
     <div class="wrap ficha">
       <div class="ficha__foto" style={`--img:url('${url(fotoLocal(l))}')`} data-r>
-        <img src={url(fotoLocal(l))} alt={l.nombre} width="266" height="250" />
+        <img src={url(fotoLocal(l))} alt={l.nombre} />
       </div>
       <div class="ficha__t" data-r>
         <ul class="ficha__etq">{l.etiquetas.map((e) => <li class="pildora">{e}</li>)}</ul>

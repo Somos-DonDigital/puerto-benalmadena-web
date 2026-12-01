@@ -112,7 +112,6 @@ Astro leerá el CMS en la compilación y se recompilará con un webhook al publi
 
 ## Pendiente de confirmar con el puerto
 
-- Cifra «88.145 barcos al año» (portada actual).
 - Torneo de pesca: la ficha dice «XXVII, 26 y 27 de agosto»; el balance náutico, «XXVIII, 30 y 31 de agosto».
 - «Auditoría 2019» enlaza al presupuesto 2019.
 - Reparto de departamentos para el enrutado de peticiones.

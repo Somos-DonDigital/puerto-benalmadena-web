@@ -81,7 +81,7 @@ function iniciar(raiz: HTMLElement) {
     lista.innerHTML = v.length
       ? v.map((l) => `
         <li><button type="button" class="pl-item" data-slug="${l.slug}" aria-pressed="${sel === l.slug}">
-          <span class="pl-item__foto"><img src="${l.foto}" alt="" loading="lazy" width="266" height="250"></span>
+          <span class="pl-item__foto" style="--img:url('${l.foto}')"><img src="${l.foto}" alt="" loading="lazy"></span>
           <span class="pl-item__t">
             <span class="pl-item__cat"><span class="punto" style="background:${l.color}"></span>${numero(l.slug)} · ${esc(l.catNombre)}</span>
             <span class="pl-item__nombre">${esc(l.nombre)}</span>
@@ -101,7 +101,7 @@ function iniciar(raiz: HTMLElement) {
     mapa.flyTo([l.lat, l.lng], Math.max(mapa.getZoom(), 18), { duration: 0.8 });
     ficha.innerHTML = `
       <div class="pl-ficha__foto" style="--img:url('${l.foto}')">
-        <img src="${l.foto}" alt="${esc(l.nombre)}" width="266" height="250">
+        <img src="${l.foto}" alt="${esc(l.nombre)}">
         <button type="button" class="pl-ficha__cerrar" data-cerrar aria-label="Cerrar ficha">×</button>
       </div>
       <div class="pl-ficha__cuerpo">

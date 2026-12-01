@@ -199,12 +199,23 @@ const cinta = ['Vive el puerto', 'Vive el mar', 'Vive Benalmádena', 'Live the m
           <p class="lead">En el Puerto Deportivo de Benalmádena estamos comprometidos con la preservación del medio ambiente y el entorno, así como con la calidad laboral.</p>
         </div>
       </div>
+      <p class="eb certs__t" data-r>Certificados</p>
       <ul class="certs" data-r>
-        {site.certificados.map((c) => <li><Icono n="check" t={18} grosor={2.2} />{c}</li>)}
+        {site.certificados.map((c) => (
+          <li class="cert">
+            <span class="cert__logo"><img src={url(c.logo)} alt="" loading="lazy" /></span>
+            <span class="cert__nombre">{c.nombre}</span>
+          </li>
+        ))}
       </ul>
-      <p class="colab__intro" data-r>Colaboramos con las siguientes entidades para la preservación del medio marítimo</p>
-      <ul class="colab">
-        {colaboradores.map((c) => <li data-r><img src={url(c.logo)} alt={c.nombre} loading="lazy" /></li>)}
+      <p class="eb colab__intro" data-r>Colaboramos con las siguientes entidades para la preservación del medio marítimo</p>
+    </div>
+    <!-- Logotipos en marquesina infinita (la lista va duplicada para el bucle) -->
+    <div class="colab" data-r>
+      <ul class="colab__pista" data-a="cinta" data-dur="40">
+        {[...colaboradores, ...colaboradores].map((c, i) => (
+          <li aria-hidden={i >= colaboradores.length ? 'true' : undefined}><img src={url(c.logo)} alt={i < colaboradores.length ? c.nombre : ''} loading="lazy" /></li>
+        ))}
       </ul>
     </div>
   </section>
@@ -295,14 +306,22 @@ const cinta = ['Vive el puerto', 'Vive el mar', 'Vive Benalmádena', 'Live the m
   .reserva__t { font-size: clamp(28px, 2.6vw, 40px); line-height: 1.05; }
   .reserva__pronto { font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 999px; padding: 10px 16px; }
 
-  /* Compromiso */
-  .certs { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 56px; }
-  .certs li { display: inline-flex; align-items: center; gap: 10px; height: 52px; padding: 0 22px; border-radius: 999px; background: #fff; font-weight: 700; }
-  .certs :global(svg) { color: var(--acento); }
-  .colab__intro { font-size: 15px; font-weight: 600; color: var(--tinta-2); margin-bottom: 20px; }
-  .colab { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 12px; }
-  .colab li { background: #fff; border-radius: var(--r-m); aspect-ratio: 16 / 10; display: flex; align-items: center; justify-content: center; padding: 14px; }
-  .colab img { max-height: 100%; width: auto; object-fit: contain; mix-blend-mode: multiply; }
+  /* Compromiso: certificados con su distintivo y logotipos en marquesina */
+  .certs__t, .colab__intro { margin-bottom: 20px; }
+  .certs { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-bottom: clamp(56px, 6vw, 88px); }
+  .cert { background: #fff; border-radius: var(--r-l); padding: 28px 24px 24px; display: flex; flex-direction: column; align-items: center; gap: 18px; }
+  .cert__logo { height: 120px; display: flex; align-items: center; justify-content: center; }
+  .cert__logo img { max-height: 120px; max-width: 100%; width: auto; object-fit: contain; }
+  .cert__nombre { font-weight: 700; font-size: 15px; }
+  .colab { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+  .colab__pista { list-style: none; display: flex; gap: 20px; width: max-content; padding: 0 10px; }
+  .colab__pista li { flex: 0 0 auto; width: 260px; height: 160px; background: #fff; border-radius: var(--r-l); display: flex; align-items: center; justify-content: center; padding: 26px 30px; }
+  .colab__pista img { max-width: 100%; max-height: 100%; width: auto; object-fit: contain; }
+  @media (max-width: 900px) {
+    .certs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .cert__logo { height: 90px; } .cert__logo img { max-height: 90px; }
+    .colab__pista li { width: 200px; height: 124px; padding: 20px; }
+  }
 
   /* Redes */
   .redes { overflow: hidden; }

@@ -3,15 +3,16 @@
  * preservación del medio marítimo»). Logotipos tomados de la web actual.
  */
 export const colaboradores = [
-  { nombre: 'Junta de Andalucía', logo: 'img/colaboradores/junta-andalucia.jpg' },
-  { nombre: 'Ayuntamiento de Benalmádena', logo: 'img/colaboradores/ayuntamiento-benalmadena.jpg' },
-  { nombre: 'Marinas de Andalucía', logo: 'img/colaboradores/marinas-andalucia.jpg' },
-  { nombre: 'Marinas de España', logo: 'img/colaboradores/marinas-espana.jpg' },
-  { nombre: 'Senda Azul', logo: 'img/colaboradores/senda-azul.jpg' },
-  { nombre: 'Ocean Ecostructures', logo: 'img/colaboradores/ocean-ecostructures.jpg' },
-  { nombre: 'RDTM', logo: 'img/colaboradores/rdtm.jpg' },
-  { nombre: 'SunCruise', logo: 'img/colaboradores/suncruise.jpg' },
-  { nombre: 'EADE', logo: 'img/colaboradores/eade.jpg' },
+  { nombre: 'Junta de Andalucía', logo: 'img/colaboradores/junta-andalucia.png' },
+  { nombre: 'Ayuntamiento de Benalmádena', logo: 'img/colaboradores/ayuntamiento-benalmadena.png' },
+  { nombre: 'Marinas de Andalucía', logo: 'img/colaboradores/marinas-andalucia.png' },
+  { nombre: 'Marinas de España', logo: 'img/colaboradores/marinas-espana.png' },
+  { nombre: 'Senda Azul Costa del Sol', logo: 'img/colaboradores/senda-azul.png' },
+  { nombre: 'Ocean Ecostructures', logo: 'img/colaboradores/ocean-ecostructures.png' },
+  { nombre: 'Red Nacional de Turismo Marinero', logo: 'img/colaboradores/rdtm.png' },
+  { nombre: 'SunCruise Andalucía y Mar de Alborán', logo: 'img/colaboradores/suncruise.png' },
+  { nombre: 'EADE Estudios Universitarios', logo: 'img/colaboradores/eade.png' },
+  { nombre: 'ABANCA', logo: 'img/colaboradores/abanca.png' },
 ];
 
 /**

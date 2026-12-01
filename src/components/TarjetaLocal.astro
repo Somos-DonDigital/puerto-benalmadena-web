@@ -8,7 +8,7 @@ const { l } = Astro.props;
 const c = categorias[l.categoria];
 ---
 <a class="local zoom" href={url(`locales/${l.slug}/`)} data-cat={l.categoria} data-texto={`${l.nombre} ${l.etiquetas.join(' ')}`.toLowerCase()}>
-  <span class="local__foto"><img src={url(fotoLocal(l))} alt="" loading="lazy" width="266" height="250" /></span>
+  <span class="local__foto" style={`--img:url('${url(fotoLocal(l))}')`}><img src={url(fotoLocal(l))} alt="" loading="lazy" /></span>
   <span class="local__cuerpo">
     <span class="local__cat"><span class="punto" style={`background:${c.color}`}></span>{c.nombre}</span>
     <span class="local__nombre">{l.nombre}</span>
@@ -19,8 +19,10 @@ const c = categorias[l.categoria];
 <style>
   .local { display: flex; flex-direction: column; background: #fff; border-radius: var(--r-l); overflow: hidden; height: 100%; border: 1px solid var(--linea-suave); transition: border-color 0.3s, transform 0.3s; }
   .local:hover { border-color: var(--tinta); transform: translateY(-3px); }
-  .local__foto { aspect-ratio: 266 / 250; background: var(--gris); overflow: hidden; }
-  .local__foto img { width: 100%; height: 100%; object-fit: contain; }
+  /* Foto completa (contain) sobre la misma imagen desenfocada: nunca se recorta */
+  .local__foto { position: relative; aspect-ratio: 4 / 3; background: var(--gris); overflow: hidden; }
+  .local__foto::before { content: ''; position: absolute; inset: -20px; background: var(--img) center / cover; filter: blur(22px) saturate(1.1); opacity: 0.6; }
+  .local__foto img { position: relative; width: 100%; height: 100%; object-fit: contain; }
   .local__cuerpo { padding: 18px 20px 22px; display: flex; flex-direction: column; gap: 6px; }
   .local__cat { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--tinta-2); }
   .local__nombre { font-family: var(--f-titulo); font-size: 26px; line-height: 1.05; }

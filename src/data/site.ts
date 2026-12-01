@@ -37,13 +37,19 @@ export const site = {
   /** Canal de denuncias externo (Ley 2/2023), enlazado desde Transparencia. */
   canalDenuncias: 'https://canaldenuncia.datagestion.net/puertodeportivobenalmadena',
   windy: 'https://www.windy.com/36.599/-4.512?36.525,-4.512,11',
-  /** Cifras de la portada de la web actual. «barcosAno» pendiente de verificar con el puerto. */
+  /** Cifras de la portada de la web actual (actualizadas por el puerto en dic. 2026). */
   cifras: [
-    { valor: 1145, etiqueta: 'amarres' },
-    { valor: 88145, etiqueta: 'barcos al año' },
-    { valor: 9234, etiqueta: 'm² de superficie comercial' },
+    { valor: 1035, etiqueta: 'amarres' },
+    { valor: 3075, etiqueta: 'barcos al año' },
+    { valor: 269861, etiqueta: 'm² de instalaciones' },
   ],
-  certificados: ['Bandera Azul', 'ISO 9001', 'ISO 14001', 'ISO 45001'],
+  /** Certificados con su distintivo (imágenes de la web actual). */
+  certificados: [
+    { nombre: 'Bandera Azul', logo: 'img/certificados/bandera-azul.png' },
+    { nombre: 'ISO 9001', logo: 'img/certificados/iso-9001.png' },
+    { nombre: 'ISO 14001', logo: 'img/certificados/iso-14001.png' },
+    { nombre: 'ISO 45001', logo: 'img/certificados/iso-45001.png' },
+  ],
 } as const;
 
 /** Menú principal. Las rutas son relativas a la base del sitio (ver `url()`). */
