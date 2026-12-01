@@ -15,11 +15,10 @@ interface Props {
   imagen?: string;
   encuadre?: string;
   migas?: { texto: string; href?: string }[];
-  alternativa?: string;
 }
 const p = Astro.props;
 ---
-<Base titulo={p.titulo} descripcion={p.descripcion ?? p.entradilla} imagen={p.imagen} alternativa={p.alternativa}>
+<Base titulo={p.titulo} descripcion={p.descripcion ?? p.entradilla} imagen={p.imagen}>
   <CabezaPagina
     titulo={p.tituloHtml ?? p.titulo}
     antetitulo={p.antetitulo}

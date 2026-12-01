@@ -1,0 +1,35 @@
+---
+/** Portada en Italian. Textos traducidos de la web en español. */
+import PortadaIntl from '../../components/PortadaIntl.astro';
+import type { TextosPortada } from '../../components/PortadaIntl.astro';
+
+const t: TextosPortada = {
+  titulo: 'Porto Turistico di Benalmádena',
+  descripcion: 'Puerto Deportivo de Benalmádena: ormeggi, servizi nautici, ristoranti, negozi ed eventi sulla Costa del Sol.',
+  alt: 'Porto turistico di Benalmádena al tramonto, con barche a vela e palme',
+  eb: 'Porto turistico · Costa del Sol',
+  linea1: 'Vivi il porto,', linea2: 'vivi il mare.',
+  entradilla: 'Dove il mare unisce tutto. Sole, mare e montagna si incontrano qui e creano un luogo unico.',
+  reservar: 'Richiedi un ormeggio di transito', explorar: 'Scopri il porto',
+  cifras: ['ormeggi', 'imbarcazioni all’anno', 'm² di strutture'],
+  serviciosEb: 'Servizi', serviciosT: 'Tutto ciò che il porto', serviciosEm: 'ti offre.',
+  tarifas: 'Tariffe 2026 (in spagnolo)',
+  servicios: {
+    amarres: { tag: 'Ormeggi', t: 'Gestione degli ormeggi', d: 'Ormeggi per diverse lunghezze, per soste brevi o come porto base.' },
+    capitania: { tag: 'Capitaneria', t: 'Capitaneria', d: 'Direzione, amministrazione, manutenzione e ormeggiatori, con orari stagionali.' },
+    gasolinera: { tag: 'Carburante', t: 'Distributore 24 ore', d: 'Distributore di carburante del porto aperto 24 ore su 24.' },
+    parking: { tag: 'Parcheggio', t: 'Parcheggio e ricarica elettrica', d: 'Tre parcheggi sorvegliati 24 ore e due punti di ricarica nella zona del cantiere.' },
+    charter: { tag: 'Charter', t: 'Noleggio barche', d: 'Noleggia una barca con o senza skipper, adatta al tipo di navigazione che cerchi.' },
+    varadero: { tag: 'Cantiere', t: 'Servizi di cantiere', d: 'Alaggio, varo, pulizia, antivegetativa, riparazioni e rimessaggio invernale.' },
+  },
+  contactar: 'Contattaci', llamanos: 'o chiamaci al',
+  horarioEb: 'Orari della Capitaneria', horarioT: 'Siamo qui', horarioEm: 'per aiutarti.',
+  temporadas: [
+    { t: 'Bassa stagione', m: 'Da novembre a marzo' },
+    { t: 'Media stagione', m: 'Aprile, maggio, settembre e ottobre' },
+    { t: 'Alta stagione', m: 'Giugno, luglio e agosto' },
+  ],
+  nota: 'La versione italiana del resto del sito è in preparazione. Nel frattempo, tutte le pagine sono disponibili in spagnolo.',
+};
+---
+<PortadaIntl idioma="it" t={t} />

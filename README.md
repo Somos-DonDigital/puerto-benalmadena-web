@@ -78,7 +78,15 @@ public/img/              Imágenes (portada, locales, servicios, novedades, cola
 Inicio · Servicios · Tarifas · Plano / Restauración / Tiendas · Ficha de local (29) · Eventos y noticias + ficha (7) ·
 Portal de Transparencia (organigrama, contratación con CSV, convocatorias + ficha, empleo, presupuestos,
 documentación, regulación chárter, lista de espera) · Contacto · Solicitud de puerto base · Cámara ·
-Aviso legal · Privacidad · Cookies · Accesibilidad · Créditos · 404 · Inicio en inglés (`/en/`).
+Aviso legal · Privacidad · Cookies · Accesibilidad · Créditos · 404 · Portadas en inglés (`/en/`), italiano (`/it/`) y ruso (`/ru/`).
+
+### Idiomas
+
+- Configuración en `src/lib/idiomas.ts`: nombres, banderas, menú traducido y textos del aviso de idioma.
+- `src/components/AvisoIdioma.astro` detecta el idioma del navegador (es, en, it, ru) y, si no coincide con el de la página, ofrece cambiar con una tarjeta escrita en el idioma del visitante. La elección se guarda en `localStorage` (`puerto-idioma`).
+- El pie y la barra superior permiten cambiar de idioma en cualquier momento.
+- Las portadas traducidas usan `src/components/PortadaIntl.astro`; los textos de cada idioma están en `src/pages/<código>/index.astro`.
+- Pendiente: traducir el resto de páginas con el gestor de contenidos. La tipografía de titulares no tiene alfabeto cirílico, así que en ruso los titulares usan una serif del sistema.
 
 ## Cumplimiento del pliego
 

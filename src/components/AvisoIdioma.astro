@@ -1,33 +1,37 @@
 ---
 /**
- * Sugerencia de idioma (estilo ElevenLabs): si el idioma del navegador no
- * coincide con el de la página y existe versión en ese idioma, aparece una
- * tarjeta abajo a la derecha para cambiar. El aviso se escribe en el idioma
- * del visitante. Al cerrarla o cambiar, se recuerda la elección.
+ * Sugerencia de idioma (estilo ElevenLabs): si el idioma del navegador es
+ * uno de los de la web (es, en, it, ru) y no coincide con el de la página,
+ * aparece una tarjeta abajo a la derecha, escrita en el idioma del visitante,
+ * para cambiar. Al cerrarla o cambiar, se recuerda la elección.
  */
-import { url } from '../lib/url';
-interface Props { idioma: 'es' | 'en'; alternativa?: string }
-const { idioma, alternativa } = Astro.props;
-const destino = alternativa ?? (idioma === 'es' ? url('en/') : url());
+import { AVISO, CODIGOS, IDIOMAS, enlaceIdioma, type Idioma } from '../lib/idiomas';
+interface Props { idioma: Idioma; alternativas?: Partial<Record<Idioma, string>> }
+const { idioma, alternativas = {} } = Astro.props;
 
-/** Banderas en SVG (sin imágenes externas). */
-const ES = '<svg viewBox="0 0 30 30" aria-hidden="true"><clipPath id="be"><circle cx="15" cy="15" r="15"/></clipPath><g clip-path="url(#be)"><rect width="30" height="30" fill="#AA151B"/><rect y="7.5" width="30" height="15" fill="#F1BF00"/></g></svg>';
-const GB = '<svg viewBox="0 0 30 30" aria-hidden="true"><clipPath id="bg"><circle cx="15" cy="15" r="15"/></clipPath><g clip-path="url(#bg)"><rect width="30" height="30" fill="#012169"/><path d="M0 0l30 30M30 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l30 30M30 0L0 30" stroke="#C8102E" stroke-width="2.4"/><path d="M15 0v30M0 15h30" stroke="#fff" stroke-width="10"/><path d="M15 0v30M0 15h30" stroke="#C8102E" stroke-width="6"/></g></svg>';
-
-/** Textos en el idioma del visitante (el contrario al de la página). */
-const T = idioma === 'es'
-  ? { lang: 'en', titulo: 'Select your preferred language', texto: 'You are browsing in <b>Spanish</b>. Would you prefer to see the site in <b>English</b>?', boton: 'Switch to English', cerrar: 'Close', de: ES, a: GB }
-  : { lang: 'es', titulo: 'Seleccionar idioma preferido', texto: 'Estás navegando en <b>inglés</b>. ¿Preferirías ver el sitio en <b>español</b>?', boton: 'Cambiar a español', cerrar: 'Cerrar', de: GB, a: ES };
+/** Textos y destino para cada idioma posible del visitante (el script elige uno). */
+const datos = Object.fromEntries(CODIGOS.filter((c) => c !== idioma).map((c) => {
+  const a = AVISO[c];
+  return [c, {
+    titulo: a.titulo,
+    texto: a.texto(a.nombres[idioma], a.nombres[c]),
+    boton: a.boton,
+    cerrar: a.cerrar,
+    href: enlaceIdioma(c, alternativas),
+    de: IDIOMAS[idioma].bandera,
+    a: IDIOMAS[c].bandera,
+  }];
+}));
 ---
-<div class="idioma-aviso" id="idioma-aviso" role="dialog" aria-labelledby="idioma-aviso-t" lang={T.lang} data-objetivo={T.lang} hidden>
-  <button class="idioma-aviso__x" type="button" data-idioma-cerrar aria-label={T.cerrar}>
+<div class="idioma-aviso" id="idioma-aviso" role="dialog" aria-labelledby="idioma-aviso-t" data-idiomas={JSON.stringify(datos)} hidden>
+  <button class="idioma-aviso__x" type="button" data-idioma-cerrar aria-label="Cerrar">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
   </button>
-  <p class="idioma-aviso__t" id="idioma-aviso-t">{T.titulo}</p>
-  <p class="idioma-aviso__p" set:html={T.texto} />
+  <p class="idioma-aviso__t" id="idioma-aviso-t" data-t></p>
+  <p class="idioma-aviso__p" data-p></p>
   <div class="idioma-aviso__pie">
-    <span class="idioma-aviso__banderas"><span set:html={T.de} /><span aria-hidden="true">›</span><span set:html={T.a} /></span>
-    <a class="btn btn--oscuro btn--s idioma-aviso__btn" href={destino} hreflang={T.lang} data-idioma-cambiar>{T.boton}</a>
+    <span class="idioma-aviso__banderas"><span data-de></span><span aria-hidden="true">›</span><span data-a></span></span>
+    <a class="btn btn--oscuro btn--s idioma-aviso__btn" href="#" data-idioma-cambiar></a>
   </div>
 </div>
 
@@ -49,24 +53,38 @@ const T = idioma === 'es'
   const caja = document.getElementById('idioma-aviso');
   if (caja) {
     const KEY = 'puerto-idioma';
-    const objetivo = caja.dataset.objetivo!;
-    const navegador = (navigator.languages?.[0] || navigator.language || 'es').slice(0, 2).toLowerCase();
+    const datos = JSON.parse(caja.dataset.idiomas || '{}');
+    const pagina = document.documentElement.lang;
+    // Primer idioma del navegador que tenga versión en la web (p. ej. "it-IT" → "it")
+    const preferidos = (navigator.languages?.length ? navigator.languages : [navigator.language || 'es']).map((l) => l.slice(0, 2).toLowerCase());
+    const objetivo = preferidos.find((l) => l === pagina || datos[l]);
     let elegido: string | null = null;
     try { elegido = localStorage.getItem(KEY); } catch { /* */ }
-    const pagina = document.documentElement.lang;
-    // Se muestra sola si el navegador está en el otro idioma y el visitante aún no ha elegido
-    const mostrar = !elegido && navegador === objetivo && navegador !== pagina;
     const guardar = (v: string) => { try { localStorage.setItem(KEY, v); } catch { /* */ } };
-    const abrir = () => {
-      // En móvil espera a que se cierre el aviso de cookies para no taparlo
-      const cookies = document.getElementById('cookies');
-      if (matchMedia('(max-width: 700px)').matches && cookies && !cookies.hidden) {
-        new MutationObserver((_, o) => { if (cookies.hidden) { o.disconnect(); caja.hidden = false; } }).observe(cookies, { attributes: true });
-      } else caja.hidden = false;
-    };
-    if (mostrar) setTimeout(abrir, 1200);
-    caja.querySelector('[data-idioma-cerrar]')!.addEventListener('click', () => { guardar(pagina); caja.hidden = true; });
-    caja.querySelector('[data-idioma-cambiar]')!.addEventListener('click', () => guardar(objetivo));
-    caja.addEventListener('keydown', (e) => { if (e.key === 'Escape') { guardar(pagina); caja.hidden = true; } });
+
+    if (!elegido && objetivo && objetivo !== pagina) {
+      const d = datos[objetivo];
+      caja.lang = objetivo;
+      caja.querySelector('[data-t]')!.textContent = d.titulo;
+      caja.querySelector('[data-p]')!.innerHTML = d.texto;
+      caja.querySelector('[data-de]')!.innerHTML = d.de;
+      caja.querySelector('[data-a]')!.innerHTML = d.a;
+      caja.querySelector('[data-idioma-cerrar]')!.setAttribute('aria-label', d.cerrar);
+      const btn = caja.querySelector<HTMLAnchorElement>('[data-idioma-cambiar]')!;
+      btn.textContent = d.boton; btn.href = d.href; btn.hreflang = objetivo;
+      btn.addEventListener('click', () => guardar(objetivo));
+
+      const abrir = () => {
+        // En móvil espera a que se cierre el aviso de cookies para no taparlo
+        const cookies = document.getElementById('cookies');
+        if (matchMedia('(max-width: 700px)').matches && cookies && !cookies.hidden) {
+          new MutationObserver((_, o) => { if (cookies.hidden) { o.disconnect(); caja.hidden = false; } }).observe(cookies, { attributes: true });
+        } else caja.hidden = false;
+      };
+      setTimeout(abrir, 1200);
+    }
+    const cerrar = () => { guardar(pagina); caja.hidden = true; };
+    caja.querySelector('[data-idioma-cerrar]')!.addEventListener('click', cerrar);
+    caja.addEventListener('keydown', (e) => { if (e.key === 'Escape') cerrar(); });
   }
 </script>

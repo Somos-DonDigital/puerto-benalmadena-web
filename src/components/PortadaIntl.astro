@@ -1,0 +1,120 @@
+---
+/**
+ * Portada traducida (inglés, italiano, ruso…). Recibe los textos ya
+ * traducidos del contenido de la web en español; la estructura es la misma
+ * para todos los idiomas. El resto de páginas se enlazan en español hasta
+ * que el gestor de contenidos tenga la traducción completa.
+ */
+import Base from '../layouts/Base.astro';
+import Icono from './Icono.astro';
+import { site } from '../data/site';
+import { url, miles } from '../lib/url';
+import type { Idioma } from '../lib/idiomas';
+
+export interface TextosPortada {
+  titulo: string;
+  descripcion: string;
+  alt: string;
+  eb: string;
+  linea1: string;
+  linea2: string;
+  entradilla: string;
+  reservar: string;
+  explorar: string;
+  cifras: [string, string, string];
+  serviciosEb: string;
+  serviciosT: string;
+  serviciosEm: string;
+  tarifas: string;
+  servicios: Record<'amarres' | 'capitania' | 'gasolinera' | 'parking' | 'charter' | 'varadero', { tag: string; t: string; d: string }>;
+  contactar: string;
+  llamanos: string;
+  horarioEb: string;
+  horarioT: string;
+  horarioEm: string;
+  temporadas: [{ t: string; m: string }, { t: string; m: string }, { t: string; m: string }];
+  nota: string;
+}
+interface Props { idioma: Idioma; t: TextosPortada }
+const { idioma, t } = Astro.props;
+
+const imagenes = {
+  amarres: 'img/locales/escuela-nautica-maritima-benalmadena.jpg',
+  capitania: 'img/portada/capitania.jpg',
+  gasolinera: 'img/portada/gasolinera.jpg',
+  parking: 'img/portada/vista-cenital.jpg',
+  charter: 'img/locales/carrera-yachting.jpg',
+  varadero: 'img/locales/varadero-benalmadena.jpg',
+} as const;
+const servicios = (Object.keys(imagenes) as (keyof typeof imagenes)[]).map((id) => ({ id, img: imagenes[id], ...t.servicios[id] }));
+const horas = ['8:00 – 14:30', '8:00 – 17:30', '8:00 – 19:30'];
+---
+<Base titulo={t.titulo} idioma={idioma} multilingue descripcion={t.descripcion}>
+  <section class="hero sobre-oscuro">
+    <img class="hero__img" data-a="hero-img" src={url('img/portada/atardecer.jpg')} alt={t.alt} />
+    <div class="wrap hero__cont">
+      <p class="eb eb--blanco" data-a="aparece">{t.eb}</p>
+      <h1 class="h1"><span class="ln"><span data-a="linea">{t.linea1}</span></span><span class="ln"><span data-a="linea"><em>{t.linea2}</em></span></span></h1>
+      <p class="hero__p" data-a="aparece">{t.entradilla}</p>
+      <div class="acciones" data-a="aparece">
+        <a class="btn btn--blanco" href={`mailto:${site.email}`}>{t.reservar} <Icono n="flecha" t={18} grosor={2} /></a>
+        <a class="btn btn--cristal" href={url('directorio/')}>{t.explorar}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="cifras">
+    <div class="wrap rejilla rejilla--3">
+      {site.cifras.map((c, i) => <div class="caja" data-r><span class="d num cifras__n" data-cuenta={c.valor}>{miles(c.valor)}</span><span class="cifras__e">{t.cifras[i]}</span></div>)}
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="cabeza" data-r>
+        <div class="cabeza__titulo"><p class="eb">{t.serviciosEb}</p><h2 class="h2">{t.serviciosT} <em>{t.serviciosEm}</em></h2></div>
+        <a class="btn btn--oscuro" href={url('tarifas/')}>{t.tarifas}</a>
+      </div>
+      <div class="rejilla rejilla--3">
+        {servicios.map((s) => (
+          <a class="tarjeta zoom" href={url(`servicios/#${s.id}`)} data-r>
+            <span class="tarjeta__foto"><img src={url(s.img)} alt="" loading="lazy" /></span>
+            <span class="tarjeta__cuerpo"><span class="eb">{s.tag}</span><span class="h3">{s.t}</span><span class="tarjeta__texto">{s.d}</span></span>
+          </a>
+        ))}
+      </div>
+      <div class="cta-fin">
+        <a class="btn btn--oscuro" href={`mailto:${site.email}`}>{t.contactar} <Icono n="flecha" t={18} grosor={2} /></a>
+        <span>{t.llamanos} <a class="tel" href={site.telefonoHref}>+34 952 577 022</a></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--gris">
+    <div class="wrap">
+      <p class="eb">{t.horarioEb}</p>
+      <h2 class="h2 horas__t">{t.horarioT} <em>{t.horarioEm}</em></h2>
+      <ul class="rejilla rejilla--3 horas">
+        {t.temporadas.map((x, i) => <li class="caja" data-r><b>{x.t}</b><span>{x.m}</span><span class="d">{horas[i]}</span></li>)}
+      </ul>
+      <p class="lead horas__nota">{t.nota}</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { position: relative; min-height: min(900px, 100svh); display: flex; align-items: flex-end; color: #fff; background: var(--oscuro); overflow: hidden; }
+  .hero__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 72%; }
+  .hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, 0.88)); }
+  .hero__cont { position: relative; z-index: 2; padding-top: 180px; padding-bottom: clamp(48px, 5vw, 80px); }
+  .hero__p { max-width: 560px; font-size: clamp(17px, 1.35vw, 20px); margin: 28px 0 32px; opacity: 0.92; }
+  .cifras { padding-top: clamp(72px, 7vw, 112px); }
+  .cifras__n { display: block; font-size: clamp(60px, 6.4vw, 100px); line-height: 0.9; }
+  .cifras__e { display: block; margin-top: 14px; font-weight: 600; color: var(--tinta-2); }
+  .horas__t { margin-bottom: 40px; }
+  .horas { list-style: none; }
+  .horas li { display: flex; flex-direction: column; gap: 6px; background: #fff; }
+  .horas .d { font-size: 40px; margin-top: 12px; }
+  .horas span:not(.d) { color: var(--tinta-2); }
+  .horas__nota { margin-top: 40px; }
+</style>

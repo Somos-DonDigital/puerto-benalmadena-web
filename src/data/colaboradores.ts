@@ -23,4 +23,8 @@ export const creditosFotos = [
   { imagen: 'img/portada/puerto-marina-hd.jpg', titulo: 'Puerto Marina', autor: 'Tiia Monto', licencia: 'CC BY-SA 3.0', fuente: 'https://commons.wikimedia.org/wiki/File:Benalmadena_-_Puerto_Marina.jpg' },
   { imagen: 'img/portada/atardecer.jpg', titulo: 'Puerto Marina al atardecer', autor: 'Bjørn from Oslo', licencia: 'CC BY-SA 2.0', fuente: 'https://commons.wikimedia.org/' },
   { imagen: 'img/portada/faro.jpg', titulo: 'Faro de la bocana', autor: 'Jason Boldero', licencia: 'CC BY 2.0', fuente: 'https://commons.wikimedia.org/' },
+  { imagen: 'img/portada/dia-darsena.jpg', titulo: 'Dársena de Puerto Marina', autor: 'Michelle Maria', licencia: 'CC BY 3.0', fuente: 'https://commons.wikimedia.org/wiki/File:Malaga_Spain_-_panoramio_(2).jpg' },
+  { imagen: 'img/portada/dia-paseo.jpg', titulo: 'Paseo junto a los pantalanes', autor: 'Michelle Maria', licencia: 'CC BY 3.0', fuente: 'https://commons.wikimedia.org/wiki/File:Malaga_Spain_-_panoramio_(3).jpg' },
+  { imagen: 'img/portada/dia-reflejos.jpg', titulo: 'Reflejos en la dársena', autor: 'Bjørn from Oslo', licencia: 'CC BY-SA 2.0', fuente: 'https://commons.wikimedia.org/wiki/File:Puerto_Benalm%C3%A1dena2.jpg' },
+  { imagen: 'img/portada/cupulas.jpg', titulo: 'Cúpulas de Puerto Marina', autor: 'Bjørn from Oslo', licencia: 'CC BY-SA 2.0', fuente: 'https://commons.wikimedia.org/wiki/File:Domes_Benalm%C3%A1dena.jpg' },
 ];

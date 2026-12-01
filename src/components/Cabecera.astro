@@ -10,16 +10,16 @@ import Logo from './Logo.astro';
 import Icono from './Icono.astro';
 import { menuPrincipal, menuInstitucional, site } from '../data/site';
 import { url, esExterno } from '../lib/url';
+import { CODIGOS, IDIOMAS, MENU, UI, enlaceIdioma, type Idioma } from '../lib/idiomas';
 
-interface Props { idioma?: 'es' | 'en'; alternativa?: string }
-const { idioma = 'es', alternativa } = Astro.props;
+interface Props { idioma?: Idioma; alternativas?: Partial<Record<Idioma, string>> }
+const { idioma = 'es', alternativas = {} } = Astro.props;
 const actual = Astro.url.pathname;
-/** Etiquetas en inglés. Mientras no haya traducción completa, enlazan a las páginas en español. */
-const EN: Record<string, string> = { Servicios: 'Services', Tarifas: 'Rates', 'Restauración': 'Restaurants', Tiendas: 'Shops', 'Eventos y noticias': 'Events & news', Contacto: 'Contact' };
-const menu = idioma === 'en' ? menuPrincipal.map((m) => ({ ...m, texto: EN[m.texto] ?? m.texto })) : menuPrincipal;
+/** Etiquetas traducidas. Mientras no haya traducción completa, enlazan a las páginas en español. */
+const etiquetas = MENU[idioma] ?? {};
+const menu = menuPrincipal.map((m) => ({ ...m, texto: etiquetas[m.texto] ?? m.texto }));
+const ui = UI[idioma];
 const activo = (href: string) => actual.startsWith(url(href));
-const enlaceEN = alternativa ?? url('en/');
-const enlaceES = alternativa ?? url();
 ---
 <div class="inst solo-escritorio">
   <div class="wrap inst__cont">
@@ -31,9 +31,12 @@ const enlaceES = alternativa ?? url();
     <div class="inst__der num">
       <span>36°35′ N · 4°31′ O</span>
       <span class="idioma">
-        {idioma === 'es' ? <b aria-current="true">ES</b> : <a class="ul" href={enlaceES} hreflang="es" lang="es">ES</a>}
-        <span aria-hidden="true">/</span>
-        {idioma === 'en' ? <b aria-current="true">EN</b> : <a class="ul" href={enlaceEN} hreflang="en" lang="en">EN</a>}
+        {CODIGOS.map((c, i) => (
+          <>
+            {i > 0 && <span aria-hidden="true">/</span>}
+            {c === idioma ? <b aria-current="true">{IDIOMAS[c].corto}</b> : <a class="ul" href={enlaceIdioma(c, alternativas)} hreflang={c} lang={c} title={IDIOMAS[c].nombre}>{IDIOMAS[c].corto}</a>}
+          </>
+        ))}
       </span>
     </div>
   </div>
@@ -48,7 +51,7 @@ const enlaceES = alternativa ?? url();
       ))}
     </nav>
     <div class="cab__acc">
-      <a class="btn btn--blanco btn--s cab__reservar" href={url('tarifas/#reserva')}>{idioma === 'en' ? 'Book a berth' : 'Reservar amarre'}</a>
+      <a class="btn btn--blanco btn--s cab__reservar" href={url('tarifas/#reserva')}>{ui.reservar}</a>
       <button class="btn btn--cristal btn--s btn--icono cab__menu" type="button" data-menu-abrir aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
         <Icono n="menu" />
       </button>
@@ -63,7 +66,7 @@ const enlaceES = alternativa ?? url();
   </div>
   <div class="wrap menu__cuerpo">
     <nav aria-label="Menú principal" class="menu__principal d">
-      <a class="ul" href={url(idioma === 'en' ? 'en/' : '')}>{idioma === 'en' ? 'Home' : 'Inicio'}</a>
+      <a class="ul" href={enlaceIdioma(idioma)}>{ui.inicio}</a>
       {menu.map((m) => <a class="ul" href={url(m.href)}>{m.texto}</a>)}
       <a class="ul" href={url('directorio/')}>Plano del puerto</a>
     </nav>
@@ -78,9 +81,12 @@ const enlaceES = alternativa ?? url();
       <a class="ul" href={`mailto:${site.email}`}>{site.email}</a>
       <a class="btn btn--acento menu__btn" href={url('tarifas/#reserva')}>Reservar amarre</a>
       <span class="idioma menu__idioma">
-        {idioma === 'es' ? <b>ES</b> : <a href={enlaceES} hreflang="es">ES</a>}
-        <span aria-hidden="true">/</span>
-        {idioma === 'en' ? <b>EN</b> : <a href={enlaceEN} hreflang="en">EN</a>}
+        {CODIGOS.map((c, i) => (
+          <>
+            {i > 0 && <span aria-hidden="true">/</span>}
+            {c === idioma ? <b>{IDIOMAS[c].corto}</b> : <a href={enlaceIdioma(c, alternativas)} hreflang={c} lang={c}>{IDIOMAS[c].corto}</a>}
+          </>
+        ))}
       </span>
     </div>
   </div>

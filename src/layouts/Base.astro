@@ -6,6 +6,7 @@
  * - Tipografías alojadas en el propio sitio (sin Google Fonts: privacidad).
  * - Cabecera, pie, aviso de cookies y scripts comunes.
  */
+import { CODIGOS, IDIOMAS, UI, enlaceIdioma, inicio, type Idioma } from '../lib/idiomas';
 import '@fontsource/instrument-serif/400.css';
 import '@fontsource/instrument-serif/400-italic.css';
 import '@fontsource-variable/manrope';
@@ -21,16 +22,19 @@ interface Props {
   titulo: string;
   descripcion?: string;
   imagen?: string;
-  idioma?: 'es' | 'en';
-  /** Ruta de la misma página en el otro idioma (si existe). */
-  alternativa?: string;
+  idioma?: Idioma;
+  /** Ruta de esta misma página en otros idiomas (si existe). Si no, se enlaza a la portada de cada idioma. */
+  alternativas?: Partial<Record<Idioma, string>>;
+  /** La página existe en todos los idiomas (portadas): añade las etiquetas hreflang. */
+  multilingue?: boolean;
 }
 const {
   titulo,
   descripcion = 'Puerto Deportivo de Benalmádena: amarres, servicios náuticos, restauración, tiendas y eventos frente al Mediterráneo, en la Costa del Sol.',
   imagen = 'img/portada/atardecer.jpg',
   idioma = 'es',
-  alternativa,
+  alternativas = {},
+  multilingue = false,
 } = Astro.props;
 const tituloCompleto = titulo === site.nombre ? `${site.nombre} · ${site.lema}` : `${titulo} · ${site.nombre}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
@@ -46,7 +50,8 @@ const staging = import.meta.env.STAGING !== 'false';
     <meta name="description" content={descripcion} />
     {staging && <meta name="robots" content="noindex, nofollow" />}
     <link rel="canonical" href={canonical} />
-    {alternativa && <link rel="alternate" hreflang={idioma === 'es' ? 'en' : 'es'} href={new URL(alternativa, Astro.site)} />}
+    {multilingue && CODIGOS.map((c) => <link rel="alternate" hreflang={c} href={new URL(enlaceIdioma(c, alternativas), Astro.site)} />)}
+    {multilingue && <link rel="alternate" hreflang="x-default" href={new URL(inicio('es'), Astro.site)} />}
     <meta name="theme-color" content="#111111" />
     <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
     <meta property="og:type" content="website" />
@@ -54,7 +59,7 @@ const staging = import.meta.env.STAGING !== 'false';
     <meta property="og:title" content={tituloCompleto} />
     <meta property="og:description" content={descripcion} />
     <meta property="og:image" content={ogImagen} />
-    <meta property="og:locale" content={idioma === 'es' ? 'es_ES' : 'en_GB'} />
+    <meta property="og:locale" content={IDIOMAS[idioma].og} />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://tile.openstreetmap.org" crossorigin />
     <script type="application/ld+json" set:html={JSON.stringify({
@@ -70,13 +75,13 @@ const staging = import.meta.env.STAGING !== 'false';
     })} />
   </head>
   <body>
-    <a class="saltar" href="#contenido">{idioma === 'es' ? 'Saltar al contenido' : 'Skip to content'}</a>
+    <a class="saltar" href="#contenido">{UI[idioma].saltar}</a>
     <EmblemaDefs />
-    <Cabecera idioma={idioma} alternativa={alternativa} />
+    <Cabecera idioma={idioma} alternativas={alternativas} />
     <main id="contenido" tabindex="-1">
       <slot />
     </main>
-    <Pie idioma={idioma} alternativa={alternativa} />
+    <Pie idioma={idioma} alternativas={alternativas} />
 
     <!-- Aviso de cookies: primera capa. Solo se guarda la elección. -->
     <div id="cookies" class="cookies" role="dialog" aria-label="Aviso de cookies" hidden>
@@ -87,7 +92,7 @@ const staging = import.meta.env.STAGING !== 'false';
       </div>
     </div>
 
-    <AvisoIdioma idioma={idioma} alternativa={alternativa} />
+    <AvisoIdioma idioma={idioma} alternativas={alternativas} />
 
     <script>
       import { iniciarUI } from '../scripts/ui';

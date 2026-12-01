@@ -1,91 +1,35 @@
 ---
-/**
- * English home page. Content translated from the Spanish site.
- * Full English version of every page is planned through the CMS (i18n fields).
- */
-import Base from '../../layouts/Base.astro';
-import Icono from '../../components/Icono.astro';
-import { site } from '../../data/site';
-import { url, miles } from '../../lib/url';
+/** Portada en English. Textos traducidos de la web en español. */
+import PortadaIntl from '../../components/PortadaIntl.astro';
+import type { TextosPortada } from '../../components/PortadaIntl.astro';
 
-const services = [
-  { id: 'amarres', img: 'img/locales/escuela-nautica-maritima-benalmadena.jpg', tag: 'Berths', t: 'Berth management', d: 'Berths for different lengths, for short stays or as your permanent base.' },
-  { id: 'capitania', img: 'img/portada/capitania.jpg', tag: 'Harbour office', t: 'Harbour office', d: 'Management, administration, maintenance and mooring staff, with seasonal opening hours.' },
-  { id: 'gasolinera', img: 'img/portada/gasolinera.jpg', tag: 'Fuel', t: '24-hour fuel station', d: 'Harbour fuel station open 24 hours a day.' },
-  { id: 'parking', img: 'img/portada/vista-cenital.jpg', tag: 'Parking', t: 'Parking and EV charging', d: 'Three car parks monitored 24 hours and two charging points in the boatyard area.' },
-  { id: 'charter', img: 'img/locales/carrera-yachting.jpg', tag: 'Charter', t: 'Boat charter', d: 'Hire a boat with or without skipper, suited to the kind of sailing you want.' },
-  { id: 'varadero', img: 'img/locales/varadero-benalmadena.jpg', tag: 'Boatyard', t: 'Boatyard services', d: 'Hauling out, launching, cleaning, antifouling, repairs and winter storage.' },
-];
-const labels = ['berths', 'boats per year', 'm² of facilities'];
+const t: TextosPortada = {
+  titulo: 'Benalmádena Marina',
+  descripcion: 'Puerto Deportivo de Benalmádena: berths, nautical services, restaurants, shops and events on the Costa del Sol.',
+  alt: 'Benalmádena Marina at sunset, with sailing boats and palm trees',
+  eb: 'Marina · Costa del Sol',
+  linea1: 'Live the marina,', linea2: 'live the sea.',
+  entradilla: 'Where the sea brings everything together. Sun, sea and mountains meet here to create a unique setting.',
+  reservar: 'Request a visitor berth', explorar: 'Explore the marina',
+  cifras: ['berths', 'boats per year', 'm² of facilities'],
+  serviciosEb: 'Services', serviciosT: 'Everything the marina', serviciosEm: 'offers you.',
+  tarifas: '2026 rates (Spanish)',
+  servicios: {
+    amarres: { tag: 'Berths', t: 'Berth management', d: 'Berths for different lengths, for short stays or as your permanent base.' },
+    capitania: { tag: 'Harbour office', t: 'Harbour office', d: 'Management, administration, maintenance and mooring staff, with seasonal opening hours.' },
+    gasolinera: { tag: 'Fuel', t: '24-hour fuel station', d: 'Harbour fuel station open 24 hours a day.' },
+    parking: { tag: 'Parking', t: 'Parking and EV charging', d: 'Three car parks monitored 24 hours and two charging points in the boatyard area.' },
+    charter: { tag: 'Charter', t: 'Boat charter', d: 'Hire a boat with or without skipper, suited to the kind of sailing you want.' },
+    varadero: { tag: 'Boatyard', t: 'Boatyard services', d: 'Hauling out, launching, cleaning, antifouling, repairs and winter storage.' },
+  },
+  contactar: 'Contact us', llamanos: 'or call us on',
+  horarioEb: 'Harbour office hours', horarioT: 'We are here', horarioEm: 'to help.',
+  temporadas: [
+    { t: 'Low season', m: 'November to March' },
+    { t: 'Mid season', m: 'April, May, September and October' },
+    { t: 'High season', m: 'June, July and August' },
+  ],
+  nota: 'The English version of the rest of the website is in progress. Meanwhile, every page is available in Spanish.',
+};
 ---
-<Base titulo="Benalmádena Marina" idioma="en" alternativa={url()} descripcion="Puerto Deportivo de Benalmádena: berths, nautical services, restaurants, shops and events on the Costa del Sol.">
-  <section class="hero sobre-oscuro">
-    <img class="hero__img" data-a="hero-img" src={url('img/portada/atardecer.jpg')} alt="Benalmádena Marina at sunset, with sailing boats and palm trees" />
-    <div class="wrap hero__cont">
-      <p class="eb eb--blanco" data-a="aparece">Marina · Costa del Sol</p>
-      <h1 class="h1"><span class="ln"><span data-a="linea">Live the marina,</span></span><span class="ln"><span data-a="linea"><em>live the sea.</em></span></span></h1>
-      <p class="hero__p" data-a="aparece">Where the sea brings everything together. Sun, sea and mountains meet here to create a unique setting.</p>
-      <div class="acciones" data-a="aparece">
-        <a class="btn btn--blanco" href={`mailto:${site.email}`}>Request a visitor berth <Icono n="flecha" t={18} grosor={2} /></a>
-        <a class="btn btn--cristal" href={url('directorio/')}>Explore the marina</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="cifras">
-    <div class="wrap rejilla rejilla--3">
-      {site.cifras.map((c, i) => <div class="caja" data-r><span class="d num cifras__n" data-cuenta={c.valor}>{miles(c.valor)}</span><span class="cifras__e">{labels[i]}</span></div>)}
-    </div>
-  </section>
-
-  <section class="sec">
-    <div class="wrap">
-      <div class="cabeza" data-r>
-        <div class="cabeza__titulo"><p class="eb">Services</p><h2 class="h2">Everything the marina <em>offers you.</em></h2></div>
-        <a class="btn btn--oscuro" href={url('tarifas/')}>2026 rates (Spanish)</a>
-      </div>
-      <div class="rejilla rejilla--3">
-        {services.map((s) => (
-          <a class="tarjeta zoom" href={url(`servicios/#${s.id}`)} data-r>
-            <span class="tarjeta__foto"><img src={url(s.img)} alt="" loading="lazy" /></span>
-            <span class="tarjeta__cuerpo"><span class="eb">{s.tag}</span><span class="h3">{s.t}</span><span class="tarjeta__texto">{s.d}</span></span>
-          </a>
-        ))}
-      </div>
-      <div class="cta-fin">
-        <a class="btn btn--oscuro" href={`mailto:${site.email}`}>Contact us <Icono n="flecha" t={18} grosor={2} /></a>
-        <span>or call us on <a class="tel" href={site.telefonoHref}>+34 952 577 022</a></span>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec sec--gris">
-    <div class="wrap">
-      <p class="eb">Harbour office hours</p>
-      <h2 class="h2 horas__t">We are here <em>to help.</em></h2>
-      <ul class="rejilla rejilla--3 horas">
-        <li class="caja" data-r><b>Low season</b><span>November to March</span><span class="d">8:00 – 14:30</span></li>
-        <li class="caja" data-r><b>Mid season</b><span>April, May, September and October</span><span class="d">8:00 – 17:30</span></li>
-        <li class="caja" data-r><b>High season</b><span>June, July and August</span><span class="d">8:00 – 19:30</span></li>
-      </ul>
-      <p class="lead horas__nota">The English version of the rest of the website is in progress. Meanwhile, every page is available in Spanish.</p>
-    </div>
-  </section>
-</Base>
-
-<style>
-  .hero { position: relative; min-height: min(900px, 100svh); display: flex; align-items: flex-end; color: #fff; background: var(--oscuro); overflow: hidden; }
-  .hero__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 72%; }
-  .hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, 0.88)); }
-  .hero__cont { position: relative; z-index: 2; padding-top: 180px; padding-bottom: clamp(48px, 5vw, 80px); }
-  .hero__p { max-width: 560px; font-size: clamp(17px, 1.35vw, 20px); margin: 28px 0 32px; opacity: 0.92; }
-  .cifras { padding-top: clamp(72px, 7vw, 112px); }
-  .cifras__n { display: block; font-size: clamp(60px, 6.4vw, 100px); line-height: 0.9; }
-  .cifras__e { display: block; margin-top: 14px; font-weight: 600; color: var(--tinta-2); }
-  .horas__t { margin-bottom: 40px; }
-  .horas { list-style: none; }
-  .horas li { display: flex; flex-direction: column; gap: 6px; background: #fff; }
-  .horas .d { font-size: 40px; margin-top: 12px; }
-  .horas span:not(.d) { color: var(--tinta-2); }
-  .horas__nota { margin-top: 40px; }
-</style>
+<PortadaIntl idioma="en" t={t} />

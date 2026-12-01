@@ -7,14 +7,12 @@
 import { columnasPie, enlacesLegales, site } from '../data/site';
 import { url, esExterno } from '../lib/url';
 import Icono from './Icono.astro';
-interface Props { idioma?: 'es' | 'en'; alternativa?: string }
-const { idioma = 'es', alternativa } = Astro.props;
+import { CODIGOS, IDIOMAS, enlaceIdioma, type Idioma } from '../lib/idiomas';
+interface Props { idioma?: Idioma; alternativas?: Partial<Record<Idioma, string>> }
+const { idioma = 'es', alternativas = {} } = Astro.props;
 const anio = new Date().getFullYear();
 /** Selector de idioma: la opción del otro idioma lleva a su versión (o a su portada). */
-const idiomas = [
-  { codigo: 'es', nombre: 'Español', href: idioma === 'es' ? undefined : (alternativa ?? url()) },
-  { codigo: 'en', nombre: 'English', href: idioma === 'en' ? undefined : (alternativa ?? url('en/')) },
-];
+const idiomas = CODIGOS.map((c) => ({ codigo: c, nombre: IDIOMAS[c].nombre, bandera: IDIOMAS[c].bandera, href: c === idioma ? undefined : enlaceIdioma(c, alternativas) }));
 const actual = idiomas.find((i) => i.codigo === idioma)!;
 ---
 <footer class="pie sobre-oscuro">
@@ -65,8 +63,8 @@ const actual = idiomas.find((i) => i.codigo === idioma)!;
           {idiomas.map((i) => (
             <li>
               {i.href
-                ? <a href={i.href} hreflang={i.codigo} lang={i.codigo} data-idioma={i.codigo}>{i.nombre}</a>
-                : <span aria-current="true">{i.nombre}<Icono n="check" t={16} grosor={2.2} /></span>}
+                ? <a href={i.href} hreflang={i.codigo} lang={i.codigo} data-idioma={i.codigo}><span class="pie__idioma-n"><span class="pie__bandera" set:html={i.bandera} />{i.nombre}</span></a>
+                : <span aria-current="true"><span class="pie__idioma-n"><span class="pie__bandera" set:html={i.bandera} />{i.nombre}</span><Icono n="check" t={16} grosor={2.2} /></span>}
             </li>
           ))}
         </ul>
@@ -158,9 +156,11 @@ const actual = idiomas.find((i) => i.codigo === idioma)!;
   .pie__idioma-flecha { transition: transform 0.25s; }
   .pie__idioma[open] .pie__idioma-flecha { transform: rotate(180deg); }
   .pie__idioma ul { list-style: none; position: absolute; bottom: calc(100% + 8px); left: 0; min-width: 180px; background: #fff; color: var(--tinta); border-radius: 16px; padding: 6px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35); z-index: 5; }
-  .pie__idioma li a, .pie__idioma li span { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border-radius: 10px; font-weight: 600; }
-  .pie__idioma li a:hover { background: var(--gris); }
-  .pie__idioma li span { color: var(--tinta-2); }
+  .pie__idioma li > a, .pie__idioma li > span { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border-radius: 10px; font-weight: 600; }
+  .pie__idioma li > a:hover { background: var(--gris); }
+  .pie__idioma li > span { color: var(--tinta-2); }
+  .pie__idioma-n { display: inline-flex; align-items: center; gap: 10px; }
+  .pie__bandera :global(svg) { width: 20px; height: 20px; display: block; border-radius: 50%; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.1); }
   .pie__redes { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
   .pie__redes .btn { border-color: rgba(255, 255, 255, 0.22); }
 
