@@ -88,6 +88,10 @@ ul, ol { margin: 0; padding: 0; }
 .lead { font-size: clamp(17px, 1.3vw, 19px); line-height: 1.65; color: var(--tinta-2); }
 .num { font-variant-numeric: tabular-nums; }
 
+::selection { background: var(--oscuro); color: #fff; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+
 /* Accesibilidad */
 :focus-visible { outline: 3px solid var(--acento); outline-offset: 3px; border-radius: 4px; }
 .sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

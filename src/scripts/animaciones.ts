@@ -8,10 +8,12 @@
  *  data-a="cinta"      marquesina infinita (data-dir="-1" para invertir)
  *  data-cuenta="1145"  contador animado
  *  data-a="anillo"     anillo del emblema del pie (gira) y data-a="velas"
+ *  data-a="foto"       la foto se descubre con una cortina y un leve zoom al entrar
  * Se respeta prefers-reduced-motion: sin animaciones, todo visible.
  */
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import Lenis from 'lenis';
 
 const miles = (n: number) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 
@@ -19,6 +21,30 @@ export function iniciarAnimaciones() {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   gsap.registerPlugin(ScrollTrigger);
   const $ = (s: string) => [...document.querySelectorAll<HTMLElement>(s)];
+
+  // Desplazamiento suave (Lenis) sincronizado con ScrollTrigger
+  const lenis = new Lenis({ duration: 1.1, smoothWheel: true });
+  lenis.on('scroll', ScrollTrigger.update);
+  gsap.ticker.add((t) => lenis.raf(t * 1000));
+  gsap.ticker.lagSmoothing(0);
+  // Los enlaces internos (#ancla) también se desplazan con suavidad
+  document.addEventListener('click', (e) => {
+    const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href^="#"]');
+    if (!a || a.getAttribute('href') === '#') return;
+    const destino = document.querySelector(a.getAttribute('href')!);
+    if (destino) { e.preventDefault(); lenis.scrollTo(destino as HTMLElement, { offset: -100 }); }
+  });
+  // El menú a pantalla completa bloquea el scroll: Lenis se detiene mientras está abierto
+  new MutationObserver(() => (document.documentElement.style.overflow === 'hidden' ? lenis.stop() : lenis.start()))
+    .observe(document.documentElement, { attributes: true, attributeFilter: ['style'] });
+
+  // Fotos que se descubren con cortina
+  $('[data-a="foto"]').forEach((el) => {
+    const img = el.querySelector('img');
+    const tl = gsap.timeline({ scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
+    tl.fromTo(el, { clipPath: 'inset(100% 0% 0% 0% round 28px)' }, { clipPath: 'inset(0% 0% 0% 0% round 28px)', duration: 1.2, ease: 'power4.inOut' });
+    if (img) tl.from(img, { scale: 1.25, duration: 1.6, ease: 'power3.out' }, 0);
+  });
 
   // Entrada del hero
   const heroImg = $('[data-a="hero-img"]');
