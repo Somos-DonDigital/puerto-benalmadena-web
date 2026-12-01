@@ -103,6 +103,10 @@ const actual = idiomas.find((i) => i.codigo === idioma)!;
         <p class="eb">{site.lema}</p>
         <p class="d pie__l1">Puerto Deportivo</p>
         <p class="d pie__l2"><em>de Benalmádena</em></p>
+        <ul class="pie__inst" aria-label="Entidades">
+          <li><img src={url('img/colaboradores/junta-andalucia-blanco.png')} alt="Junta de Andalucía" loading="lazy" /></li>
+          <li><img src={url('img/colaboradores/ayuntamiento-benalmadena-blanco.png')} alt="Ayuntamiento de Benalmádena" loading="lazy" /></li>
+        </ul>
         <div class="pie__legal">
           <nav aria-label="Legal">
             {enlacesLegales.map((e) => <a class="ul" href={url(e.href)}>{e.texto}</a>)}
@@ -166,6 +170,8 @@ const actual = idiomas.find((i) => i.codigo === idioma)!;
   .pie__marca-t { color: #fff; min-width: 0; }
   .pie__l1 { font-size: clamp(44px, 6.4vw, 104px); line-height: 0.95; }
   .pie__l2 { font-size: clamp(52px, 8.2vw, 132px); line-height: 1; padding-bottom: 0.08em; }
+  .pie__inst { list-style: none; display: flex; align-items: center; gap: clamp(28px, 3vw, 48px); margin-top: 36px; padding-top: 28px; border-top: 1px solid rgba(255, 255, 255, 0.12); }
+  .pie__inst img { height: clamp(48px, 4.4vw, 68px); width: auto; }
   .pie__legal { display: flex; flex-wrap: wrap; gap: 14px 28px; margin-top: 28px; font-size: 13px; color: var(--tinta-clara); }
   .pie__legal nav { display: flex; flex-wrap: wrap; gap: 10px 22px; }
 
@@ -177,6 +183,6 @@ const actual = idiomas.find((i) => i.codigo === idioma)!;
     .pie__col[open] summary :global(svg) { transform: rotate(45deg); }
     .pie__col ul { padding-bottom: 22px; }
     .pie__marca-cont { grid-template-columns: 1fr; text-align: center; }
-    .pie__legal, .pie__legal nav { justify-content: center; }
+    .pie__legal, .pie__legal nav, .pie__inst { justify-content: center; }
   }
 </style>
