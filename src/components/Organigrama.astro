@@ -1,0 +1,173 @@
+---
+/**
+ * Organigrama visual: árbol de izquierda a derecha (como un cuadro de competición,
+ * pero jerárquico). Lista anidada accesible; en escritorio las líneas de unión se
+ * dibujan en un SVG y GSAP las anima nivel a nivel al entrar en pantalla.
+ * En móvil pasa a lista vertical con sangría.
+ */
+import Icono from './Icono.astro';
+import { arbolOrganigrama, totalPlazas, type Nodo } from '../data/transparencia';
+const plazas = (n: number) => `${n} ${n === 1 ? 'plaza' : 'plazas'}`;
+const cuenta = (nivel: Nodo['nivel'], n: Nodo = arbolOrganigrama): number =>
+  (n.nivel === nivel ? 1 : 0) + (n.hijos ?? []).reduce((s, h) => s + cuenta(nivel, h), 0);
+---
+<div class="org" data-org>
+  <div class="org__resumen" data-r>
+    <div><b class="d num">{totalPlazas()}</b><span>plazas en plantilla</span></div>
+    <div><b class="d num">{cuenta('direccion')}</b><span>direcciones</span></div>
+    <div><b class="d num">{cuenta('area')}</b><span>áreas y responsables</span></div>
+    <div><b class="d num">{cuenta('equipo')}</b><span>equipos</span></div>
+  </div>
+
+  <div class="org__lienzo" data-org-lienzo>
+    <svg class="org__lineas" data-org-lineas aria-hidden="true"></svg>
+    <ul class="org__arbol" aria-label="Organigrama del Puerto Deportivo de Benalmádena">
+      {(function pintar(n: Nodo, d: number): any {
+        return (
+          <li class="org__rama">
+            <div class={`org__nodo org__nodo--${n.nivel}`} data-org-nodo data-id={n.id} data-nivel={d}>
+              <span class="org__titulo">{n.titulo}</span>
+              {n.nombre && <span class="org__nombre">{n.nombre}</span>}
+              {n.plazas !== undefined && <span class="org__plazas"><Icono n="usuario" t={14} />{plazas(n.plazas)}</span>}
+              {n.enlaces && (
+                <span class="org__enlaces">
+                  {n.enlaces.map((e) => <a href={e.url} target="_blank" rel="noopener">{e.titulo === 'Información de transparencia' ? 'Transparencia' : e.titulo}<Icono n="externo" t={12} /></a>)}
+                </span>
+              )}
+            </div>
+            {n.hijos && <ul class="org__hijos" data-org-padre={n.id}>{n.hijos.map((h) => pintar(h, d + 1))}</ul>}
+          </li>
+        );
+      })(arbolOrganigrama, 0)}
+    </ul>
+  </div>
+  <p class="org__fuente">Fuente: «Organigrama estructural de plazas» del Puerto Deportivo de Benalmádena (junio de 2026). El número indica las plazas de cada puesto.</p>
+</div>
+
+<style>
+  .org__resumen { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: clamp(32px, 4vw, 56px); }
+  .org__resumen > div { background: var(--gris); border-radius: var(--r-l); padding: 22px 24px; display: flex; flex-direction: column; gap: 4px; }
+  .org__resumen b { font-size: clamp(36px, 3.6vw, 56px); line-height: 1; letter-spacing: -0.04em; }
+  .org__resumen span { color: var(--tinta-2); font-size: 14px; font-weight: 600; }
+
+  .org__lienzo { position: relative; overflow-x: auto; padding-bottom: 8px; scrollbar-width: thin; }
+  .org__lineas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+  .org__lineas :global(path) { fill: none; stroke: var(--tinta-clara); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* Árbol de izquierda a derecha: cada rama = nodo + columna de hijos */
+  .org__arbol, .org__hijos { list-style: none; margin: 0; padding: 0; }
+  .org__arbol { min-width: 1180px; position: relative; }
+  .org__rama { display: flex; align-items: center; }
+  .org__hijos { display: flex; flex-direction: column; gap: 10px; padding-left: clamp(36px, 3.4vw, 56px); }
+  .org__rama + .org__rama { margin-top: 0; }
+
+  .org__nodo { position: relative; z-index: 1; flex: none; width: clamp(200px, 15vw, 236px); border-radius: 18px; padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; background: #fff; border: 1px solid var(--linea-suave); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04); transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease); }
+  .org__nodo:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08); }
+  .org__titulo { font-weight: 600; font-size: 15px; line-height: 1.25; letter-spacing: -0.01em; }
+  .org__nombre { font-size: 13px; line-height: 1.35; }
+  .org__plazas { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: var(--tinta-2); }
+  .org__enlaces { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-top: 4px; font-size: 12px; font-weight: 600; }
+  .org__enlaces a { display: inline-flex; align-items: center; gap: 4px; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(255, 255, 255, 0.4); }
+
+  .org__nodo--gobierno { background: var(--oscuro); border-color: var(--oscuro); color: #fff; }
+  .org__nodo--gobierno .org__nombre { color: rgba(255, 255, 255, 0.78); }
+  .org__nodo--direccion { background: var(--tinta-2); border-color: var(--tinta-2); color: #fff; }
+  .org__nodo--direccion .org__plazas { color: rgba(255, 255, 255, 0.72); }
+  .org__nodo--equipo { background: var(--gris); border-color: var(--gris); }
+  .org__nodo--equipo .org__plazas { color: var(--tinta); }
+
+  .org__fuente { margin-top: 20px; font-size: 13px; color: var(--tinta-2); }
+
+  /* Móvil: lista vertical con sangría y líneas por CSS */
+  @media (max-width: 900px) {
+    .org__resumen { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .org__lienzo { overflow: visible; }
+    .org__lineas { display: none; }
+    .org__arbol { min-width: 0; }
+    .org__rama { flex-direction: column; align-items: stretch; }
+    .org__nodo { width: 100%; }
+    .org__hijos { padding-left: 18px; margin-left: 14px; padding-top: 10px; gap: 10px; }
+    .org__hijos > .org__rama { position: relative; }
+    .org__hijos > .org__rama::before { content: ''; position: absolute; left: -18px; top: 26px; width: 16px; border-top: 1.5px solid var(--linea); }
+    .org__hijos > .org__rama::after { content: ''; position: absolute; left: -18px; top: -10px; bottom: 0; border-left: 1.5px solid var(--linea); }
+    .org__hijos > .org__rama:last-child::after { bottom: auto; height: 37px; }
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  gsap.registerPlugin(ScrollTrigger);
+
+  const org = document.querySelector<HTMLElement>('[data-org]');
+  if (org) {
+    const lienzo = org.querySelector<HTMLElement>('[data-org-lienzo]')!;
+    const svg = org.querySelector<SVGSVGElement>('[data-org-lineas]')!;
+    const nodos = [...org.querySelectorAll<HTMLElement>('[data-org-nodo]')];
+    const escritorio = matchMedia('(min-width: 901px)');
+    const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    /** Une cada nodo con sus hijos: línea horizontal, espina vertical y ramal a cada hijo. */
+    const dibujar = () => {
+      if (!escritorio.matches) { svg.innerHTML = ''; return; }
+      const base = lienzo.getBoundingClientRect();
+      const ancho = lienzo.scrollWidth;
+      svg.setAttribute('viewBox', `0 0 ${ancho} ${lienzo.scrollHeight}`);
+      svg.style.width = `${ancho}px`;
+      const caja = (el: Element) => { const r = el.getBoundingClientRect(); return { x: r.left - base.left + lienzo.scrollLeft, y: r.top - base.top, w: r.width, h: r.height }; };
+      let html = '';
+      org.querySelectorAll<HTMLElement>('[data-org-padre]').forEach((ul) => {
+        const padre = org.querySelector(`[data-id="${ul.dataset.orgPadre}"]`)!;
+        const p = caja(padre);
+        const hijos = [...ul.children].map((li) => caja(li.querySelector('[data-org-nodo]')!));
+        const x0 = p.x + p.w, y0 = p.y + p.h / 2;
+        const xm = x0 + (hijos[0].x - x0) / 2;
+        const nivel = Number((padre as HTMLElement).dataset.nivel) + 1;
+        hijos.forEach((h) => {
+          const y1 = h.y + h.h / 2;
+          const r = Math.min(12, Math.abs(y1 - y0) / 2);
+          const giro = y1 === y0 ? `L ${h.x} ${y1}` : `L ${xm - r} ${y0} Q ${xm} ${y0} ${xm} ${y0 + Math.sign(y1 - y0) * r} L ${xm} ${y1 - Math.sign(y1 - y0) * r} Q ${xm} ${y1} ${xm + r} ${y1} L ${h.x} ${y1}`;
+          html += `<path data-nivel="${nivel}" d="M ${x0} ${y0} ${giro}" />`;
+        });
+      });
+      svg.innerHTML = html;
+    };
+
+    dibujar();
+    new ResizeObserver(dibujar).observe(lienzo);
+    escritorio.addEventListener('change', dibujar);
+    document.fonts?.ready.then(dibujar);
+
+    if (!quieto) {
+      // Entrada nivel a nivel: tarjeta → líneas hacia sus hijos → tarjetas hijas…
+      const niveles = Math.max(...nodos.map((n) => Number(n.dataset.nivel)));
+      gsap.set(nodos, { opacity: 0, x: -24 });
+      const tl = gsap.timeline({ paused: true, defaults: { ease: 'power3.out' } });
+      for (let d = 0; d <= niveles; d++) {
+        const lineas = [...svg.querySelectorAll<SVGPathElement>(`path[data-nivel="${d}"]`)];
+        if (lineas.length) {
+          lineas.forEach((l) => { const len = l.getTotalLength(); l.style.strokeDasharray = `${len}`; l.style.strokeDashoffset = `${len}`; });
+          tl.to(lineas, { strokeDashoffset: 0, duration: 0.6, ease: 'power2.inOut', stagger: 0.04 }, '>-0.15');
+        }
+        tl.to(nodos.filter((n) => Number(n.dataset.nivel) === d), { opacity: 1, x: 0, duration: 0.55, stagger: 0.05 }, '>-0.2');
+      }
+      ScrollTrigger.create({
+        trigger: lienzo, start: 'top 80%', once: true,
+        onEnter: () => {
+          // Las líneas se recalculan antes de animar (fuentes ya cargadas)
+          if (escritorio.matches) {
+            dibujar();
+            svg.querySelectorAll<SVGPathElement>('path').forEach((l) => { const len = l.getTotalLength(); l.style.strokeDasharray = `${len}`; l.style.strokeDashoffset = `${len}`; });
+            tl.clear();
+            for (let d = 0; d <= niveles; d++) {
+              const lineas = [...svg.querySelectorAll<SVGPathElement>(`path[data-nivel="${d}"]`)];
+              if (lineas.length) tl.to(lineas, { strokeDashoffset: 0, duration: 0.6, ease: 'power2.inOut', stagger: 0.04 }, '>-0.15');
+              tl.to(nodos.filter((n) => Number(n.dataset.nivel) === d), { opacity: 1, x: 0, duration: 0.55, stagger: 0.05 }, '>-0.2');
+            }
+          }
+          tl.play();
+        },
+      });
+    }
+  }
+</script>

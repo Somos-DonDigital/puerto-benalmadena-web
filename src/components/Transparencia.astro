@@ -21,6 +21,7 @@ const t = titulo ?? b.titulo;
   entradilla={entradilla ?? b.descripcion}
   migas={[{ texto: 'Transparencia', href: 'transparencia/' }, ...(migasExtra ?? [{ texto: t }])]}
 >
+  <slot name="ancho" />
   <section class="sec">
     <div class="wrap transp">
       <div class="transp__cuerpo">

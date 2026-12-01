@@ -68,6 +68,45 @@ export const organigrama = {
   equipo: [{ titulo: 'Organigrama RPT', url: doc('/wp-content/uploads/2026/06/organigrama-260622.pdf'), formato: 'PDF · 391 KB' }] as Documento[],
 };
 
+/**
+ * Organigrama estructural de plazas (fuente: «Organigrama RPT», junio de 2026,
+ * organigrama-260622.pdf) encabezado por el Consejo de Administración y el
+ * Consejero Delegado (cargos de la página de Organigrama). `plazas`: número
+ * entre paréntesis en el documento.
+ */
+export interface Nodo { id: string; titulo: string; plazas?: number; nombre?: string; nivel: 'gobierno' | 'direccion' | 'area' | 'equipo'; enlaces?: Documento[]; hijos?: Nodo[] }
+export const arbolOrganigrama: Nodo = {
+  id: 'consejo', titulo: 'Consejo de Administración', nivel: 'gobierno',
+  nombre: 'Presidente: Juan Antonio Lara Martín', enlaces: organigrama.cargos[0].enlaces,
+  hijos: [{
+    id: 'consejero', titulo: 'Consejero Delegado', nivel: 'gobierno',
+    nombre: 'José Luis Bergillos Roldán', enlaces: organigrama.cargos[1].enlaces,
+    hijos: [
+      { id: 'explotacion', titulo: 'Dirección de Explotación', plazas: 1, nivel: 'direccion', hijos: [
+        { id: 'mantenimiento', titulo: 'Encargado/a de Mantenimiento', plazas: 1, nivel: 'area', hijos: [
+          { id: 'of-mantenimiento', titulo: 'Oficiales de Mantenimiento', plazas: 5, nivel: 'equipo' },
+        ] },
+        { id: 'sistemas', titulo: 'Responsable de Sistemas de Gestión', plazas: 1, nivel: 'area', hijos: [
+          { id: 'administrativos', titulo: 'Administrativas/os', plazas: 5, nivel: 'equipo' },
+        ] },
+        { id: 'logistica', titulo: 'Jefe/a de Logística', plazas: 1, nivel: 'area' },
+        { id: 'servicio', titulo: 'Jefe/a de Servicio', plazas: 1, nivel: 'area', hijos: [
+          { id: 'marineria', titulo: 'Oficiales de Marinería', plazas: 15, nivel: 'equipo' },
+          { id: 'comerciales', titulo: 'Controlador/a de Actividades Comerciales', plazas: 1, nivel: 'equipo' },
+        ] },
+        { id: 'contabilidad', titulo: 'Contabilidad', plazas: 1, nivel: 'area' },
+        { id: 'financiero', titulo: 'Controlador/a Financiero/a', plazas: 1, nivel: 'area' },
+      ] },
+      { id: 'tecnica', titulo: 'Dirección Técnica', plazas: 1, nivel: 'direccion', hijos: [
+        { id: 'oficina-1', titulo: 'Oficina Técnica', plazas: 1, nivel: 'area' },
+        { id: 'oficina-2', titulo: 'Oficina Técnica', plazas: 1, nivel: 'area' },
+      ] },
+    ],
+  }],
+};
+/** Total de plazas del organigrama (suma de los números del documento). */
+export const totalPlazas = (n: Nodo = arbolOrganigrama): number => (n.plazas ?? 0) + (n.hijos ?? []).reduce((s, h) => s + totalPlazas(h), 0);
+
 /** Perfil del contratante en la Plataforma de Contratación del Sector Público (Ley 9/2017). */
 export const perfilContratante =
   'https://contrataciondelestado.es/wps/portal/plataforma/perfil_contratante/lista_perfiles/!ut/p/z1/hYzNCoJAFIWfxQeIe_2bweVoakqQPzg1dxMDRgyluQgJn74h2lpndzjf-YDgBDTq2Vz10zxGfQcFivhZyLQWReRj3lQpenHDWZAdbEXoBv0yg1kuPbRAQKaPJ1BuxBlG3HetUBFbFaAHEo7_ELIzrkSg_dMHCf0kkKWsWFvkiMUu2-47N8TcY1_gh2MaynlJNrdaOM4bJDSgtQ!!/dz/d5/L2dBISEvZ0FBIS9nQSEh/';

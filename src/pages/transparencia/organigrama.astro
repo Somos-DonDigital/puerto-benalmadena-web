@@ -1,26 +1,16 @@
 ---
 import Transparencia from '../../components/Transparencia.astro';
 import Documentos from '../../components/Documentos.astro';
+import Organigrama from '../../components/Organigrama.astro';
 import { organigrama } from '../../data/transparencia';
 ---
 <Transparencia slug="organigrama">
-  <div class="cargos">
-    {organigrama.cargos.map((c) => (
-      <div class="caja cargo" data-r>
-        <p class="eb">{c.cargo}</p>
-        <p class="h3">{c.nombre}</p>
-        <Documentos docs={c.enlaces} />
-      </div>
-    ))}
-  </div>
+  <section class="sec sec--org" slot="ancho">
+    <div class="wrap"><Organigrama /></div>
+  </section>
   <Documentos titulo="Consejo de Administración" docs={organigrama.consejo} />
-  <Documentos titulo="Nuestro equipo" docs={organigrama.equipo} />
+  <Documentos titulo="Organigrama en PDF" docs={organigrama.equipo} />
 </Transparencia>
-
 <style>
-  .cargos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 56px; }
-  .cargo .h3 { margin-bottom: 20px; }
-  .cargo :global(.docs) { border-top-color: var(--linea); }
-  .cargo :global(.doc__icono) { background: #fff; }
-  @media (max-width: 700px) { .cargos { grid-template-columns: 1fr; } }
+  .sec--org { padding-bottom: 0; }
 </style>
