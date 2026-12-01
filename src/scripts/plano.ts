@@ -53,18 +53,16 @@ function iniciar(raiz: HTMLElement) {
   const movil = matchMedia('(max-width: 1000px)');
 
   // Mapa: sin rueda de ratón (ni arrastre en móvil) para no secuestrar el scroll de la página
-  const mapa = L.map(lienzo, { scrollWheelZoom: false, zoomControl: false, attributionControl: true, dragging: !movil.matches, tap: false } as L.MapOptions);
+  const mapa = L.map(lienzo, { scrollWheelZoom: false, zoomControl: false, attributionControl: true, dragging: !movil.matches, tap: false, fadeAnimation: !movil.matches, preferCanvas: true } as L.MapOptions);
   mapa.attributionControl.setPrefix(false);
   L.control.zoom({ position: 'bottomright', zoomInTitle: 'Acercar', zoomOutTitle: 'Alejar' }).addTo(mapa);
-  // Teselas de CARTO (CDN rápido, ya en gris claro y con versión retina): sin filtros CSS,
-  // que en móvil ralentizaban el pintado. Datos © OpenStreetMap.
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
-    maxZoom: 20,
-    subdomains: 'abcd',
-    detectRetina: false,
+  // Teselas de OpenStreetMap (sin clave). El gris se aplica tesela a tesela (.leaflet-tile)
+  // y no a toda la capa: en móvil se pinta mucho más rápido.
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
     updateWhenIdle: false,
     keepBuffer: 4,
-    attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · © <a href="https://carto.com/attributions">CARTO</a>',
+    attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
   }).addTo(mapa);
   // La rueda siempre desplaza la página. Zoom con Ctrl/⌘ + rueda (como Google Maps)
   // o con los botones +/−; la etiqueta de la esquina se resalta al pasar la rueda.
