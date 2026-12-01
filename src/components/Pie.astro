@@ -79,6 +79,8 @@ const actual = idiomas.find((i) => i.codigo === idioma)!;
   <!-- Marca: emblema vectorial cuyo anillo gira -->
   <div class="pie__marca" data-a="marca">
     <div class="wrap pie__marca-cont">
+      <div class="pie__marca-cab">
+        <p class="eb">{site.lema}</p>
       <svg class="pie__emblema" viewBox="0 0 400 400" role="img" aria-label="Emblema del Puerto Deportivo de Benalmádena">
         <circle cx="200" cy="200" r="196" fill="#FFFFFF" />
         <circle cx="200" cy="200" r="190" fill="none" stroke="#111111" stroke-width="2" />
@@ -97,11 +99,9 @@ const actual = idiomas.find((i) => i.codigo === idioma)!;
         <path d="M86 272 H314" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" />
         <path d="M112 290 Q132 282 152 290 T192 290 T232 290 T272 290 T300 290" stroke="#86868B" stroke-width="3" fill="none" stroke-linecap="round" />
       </svg>
-      <div class="pie__marca-t">
-        <p class="eb">{site.lema}</p>
-        <p class="d pie__l1">Puerto Deportivo</p>
-        <p class="d pie__l2"><em>de Benalmádena</em></p>
       </div>
+      <!-- Nombre a todo el ancho (como El Corte Inglés): el tamaño lo ajusta el script de abajo -->
+      <p class="d pie__gigante" data-ajustar aria-label="Puerto Deportivo de Benalmádena"><span>Puerto Deportivo</span> <em>de Benalmádena</em></p>
     </div>
     <div class="wrap"><div class="pie__base">
       <ul class="pie__inst" aria-label="Entidades">
@@ -112,13 +112,29 @@ const actual = idiomas.find((i) => i.codigo === idioma)!;
         <nav aria-label="Legal">
           {enlacesLegales.map((e) => <a class="ul" href={url(e.href)}>{e.texto}</a>)}
         </nav>
-        <span>© {anio} {site.razonSocial} · CIF {site.cif}</span>
+        <span>© {anio} {site.razonSocial} · <span class="nw">CIF {site.cif}</span></span>
       </div>
     </div></div>
   </div>
 </footer>
 
 <script>
+  // Ajusta el nombre del puerto para que ocupe exactamente el ancho disponible
+  const gigante = document.querySelector<HTMLElement>('[data-ajustar]');
+  if (gigante) {
+    const ajustar = () => {
+      gigante.style.fontSize = '100px';
+      const lineas = [...gigante.children] as HTMLElement[];
+      const movil = matchMedia('(max-width: 700px)').matches;
+      const ancho = movil ? Math.max(...lineas.map((l) => l.scrollWidth)) : gigante.scrollWidth;
+      const disponible = gigante.parentElement!.clientWidth - parseFloat(getComputedStyle(gigante.parentElement!).paddingLeft) * 2;
+      gigante.style.fontSize = `${Math.floor((100 * disponible) / ancho * 100) / 100}px`;
+    };
+    ajustar();
+    document.fonts?.ready.then(ajustar);
+    new ResizeObserver(ajustar).observe(gigante.parentElement!);
+  }
+
   // Recordar el idioma elegido en el pie (lo usa también el aviso de idioma)
   document.querySelectorAll<HTMLAnchorElement>('[data-idioma]').forEach((a) =>
     a.addEventListener('click', () => { try { localStorage.setItem('puerto-idioma', a.dataset.idioma!); } catch { /* */ } }),
@@ -168,16 +184,23 @@ const actual = idiomas.find((i) => i.codigo === idioma)!;
 
   .pie__marca { border-top: 1px solid rgba(255, 255, 255, 0.1); overflow: hidden; }
   /* Emblema y nombre en la misma fila, alineados al margen de la página */
-  .pie__marca-cont { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(32px, 4vw, 72px); align-items: center; padding-block: clamp(56px, 6vw, 96px); }
-  .pie__emblema { width: clamp(180px, 19vw, 300px); height: auto; }
-  .pie__marca-t { color: #fff; min-width: 0; }
-  .pie__l1 { font-size: clamp(44px, 5.6vw, 96px); line-height: 0.95; margin-top: 18px; }
-  .pie__l2 { font-size: clamp(52px, 7.2vw, 124px); line-height: 1; padding-bottom: 0.08em; }
+  .pie__marca-cont { padding-block: clamp(48px, 5vw, 88px) clamp(28px, 3vw, 48px); color: #fff; }
+  .pie__marca-cab { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: clamp(20px, 2.4vw, 40px); }
+  .pie__marca-cab .eb { margin: 0; }
+  .pie__emblema { width: clamp(84px, 8vw, 132px); height: auto; flex: none; }
+  /* Una sola línea de margen a margen; en móvil, dos líneas igual de anchas */
+  .pie__gigante { font-size: clamp(40px, 8.4vw, 220px); line-height: 0.92; letter-spacing: -0.045em; white-space: nowrap; margin: 0; padding-bottom: 0.06em; }
+  .pie__gigante span, .pie__gigante em { display: inline; }
+  @media (max-width: 700px) {
+    .pie__gigante { white-space: normal; }
+    .pie__gigante span, .pie__gigante em { display: block; white-space: nowrap; }
+  }
   /* Base: instituciones a la izquierda, legal a la derecha, con su propia línea */
   .pie__base { display: flex; align-items: center; justify-content: space-between; gap: 32px; padding-block: 32px 40px; border-top: 1px solid rgba(255, 255, 255, 0.12); }
   .pie__inst { list-style: none; display: flex; align-items: center; gap: clamp(28px, 3vw, 48px); }
   .pie__inst img { height: clamp(44px, 3.6vw, 60px); width: auto; display: block; }
   .pie__legal { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; font-size: 13px; color: var(--tinta-clara); text-align: right; }
+  .nw { white-space: nowrap; }
   .pie__legal nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px 22px; }
 
   @media (max-width: 900px) {
@@ -187,8 +210,6 @@ const actual = idiomas.find((i) => i.codigo === idioma)!;
     .pie__col summary :global(svg) { display: block; transition: transform 0.3s; }
     .pie__col[open] summary :global(svg) { transform: rotate(45deg); }
     .pie__col ul { padding-bottom: 22px; }
-    .pie__marca-cont { grid-template-columns: 1fr; text-align: center; }
-    .pie__emblema { justify-self: center; }
     .pie__base { flex-direction: column; text-align: center; }
     .pie__legal { align-items: center; text-align: center; }
     .pie__legal nav, .pie__inst { justify-content: center; }
