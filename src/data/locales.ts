@@ -23,6 +23,8 @@ export interface Local {
   web?: string;
   lat: number;
   lng: number;
+  /** Fotos adicionales para la galería de la ficha (rutas dentro de public/). */
+  galeria?: string[];
 }
 
 export const categorias: Record<Categoria, { nombre: string; color: string; ruta: string }> = {
@@ -66,5 +68,11 @@ export const locales: Local[] = [
   { slug: 'escuela-nautica-maritima-benalmadena', nombre: 'Escuela Náutica Marítima de Benalmádena', categoria: 'nautica', etiquetas: ['Formación', 'Náutica'], descripcion: 'La Escuela Náutica Municipal de Benalmádena es una entidad dedicada a la enseñanza técnica y deportiva de las disciplinas marítimas. Integrada en la estructura del Centro Náutico Municipal, su función principal es la formación teórica y práctica en el manejo de embarcaciones y la promoción de la cultura náutica entre la población.', direccion: 'Centro Náutico, Puerto Deportivo de Benalmádena', telefono: '952 444 234', web: 'cnmbenalmadena.es/enmb', lat: 36.59508648912003, lng: -4.514499929257712 },
 ];
 
-/** Ruta de la foto de un local (las imágenes viven en /public/img/locales). */
-export const fotoLocal = (l: Local) => `img/locales/${l.slug}.jpg`;
+/** Versión de las fotos: se sube al cambiarlas para que el navegador no muestre las antiguas. */
+const V = 2;
+
+/** Ruta de la foto principal de un local (las imágenes viven en /public/img/locales). */
+export const fotoLocal = (l: Local) => `img/locales/${l.slug}.jpg?v=${V}`;
+
+/** Todas las fotos del local: la principal y las de su galería. */
+export const fotosLocal = (l: Local) => [fotoLocal(l), ...(l.galeria ?? [])];

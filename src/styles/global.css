@@ -37,8 +37,9 @@
   --f-texto: 'Manrope Variable', 'Manrope', system-ui, sans-serif;
 
   /* Medidas */
-  --ancho: 1440px;
-  --margen: clamp(20px, 5vw, 72px);
+  /* Ancho amplio, como las webs de Astro o GSAP: el contenido respira en pantallas grandes */
+  --ancho: 1840px;
+  --margen: clamp(20px, 4.2vw, 96px);
   --sec: clamp(88px, 9vw, 144px);
   --r-s: 14px;
   --r-m: 22px;
@@ -75,8 +76,8 @@ ul, ol { margin: 0; padding: 0; }
 .d { font-family: var(--f-titulo); font-weight: 400; letter-spacing: -0.01em; }
 .d em, .h1 em, .h2 em, .h3 em { font-style: italic; }
 
-.h1 { font-family: var(--f-titulo); font-weight: 400; letter-spacing: -0.015em; font-size: clamp(56px, 8.6vw, 138px); line-height: 0.92; }
-.h2 { font-family: var(--f-titulo); font-weight: 400; letter-spacing: -0.01em; font-size: clamp(40px, 4.9vw, 76px); line-height: 1; }
+.h1 { font-family: var(--f-titulo); font-weight: 400; letter-spacing: -0.015em; font-size: clamp(56px, 8.6vw, 168px); line-height: 0.92; }
+.h2 { font-family: var(--f-titulo); font-weight: 400; letter-spacing: -0.01em; font-size: clamp(40px, 4.9vw, 96px); line-height: 1; }
 .h3 { font-family: var(--f-titulo); font-weight: 400; font-size: clamp(28px, 2.4vw, 36px); line-height: 1.04; }
 
 /* Antetítulo */
@@ -102,7 +103,7 @@ ul, ol { margin: 0; padding: 0; }
 
 /* Cabecera de sección: título a la izquierda, texto o acciones a la derecha */
 .cabeza { display: flex; flex-wrap: wrap; gap: 28px 64px; justify-content: space-between; align-items: flex-end; margin-bottom: clamp(40px, 4vw, 64px); }
-.cabeza__titulo { flex: 1 1 520px; max-width: 820px; }
+.cabeza__titulo { flex: 1 1 520px; max-width: 1040px; }
 .cabeza__lateral { flex: 0 1 420px; }
 .cabeza__lateral .lead { margin-bottom: 24px; }
 .cabeza--centro { flex-direction: column; align-items: center; text-align: center; }

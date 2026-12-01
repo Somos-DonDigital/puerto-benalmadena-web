@@ -4,7 +4,7 @@ import Pagina from '../../layouts/Pagina.astro';
 import Icono from '../../components/Icono.astro';
 import TarjetaLocal from '../../components/TarjetaLocal.astro';
 import CtaFinal from '../../components/CtaFinal.astro';
-import { locales, categorias, fotoLocal, type Local } from '../../data/locales';
+import { locales, categorias, fotosLocal, type Local } from '../../data/locales';
 import { url, comoLlegar } from '../../lib/url';
 
 export function getStaticPaths() {
@@ -14,6 +14,7 @@ const { l } = Astro.props as { l: Local };
 const c = categorias[l.categoria];
 const otros = locales.filter((x) => x.categoria === l.categoria && x.slug !== l.slug).slice(0, 4);
 const tel = l.telefono ? `tel:+34${l.telefono.replace(/\s/g, '')}` : undefined;
+const fotos = fotosLocal(l).map((f) => url(f));
 const zona = `https://www.openstreetmap.org/?mlat=${l.lat}&mlon=${l.lng}#map=19/${l.lat}/${l.lng}`;
 ---
 <Pagina
@@ -25,8 +26,19 @@ const zona = `https://www.openstreetmap.org/?mlat=${l.lat}&mlon=${l.lng}#map=19/
 >
   <section class="sec">
     <div class="wrap ficha">
-      <div class="ficha__foto" style={`--img:url('${url(fotoLocal(l))}')`} data-r>
-        <img src={url(fotoLocal(l))} alt={l.nombre} />
+      <!-- Galería: foto principal completa + miniaturas (si el local tiene más de una) -->
+      <div class="galeria" data-galeria data-r>
+        <div class="ficha__foto" style={`--img:url('${fotos[0]}')`} data-galeria-principal>
+          <img src={fotos[0]} alt={l.nombre} />
+          {fotos.length > 1 && <span class="galeria__n num" data-galeria-n>1 / {fotos.length}</span>}
+        </div>
+        {fotos.length > 1 && (
+          <ul class="galeria__miniaturas" aria-label="Fotos">
+            {fotos.map((f, i) => (
+              <li><button type="button" data-foto={f} aria-label={`Foto ${i + 1} de ${fotos.length}`} aria-pressed={i === 0 ? 'true' : 'false'} style={`--img:url('${f}')`}><img src={f} alt="" loading="lazy" /></button></li>
+            ))}
+          </ul>
+        )}
       </div>
       <div class="ficha__t" data-r>
         <ul class="ficha__etq">{l.etiquetas.map((e) => <li class="pildora">{e}</li>)}</ul>
@@ -66,6 +78,11 @@ const zona = `https://www.openstreetmap.org/?mlat=${l.lat}&mlon=${l.lng}#map=19/
   .ficha__foto { position: relative; border-radius: var(--r-xl); overflow: hidden; aspect-ratio: 4 / 3.4; background: var(--gris); }
   .ficha__foto::before { content: ''; position: absolute; inset: -30px; background: var(--img) center / cover; filter: blur(30px); opacity: 0.5; }
   .ficha__foto img { position: relative; width: 100%; height: 100%; object-fit: contain; }
+  .galeria__n { position: absolute; right: 16px; bottom: 16px; background: rgba(0, 0, 0, 0.65); color: #fff; font-size: 13px; font-weight: 700; padding: 6px 12px; border-radius: 999px; }
+  .galeria__miniaturas { list-style: none; display: flex; gap: 10px; margin-top: 12px; overflow-x: auto; }
+  .galeria__miniaturas button { position: relative; width: 88px; height: 88px; border-radius: 14px; overflow: hidden; border: 2px solid transparent; padding: 0; cursor: pointer; background: var(--gris); }
+  .galeria__miniaturas button[aria-pressed='true'] { border-color: var(--tinta); }
+  .galeria__miniaturas img { width: 100%; height: 100%; object-fit: cover; }
   .ficha__etq { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
   .ficha__desc { color: var(--tinta); font-size: clamp(18px, 1.45vw, 21px); }
   .ficha__datos { list-style: none; margin: 32px 0; border-top: 1px solid var(--linea-suave); }
@@ -73,3 +90,19 @@ const zona = `https://www.openstreetmap.org/?mlat=${l.lat}&mlon=${l.lng}#map=19/
   .ficha__datos :global(svg) { flex: 0 0 auto; color: var(--acento); }
   @media (max-width: 900px) { .ficha { grid-template-columns: 1fr; } }
 </style>
+
+<script>
+  // Cambiar la foto principal al pulsar una miniatura
+  document.querySelectorAll<HTMLElement>('[data-galeria]').forEach((g) => {
+    const principal = g.querySelector<HTMLElement>('[data-galeria-principal]')!;
+    const img = principal.querySelector('img')!;
+    const n = g.querySelector('[data-galeria-n]');
+    const botones = [...g.querySelectorAll<HTMLButtonElement>('[data-foto]')];
+    botones.forEach((b, i) => b.addEventListener('click', () => {
+      img.src = b.dataset.foto!;
+      principal.style.setProperty('--img', `url('${b.dataset.foto}')`);
+      botones.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      if (n) n.textContent = `${i + 1} / ${botones.length}`;
+    }));
+  });
+</script>
