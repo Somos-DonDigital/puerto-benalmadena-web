@@ -6,6 +6,7 @@
  * que el gestor de contenidos tenga la traducción completa.
  */
 import Base from '../layouts/Base.astro';
+import HeroFondo from './HeroFondo.astro';
 import Icono from './Icono.astro';
 import { site } from '../data/site';
 import { url, miles } from '../lib/url';
@@ -51,7 +52,7 @@ const horas = ['8:00 – 14:30', '8:00 – 17:30', '8:00 – 19:30'];
 ---
 <Base titulo={t.titulo} idioma={idioma} multilingue descripcion={t.descripcion}>
   <section class="hero sobre-oscuro">
-    <img class="hero__img" data-a="hero-img" src={url('img/portada/atardecer.jpg')} alt={t.alt} />
+    <HeroFondo alt={t.alt} />
     <div class="wrap hero__cont">
       <p class="eb eb--blanco" data-a="aparece">{t.eb}</p>
       <h1 class="h1"><span class="ln"><span data-a="linea">{t.linea1}</span></span><span class="ln"><span data-a="linea"><em>{t.linea2}</em></span></span></h1>
@@ -104,7 +105,7 @@ const horas = ['8:00 – 14:30', '8:00 – 17:30', '8:00 – 19:30'];
 
 <style>
   .hero { position: relative; min-height: min(900px, 100svh); display: flex; align-items: flex-end; color: #fff; background: var(--oscuro); overflow: hidden; }
-  .hero__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 72%; }
+  .hero :global(.hero__img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 72%; }
   .hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, 0.88)); }
   .hero__cont { position: relative; z-index: 2; padding-top: 180px; padding-bottom: clamp(48px, 5vw, 80px); }
   .hero__p { max-width: 560px; font-size: clamp(17px, 1.35vw, 20px); margin: 28px 0 32px; opacity: 0.92; }

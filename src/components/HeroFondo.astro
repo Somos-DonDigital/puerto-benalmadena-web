@@ -1,0 +1,45 @@
+---
+/**
+ * Fondo del hero de portada.
+ * Si existe public/video/cabecera.mp4 (y opcionalmente .webm), se muestra el vídeo
+ * aéreo en bucle, sin sonido, con la foto como póster mientras carga. Si no, la foto.
+ * Sin vídeo cuando el usuario pide menos movimiento o ahorro de datos.
+ */
+import { existsSync } from 'node:fs';
+import { url } from '../lib/url';
+interface Props { alt: string; altVideo?: string; prioridad?: boolean }
+const { alt, altVideo = alt, prioridad = false } = Astro.props;
+const pub = (r: string) => existsSync(new URL(`../../public/${r}`, import.meta.url));
+const mp4 = pub('video/cabecera.mp4');
+const webm = pub('video/cabecera.webm');
+const movil = pub('video/cabecera-movil.mp4');
+const foto = 'img/portada/atardecer.jpg';
+---
+{mp4 ? (
+  <video class="hero__img" data-a="hero-img" data-hero-video muted loop playsinline preload="none" poster={url(foto)} aria-label={altVideo}>
+    {movil && <source src={url('video/cabecera-movil.mp4')} type="video/mp4" media="(max-width: 700px)" />}
+    {webm && <source src={url('video/cabecera.webm')} type="video/webm" />}
+    <source src={url('video/cabecera.mp4')} type="video/mp4" />
+  </video>
+) : (
+  <img class="hero__img" data-a="hero-img" src={url(foto)} alt={alt} fetchpriority={prioridad ? 'high' : undefined} />
+)}
+
+<script>
+  const v = document.querySelector<HTMLVideoElement>('[data-hero-video]');
+  if (v) {
+    const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const ahorro = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+    if (!quieto && !ahorro) {
+      v.preload = 'auto';
+      v.load();
+      // Solo se reproduce mientras se ve (ahorra batería y CPU)
+      new IntersectionObserver(([e]) => { if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }).observe(v);
+    }
+  }
+</script>
+
+<style>
+  /* El vídeo aéreo se encuadra al centro (la foto mantiene su encuadre propio) */
+  video.hero__img { object-position: 50% 55%; }
+</style>
