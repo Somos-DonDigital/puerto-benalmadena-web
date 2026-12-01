@@ -31,7 +31,7 @@ Hay diferentes tipos de cookies. Todos ellos trabajan de la misma manera, pero t
 
 Esta web no instala cookies publicitarias ni de seguimiento. Solo guarda en su navegador, mediante almacenamiento local, su elección en el aviso de cookies («puerto-consentimiento»), para no volver a preguntarle en cada visita.
 
-Las tipografías se sirven desde el propio servidor de la web, sin conectar con servicios de terceros. El mapa del directorio carga las teselas del callejero desde CARTO (con datos de OpenStreetMap), y la previsión del tiempo se consulta a Open-Meteo; ninguno de los dos servicios instala cookies.
+Las tipografías se sirven desde el propio servidor de la web, sin conectar con servicios de terceros. El mapa del directorio carga las teselas del callejero desde OpenStreetMap, y la previsión del tiempo se consulta a Open-Meteo; ninguno de los dos servicios instala cookies.
 
 Si en el futuro se incorpora una herramienta de analítica, se elegirá una que respete la privacidad y solo se activará con su consentimiento.
 

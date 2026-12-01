@@ -55,7 +55,7 @@ const staging = import.meta.env.STAGING !== 'false';
     <meta property="og:image" content={ogImagen} />
     <meta property="og:locale" content={idioma === 'es' ? 'es_ES' : 'en_GB'} />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="preconnect" href="https://basemaps.cartocdn.com" crossorigin />
+    <link rel="preconnect" href="https://tile.openstreetmap.org" crossorigin />
     <script type="application/ld+json" set:html={JSON.stringify({
       '@context': 'https://schema.org',
       '@type': 'Marina',

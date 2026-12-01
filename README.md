@@ -12,7 +12,7 @@ está marcado en la web con avisos «Revisión pendiente» / «Nota editorial» 
 | [Astro 5](https://astro.build) | Sitio estático, HTML ligero y rápido |
 | GSAP + ScrollTrigger | Animaciones (`src/scripts/animaciones.ts`) |
 | SweetAlert2 | Ventanas: reserva, cámara, peticiones, compartir (`src/scripts/avisos.ts`) |
-| Leaflet + teselas CARTO | Plano interactivo de locales (`src/scripts/plano.ts`) |
+| Leaflet + teselas OpenStreetMap | Plano interactivo de locales (`src/scripts/plano.ts`). En producción conviene un proveedor con clave (MapTiler, Stadia) por volumen de tráfico |
 | Open-Meteo | Previsión del tiempo a 7 días, sin clave ni cookies (`src/scripts/tiempo.ts`) |
 | Fontsource | Instrument Serif (títulos) y Manrope (resto), alojadas en el propio sitio |
 

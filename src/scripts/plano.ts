@@ -1,5 +1,7 @@
 /**
- * Plano interactivo de establecimientos (Leaflet + teselas claras de CARTO).
+ * Plano interactivo de establecimientos (Leaflet + teselas de OpenStreetMap en
+ * escala de grises). En producción se puede cambiar a un proveedor con clave
+ * (MapTiler, Stadia…) cambiando solo la URL de `tileLayer`.
  *
  * Marcado esperado (lo genera src/components/Plano.astro):
  *  [data-plano]                contenedor, con data-cat inicial opcional
@@ -45,10 +47,9 @@ function iniciar(raiz: HTMLElement) {
   const mapa = L.map(lienzo, { scrollWheelZoom: false, zoomControl: false, attributionControl: true });
   mapa.attributionControl.setPrefix(false);
   L.control.zoom({ position: 'bottomright', zoomInTitle: 'Acercar', zoomOutTitle: 'Alejar' }).addTo(mapa);
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
-    maxZoom: 20,
-    subdomains: 'abcd',
-    attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> © <a href="https://carto.com/attributions">CARTO</a>',
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
+    attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
   }).addTo(mapa);
   lienzo.addEventListener('click', () => mapa.scrollWheelZoom.enable(), { once: true });
 
