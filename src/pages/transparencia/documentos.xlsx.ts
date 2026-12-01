@@ -21,12 +21,15 @@ export const GET: APIRoute = async () => {
   ], inventario());
   hoja('Expedientes', [
     { header: 'Año', key: 'anio', width: 8 },
-    { header: 'Expediente', key: 'titulo', width: 60 },
+    { header: 'Expediente', key: 'titulo', width: 50 },
+    { header: 'Objeto', key: 'objeto', width: 80 },
     { header: 'Estado (PLACSP)', key: 'estado', width: 18 },
+    { header: 'Procedimiento', key: 'procedimiento', width: 20 },
+    { header: 'Fin de ofertas', key: 'plazo', width: 18 },
     { header: 'Tipo de contrato', key: 'tipo', width: 16 },
     { header: 'Presupuesto base sin impuestos (€)', key: 'importe', width: 22 },
     { header: 'Enlace PLACSP', key: 'url', width: 90 },
-  ], expedientes.map((e) => ({ ...e, estado: e.estado ?? '', tipo: e.tipo ?? '', importe: e.importe ? Number(e.importe.replace(/\./g, '').replace(',', '.')) : '' })));
+  ], expedientes.map((e) => ({ ...e, objeto: e.objeto ?? '', procedimiento: e.procedimiento ?? '', plazo: e.plazo ?? '', estado: e.estado ?? '', tipo: e.tipo ?? '', importe: e.importe ? Number(e.importe.replace(/\./g, '').replace(',', '.')) : '' })));
   libro.getWorksheet('Expedientes')!.getColumn('importe').numFmt = '#,##0.00';
   const buf = await libro.xlsx.writeBuffer();
   return new Response(buf as ArrayBuffer, { headers: { 'Content-Type': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' } });

@@ -34,10 +34,12 @@ const grupos = (Object.keys(GRUPOS_EXP) as GrupoExp[]).map((g) => ({ g, n: exped
   <p class="exp__n" aria-live="polite" data-exp-n>{expedientes.length} expedientes</p>
   <ul class="docs" data-exp>
     {expedientes.map((e) => (
-      <li data-anio={e.anio} data-estado={e.grupo ?? 'curso'} data-texto={e.titulo.toLowerCase()}>
+      <li data-anio={e.anio} data-estado={e.grupo ?? 'curso'} data-texto={`${e.titulo} ${e.objeto ?? ''}`.toLowerCase()}>
         <a class="doc" href={e.url} target="_blank" rel="noopener">
           <span class="doc__icono num exp__anio">{e.anio}</span>
-          <span class="doc__texto"><span class="doc__titulo">{e.titulo}</span><span class="doc__meta">{e.estado && <span class={`exp__estado exp__estado--${e.grupo}`}>{e.estado}</span>}{[e.tipo, e.importe && `${e.importe} € sin impuestos`].filter(Boolean).join(' · ')}</span></span>
+          <span class="doc__texto"><span class="doc__titulo">{e.titulo}</span><span class="doc__meta">{e.estado && <span class={`exp__estado exp__estado--${e.grupo}`}>{e.estado}</span>}{[e.tipo, e.procedimiento, e.importe && `${e.importe} € sin impuestos`].filter(Boolean).join(' · ')}</span>
+            {e.objeto && <span class="exp__objeto">{e.objeto}</span>}
+            {e.plazo && <span class="exp__plazo">{e.grupo === 'abiertas' ? 'Presentación de ofertas hasta el ' : 'Plazo de ofertas cerrado el '}{e.plazo.replace(' ', ' a las ')} h</span>}</span>
           <Icono class="doc__flecha" n="externo" />
         </a>
       </li>
@@ -56,6 +58,8 @@ const grupos = (Object.keys(GRUPOS_EXP) as GrupoExp[]).map((g) => ({ g, n: exped
   .exp__anio { font-size: 12px; font-weight: 800; }
   [data-exp] li[hidden] { display: none; }
   .exp__csv { margin-top: 12px; }
+  .exp__objeto { display: block; margin-top: 6px; font-size: 14px; line-height: 1.5; color: var(--tinta-2); max-width: 80ch; }
+  .exp__plazo { display: block; margin-top: 4px; font-size: 13px; font-weight: 600; color: var(--tinta); }
   .exp__fuente { margin-top: 28px; font-size: 13px; color: var(--tinta-2); }
   .exp__estados { margin-bottom: 12px; }
   .exp__estados .chip:disabled { opacity: 0.45; }
