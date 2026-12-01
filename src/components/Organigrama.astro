@@ -1,9 +1,9 @@
 ---
 /**
- * Organigrama visual: árbol de izquierda a derecha (como un cuadro de competición,
- * pero jerárquico). Lista anidada accesible; en escritorio las líneas de unión se
- * dibujan en un SVG y GSAP las anima nivel a nivel al entrar en pantalla.
- * En móvil pasa a lista vertical con sangría.
+ * Organigrama corporativo de arriba abajo: gobierno → direcciones → áreas
+ * (en fila) → equipos (apilados bajo su área). Lista anidada accesible; en
+ * escritorio las líneas de unión se dibujan en un SVG y GSAP las traza nivel a
+ * nivel al entrar en pantalla. En pantallas estrechas pasa a lista con sangría.
  */
 import Icono from './Icono.astro';
 import { arbolOrganigrama, totalPlazas, type Nodo } from '../data/transparencia';
@@ -12,85 +12,99 @@ const cuenta = (nivel: Nodo['nivel'], n: Nodo = arbolOrganigrama): number =>
   (n.nivel === nivel ? 1 : 0) + (n.hijos ?? []).reduce((s, h) => s + cuenta(nivel, h), 0);
 ---
 <div class="org" data-org>
-  <div class="org__resumen" data-r>
-    <div><b class="d num">{totalPlazas()}</b><span>plazas en plantilla</span></div>
-    <div><b class="d num">{cuenta('direccion')}</b><span>direcciones</span></div>
-    <div><b class="d num">{cuenta('area')}</b><span>áreas y responsables</span></div>
-    <div><b class="d num">{cuenta('equipo')}</b><span>equipos</span></div>
-  </div>
+  <dl class="org__resumen" data-r>
+    <div class="org__cifra"><dt>Plazas en plantilla</dt><dd class="num">{totalPlazas()}</dd></div>
+    <div class="org__cifra"><dt>Direcciones</dt><dd class="num">{cuenta('direccion')}</dd></div>
+    <div class="org__cifra"><dt>Áreas y responsables</dt><dd class="num">{cuenta('area')}</dd></div>
+    <div class="org__cifra"><dt>Equipos</dt><dd class="num">{cuenta('equipo')}</dd></div>
+  </dl>
 
   <div class="org__lienzo" data-org-lienzo>
     <svg class="org__lineas" data-org-lineas aria-hidden="true"></svg>
     <ul class="org__arbol" aria-label="Organigrama del Puerto Deportivo de Benalmádena">
       {(function pintar(n: Nodo, d: number): any {
+        const pila = n.nivel === 'area';
         return (
-          <li class="org__rama">
+          <li class={`org__rama org__rama--${n.nivel}`}>
             <div class={`org__nodo org__nodo--${n.nivel}`} data-org-nodo data-id={n.id} data-nivel={d}>
               <span class="org__titulo">{n.titulo}</span>
               {n.nombre && <span class="org__nombre">{n.nombre}</span>}
-              {n.plazas !== undefined && <span class="org__plazas"><Icono n="usuario" t={14} />{plazas(n.plazas)}</span>}
+              {n.plazas !== undefined && <span class="org__plazas">{plazas(n.plazas)}</span>}
               {n.enlaces && (
                 <span class="org__enlaces">
-                  {n.enlaces.map((e) => <a href={e.url} target="_blank" rel="noopener">{e.titulo === 'Información de transparencia' ? 'Transparencia' : e.titulo}<Icono n="externo" t={12} /></a>)}
+                  {n.enlaces.map((e) => <a href={e.url} target="_blank" rel="noopener">{e.titulo === 'Información de transparencia' ? 'Transparencia' : e.titulo}<Icono n="externo" t={11} /></a>)}
                 </span>
               )}
             </div>
-            {n.hijos && <ul class="org__hijos" data-org-padre={n.id}>{n.hijos.map((h) => pintar(h, d + 1))}</ul>}
+            {n.hijos && <ul class={`org__hijos${pila ? ' org__hijos--pila' : ''}`} data-org-padre={n.id} data-pila={pila ? '' : undefined}>{n.hijos.map((h) => pintar(h, d + 1))}</ul>}
           </li>
         );
       })(arbolOrganigrama, 0)}
     </ul>
   </div>
-  <p class="org__fuente">Fuente: «Organigrama estructural de plazas» del Puerto Deportivo de Benalmádena (junio de 2026). El número indica las plazas de cada puesto.</p>
+  <p class="org__fuente">Fuente: «Organigrama estructural de plazas» del Puerto Deportivo de Benalmádena (junio de 2026). La cifra indica el número de plazas de cada puesto.</p>
 </div>
 
 <style>
-  .org__resumen { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: clamp(32px, 4vw, 56px); }
-  .org__resumen > div { background: var(--gris); border-radius: var(--r-l); padding: 22px 24px; display: flex; flex-direction: column; gap: 4px; }
-  .org__resumen b { font-size: clamp(36px, 3.6vw, 56px); line-height: 1; letter-spacing: -0.04em; }
-  .org__resumen span { color: var(--tinta-2); font-size: 14px; font-weight: 600; }
+  /* Cifras: fila sobria con filetes */
+  .org__resumen { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0 0 clamp(40px, 5vw, 72px); border-top: 1px solid var(--tinta); }
+  .org__resumen > div { padding: 18px 24px 4px 0; display: flex; flex-direction: column-reverse; gap: 6px; }
+  .org__resumen > div + div { padding-left: 24px; border-left: 1px solid var(--linea-suave); }
+  .org__resumen dt { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--tinta-2); }
+  .org__resumen dd { margin: 0; font-size: clamp(34px, 3.2vw, 48px); font-weight: 500; line-height: 1; letter-spacing: -0.03em; }
 
-  .org__lienzo { position: relative; overflow-x: auto; padding-bottom: 8px; scrollbar-width: thin; }
+  .org__lienzo { position: relative; }
   .org__lineas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
-  .org__lineas :global(path) { fill: none; stroke: var(--tinta-clara); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .org__lineas :global(path) { fill: none; stroke: #9a9a9a; stroke-width: 1; shape-rendering: crispEdges; }
 
-  /* Árbol de izquierda a derecha: cada rama = nodo + columna de hijos */
+  /* Árbol de arriba abajo */
   .org__arbol, .org__hijos { list-style: none; margin: 0; padding: 0; }
-  .org__arbol { min-width: 1180px; position: relative; }
-  .org__rama { display: flex; align-items: center; }
-  .org__hijos { display: flex; flex-direction: column; gap: 10px; padding-left: clamp(36px, 3.4vw, 56px); }
-  .org__rama + .org__rama { margin-top: 0; }
+  .org__rama { display: flex; flex-direction: column; align-items: center; }
+  .org__hijos { display: flex; justify-content: center; align-items: flex-start; gap: 12px; padding-top: 44px; }
+  .org__rama--consejo > .org__hijos { gap: clamp(28px, 3vw, 48px); }
+  .org__rama--direccion { flex: none; }
+  .org__rama--direccion + .org__rama--direccion { margin-left: clamp(16px, 2vw, 36px); }
+  .org__rama--area { width: clamp(128px, 10.4vw, 150px); align-items: stretch; }
 
-  .org__nodo { position: relative; z-index: 1; flex: none; width: clamp(200px, 15vw, 236px); border-radius: 18px; padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; background: #fff; border: 1px solid var(--linea-suave); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04); transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease); }
-  .org__nodo:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08); }
-  .org__titulo { font-weight: 600; font-size: 15px; line-height: 1.25; letter-spacing: -0.01em; }
+  /* Equipos: apilados bajo su área */
+  .org__hijos--pila { flex-direction: column; align-items: stretch; gap: 8px; padding: 12px 0 0 14px; }
+
+  .org__nodo { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 4px; padding: 12px 14px 13px; background: #fff; border: 1px solid #cfcfcf; border-radius: 4px; text-align: left; }
+  .org__titulo { font-weight: 600; font-size: 13.5px; line-height: 1.3; }
   .org__nombre { font-size: 13px; line-height: 1.35; }
-  .org__plazas { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: var(--tinta-2); }
-  .org__enlaces { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-top: 4px; font-size: 12px; font-weight: 600; }
-  .org__enlaces a { display: inline-flex; align-items: center; gap: 4px; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(255, 255, 255, 0.4); }
+  .org__plazas { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--tinta-2); }
+  .org__enlaces { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 6px; padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, 0.18); font-size: 12px; font-weight: 500; }
+  .org__enlaces a { display: inline-flex; align-items: center; gap: 4px; opacity: 0.85; }
+  .org__enlaces a:hover { opacity: 1; text-decoration: underline; text-underline-offset: 3px; }
 
-  .org__nodo--gobierno { background: var(--oscuro); border-color: var(--oscuro); color: #fff; }
-  .org__nodo--gobierno .org__nombre { color: rgba(255, 255, 255, 0.78); }
-  .org__nodo--direccion { background: var(--tinta-2); border-color: var(--tinta-2); color: #fff; }
-  .org__nodo--direccion .org__plazas { color: rgba(255, 255, 255, 0.72); }
-  .org__nodo--equipo { background: var(--gris); border-color: var(--gris); }
-  .org__nodo--equipo .org__plazas { color: var(--tinta); }
+  .org__nodo--gobierno { width: 300px; background: var(--tinta); border-color: var(--tinta); color: #fff; padding: 16px 18px; }
+  .org__nodo--gobierno .org__titulo { font-size: 15px; }
+  .org__nodo--gobierno .org__nombre { color: rgba(255, 255, 255, 0.75); }
+  .org__nodo--direccion { width: 240px; border: 1px solid var(--tinta); border-top-width: 3px; }
+  .org__nodo--direccion .org__titulo { font-size: 14.5px; }
+  .org__nodo--area { min-height: 100px; }
+  .org__nodo--area .org__plazas { margin-top: auto; }
+  .org__nodo--equipo { background: #f4f4f4; border-color: #f4f4f4; }
 
-  .org__fuente { margin-top: 20px; font-size: 13px; color: var(--tinta-2); }
+  .org__fuente { margin-top: 28px; padding-top: 14px; border-top: 1px solid var(--linea-suave); font-size: 13px; color: var(--tinta-2); }
 
-  /* Móvil: lista vertical con sangría y líneas por CSS */
-  @media (max-width: 900px) {
+  /* Pantallas estrechas: lista con sangría y líneas por CSS */
+  @media (max-width: 1100px) {
     .org__resumen { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .org__lienzo { overflow: visible; }
+    .org__resumen > div.org__cifra:nth-child(odd) { padding: 16px 12px 12px 0; border-left: 0; }
+    .org__resumen > div.org__cifra:nth-child(even) { padding: 16px 12px 12px 16px; border-left: 1px solid var(--linea-suave); }
+    .org__resumen > div.org__cifra:nth-child(n + 3) { border-top: 1px solid var(--linea-suave); }
     .org__lineas { display: none; }
-    .org__arbol { min-width: 0; }
-    .org__rama { flex-direction: column; align-items: stretch; }
-    .org__nodo { width: 100%; }
-    .org__hijos { padding-left: 18px; margin-left: 14px; padding-top: 10px; gap: 10px; }
+    .org__rama, .org__rama--area { align-items: stretch; width: auto; }
+    .org__nodo, .org__nodo--gobierno, .org__nodo--direccion { width: 100%; }
+    .org__nodo--area { min-height: 0; }
+    .org__hijos, .org__hijos--pila { flex-direction: column; align-items: stretch; gap: 8px; padding: 8px 0 0 18px; margin-left: 12px; }
+    .org__rama--direccion + .org__rama--direccion { margin-left: 0; }
+    .org__rama--consejo > .org__hijos { gap: 8px; }
     .org__hijos > .org__rama { position: relative; }
-    .org__hijos > .org__rama::before { content: ''; position: absolute; left: -18px; top: 26px; width: 16px; border-top: 1.5px solid var(--linea); }
-    .org__hijos > .org__rama::after { content: ''; position: absolute; left: -18px; top: -10px; bottom: 0; border-left: 1.5px solid var(--linea); }
-    .org__hijos > .org__rama:last-child::after { bottom: auto; height: 37px; }
+    .org__hijos > .org__rama::before { content: ''; position: absolute; left: -18px; top: 24px; width: 16px; border-top: 1px solid #9a9a9a; }
+    .org__hijos > .org__rama::after { content: ''; position: absolute; left: -18px; top: -8px; bottom: 0; border-left: 1px solid #9a9a9a; }
+    .org__hijos > .org__rama:last-child::after { bottom: auto; height: 33px; }
   }
 </style>
 
@@ -104,68 +118,61 @@ const cuenta = (nivel: Nodo['nivel'], n: Nodo = arbolOrganigrama): number =>
     const lienzo = org.querySelector<HTMLElement>('[data-org-lienzo]')!;
     const svg = org.querySelector<SVGSVGElement>('[data-org-lineas]')!;
     const nodos = [...org.querySelectorAll<HTMLElement>('[data-org-nodo]')];
-    const escritorio = matchMedia('(min-width: 901px)');
+    const ancho = matchMedia('(min-width: 1101px)');
     const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const niveles = Math.max(...nodos.map((n) => Number(n.dataset.nivel)));
+    let animado = quieto;
 
-    /** Une cada nodo con sus hijos: línea horizontal, espina vertical y ramal a cada hijo. */
+    /** Líneas ortogonales: padre → barra horizontal → cada hijo; en los equipos, espina lateral. */
     const dibujar = () => {
-      if (!escritorio.matches) { svg.innerHTML = ''; return; }
+      if (!ancho.matches) { svg.innerHTML = ''; return; }
       const base = lienzo.getBoundingClientRect();
-      const ancho = lienzo.scrollWidth;
-      svg.setAttribute('viewBox', `0 0 ${ancho} ${lienzo.scrollHeight}`);
-      svg.style.width = `${ancho}px`;
-      const caja = (el: Element) => { const r = el.getBoundingClientRect(); return { x: r.left - base.left + lienzo.scrollLeft, y: r.top - base.top, w: r.width, h: r.height }; };
+      const caja = (el: Element) => { const r = el.getBoundingClientRect(); return { x: r.left - base.left, y: r.top - base.top, w: r.width, h: r.height }; };
+      const r = (v: number) => Math.round(v) + 0.5;
       let html = '';
       org.querySelectorAll<HTMLElement>('[data-org-padre]').forEach((ul) => {
-        const padre = org.querySelector(`[data-id="${ul.dataset.orgPadre}"]`)!;
+        const padre = org.querySelector<HTMLElement>(`[data-id="${ul.dataset.orgPadre}"]`)!;
         const p = caja(padre);
+        const nivel = Number(padre.dataset.nivel) + 1;
         const hijos = [...ul.children].map((li) => caja(li.querySelector('[data-org-nodo]')!));
-        const x0 = p.x + p.w, y0 = p.y + p.h / 2;
-        const xm = x0 + (hijos[0].x - x0) / 2;
-        const nivel = Number((padre as HTMLElement).dataset.nivel) + 1;
-        hijos.forEach((h) => {
-          const y1 = h.y + h.h / 2;
-          const r = Math.min(12, Math.abs(y1 - y0) / 2);
-          const giro = y1 === y0 ? `L ${h.x} ${y1}` : `L ${xm - r} ${y0} Q ${xm} ${y0} ${xm} ${y0 + Math.sign(y1 - y0) * r} L ${xm} ${y1 - Math.sign(y1 - y0) * r} Q ${xm} ${y1} ${xm + r} ${y1} L ${h.x} ${y1}`;
-          html += `<path data-nivel="${nivel}" d="M ${x0} ${y0} ${giro}" />`;
-        });
+        let d = '';
+        if (ul.hasAttribute('data-pila')) {
+          const x = r(p.x + 7);
+          const ultimo = hijos[hijos.length - 1];
+          d += `M ${x} ${r(p.y + p.h)} V ${r(ultimo.y + ultimo.h / 2)}`;
+          hijos.forEach((h) => { d += ` M ${x} ${r(h.y + h.h / 2)} H ${r(h.x)}`; });
+        } else {
+          const xp = r(p.x + p.w / 2), y0 = r(p.y + p.h);
+          const ym = r(p.y + p.h + (hijos[0].y - p.y - p.h) / 2);
+          const xs = hijos.map((h) => r(h.x + h.w / 2));
+          d += `M ${xp} ${y0} V ${ym}`;
+          if (xs.length > 1) d += ` M ${Math.min(...xs)} ${ym} H ${Math.max(...xs)}`;
+          else if (xs[0] !== xp) d += ` H ${xs[0]}`;
+          xs.forEach((x, i) => { d += ` M ${x} ${ym} V ${r(hijos[i].y)}`; });
+        }
+        html += `<path data-nivel="${nivel}" d="${d}" />`;
       });
       svg.innerHTML = html;
+      if (!animado) svg.querySelectorAll<SVGPathElement>('path').forEach((l) => { const len = l.getTotalLength(); l.style.strokeDasharray = `${len}`; l.style.strokeDashoffset = `${len}`; });
     };
 
     dibujar();
     new ResizeObserver(dibujar).observe(lienzo);
-    escritorio.addEventListener('change', dibujar);
+    ancho.addEventListener('change', dibujar);
     document.fonts?.ready.then(dibujar);
 
     if (!quieto) {
-      // Entrada nivel a nivel: tarjeta → líneas hacia sus hijos → tarjetas hijas…
-      const niveles = Math.max(...nodos.map((n) => Number(n.dataset.nivel)));
-      gsap.set(nodos, { opacity: 0, x: -24 });
-      const tl = gsap.timeline({ paused: true, defaults: { ease: 'power3.out' } });
-      for (let d = 0; d <= niveles; d++) {
-        const lineas = [...svg.querySelectorAll<SVGPathElement>(`path[data-nivel="${d}"]`)];
-        if (lineas.length) {
-          lineas.forEach((l) => { const len = l.getTotalLength(); l.style.strokeDasharray = `${len}`; l.style.strokeDashoffset = `${len}`; });
-          tl.to(lineas, { strokeDashoffset: 0, duration: 0.6, ease: 'power2.inOut', stagger: 0.04 }, '>-0.15');
-        }
-        tl.to(nodos.filter((n) => Number(n.dataset.nivel) === d), { opacity: 1, x: 0, duration: 0.55, stagger: 0.05 }, '>-0.2');
-      }
+      gsap.set(nodos, { autoAlpha: 0, y: 10 });
       ScrollTrigger.create({
-        trigger: lienzo, start: 'top 80%', once: true,
+        trigger: lienzo, start: 'top 78%', once: true,
         onEnter: () => {
-          // Las líneas se recalculan antes de animar (fuentes ya cargadas)
-          if (escritorio.matches) {
-            dibujar();
-            svg.querySelectorAll<SVGPathElement>('path').forEach((l) => { const len = l.getTotalLength(); l.style.strokeDasharray = `${len}`; l.style.strokeDashoffset = `${len}`; });
-            tl.clear();
-            for (let d = 0; d <= niveles; d++) {
-              const lineas = [...svg.querySelectorAll<SVGPathElement>(`path[data-nivel="${d}"]`)];
-              if (lineas.length) tl.to(lineas, { strokeDashoffset: 0, duration: 0.6, ease: 'power2.inOut', stagger: 0.04 }, '>-0.15');
-              tl.to(nodos.filter((n) => Number(n.dataset.nivel) === d), { opacity: 1, x: 0, duration: 0.55, stagger: 0.05 }, '>-0.2');
-            }
+          dibujar();
+          const tl = gsap.timeline({ defaults: { ease: 'power2.out' }, onComplete: () => { animado = true; } });
+          for (let d = 0; d <= niveles; d++) {
+            tl.to(nodos.filter((n) => Number(n.dataset.nivel) === d), { autoAlpha: 1, y: 0, duration: 0.45, stagger: 0.04 }, d ? '>-0.1' : 0);
+            const lineas = [...svg.querySelectorAll<SVGPathElement>(`path[data-nivel="${d + 1}"]`)];
+            if (lineas.length) tl.to(lineas, { strokeDashoffset: 0, duration: 0.5, ease: 'power1.inOut' }, '>-0.15');
           }
-          tl.play();
         },
       });
     }
