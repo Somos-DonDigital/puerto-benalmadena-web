@@ -36,7 +36,7 @@ const esEvento = d.tipo === 'evento';
             {d.lugar && <div><dt>Dónde</dt><dd>{d.lugar}</dd></div>}
           </dl>
           <div class="acciones">
-            {d.inscripcion && <a class="btn btn--naranja" href={d.inscripcion} target="_blank" rel="noopener">Inscríbete <Icono n="diagonal" t={18} /></a>}
+            {d.inscripcion && <a class="btn btn--acento" href={d.inscripcion} target="_blank" rel="noopener">Inscríbete <Icono n="diagonal" t={18} /></a>}
             <button class="btn btn--linea" type="button" data-accion="compartir" data-titulo={d.titulo}><Icono n="compartir" t={18} />Compartir</button>
           </div>
         </div>

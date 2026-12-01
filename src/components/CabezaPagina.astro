@@ -26,7 +26,7 @@ const { titulo, antetitulo, entradilla, imagen, encuadre = '50% 50%', migas = []
         </>
       ))}
     </nav>
-    {antetitulo && <p class="eb eb--coral" data-a="aparece">{antetitulo}</p>}
+    {antetitulo && <p class="eb eb--claro" data-a="aparece">{antetitulo}</p>}
     <h1 class="h1 pagina-cabeza__titulo"><span class="ln"><span data-a="linea" set:html={titulo} /></span></h1>
     {entradilla && <p class="lead" data-a="aparece">{entradilla}</p>}
     <slot />

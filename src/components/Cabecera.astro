@@ -68,15 +68,15 @@ const enlaceES = alternativa ?? url();
       <a class="ul" href={url('directorio/')}>Plano del puerto</a>
     </nav>
     <div class="menu__lateral">
-      <p class="eb eb--coral">Información pública</p>
+      <p class="eb eb--claro">Información pública</p>
       <a class="ul" href={url('transparencia/')}>Portal de Transparencia</a>
       <a class="ul" href={url('transparencia/contratacion/')}>Perfil del contratante</a>
       <a class="ul" href={url('transparencia/convocatorias/')}>Empleo y convocatorias</a>
       <a class="ul" href={site.canalDenuncias} target="_blank" rel="noopener">Canal de denuncias</a>
-      <p class="eb eb--coral menu__eb2">Atención</p>
+      <p class="eb eb--claro menu__eb2">Atención</p>
       <a class="ul" href={site.telefonoHref}>{site.telefono}</a>
       <a class="ul" href={`mailto:${site.email}`}>{site.email}</a>
-      <a class="btn btn--naranja menu__btn" href={url('tarifas/#reserva')}>Reservar amarre</a>
+      <a class="btn btn--acento menu__btn" href={url('tarifas/#reserva')}>Reservar amarre</a>
       <span class="idioma menu__idioma">
         {idioma === 'es' ? <b>ES</b> : <a href={enlaceES} hreflang="es">ES</a>}
         <span aria-hidden="true">/</span>
@@ -99,7 +99,7 @@ const enlaceES = alternativa ?? url();
   .cab { position: absolute; top: 42px; left: 0; right: 0; z-index: 30; color: #fff; }
   .cab__cont { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 96px; transition: height 0.4s var(--ease); }
   .cab__nav { display: flex; gap: clamp(20px, 2.2vw, 34px); font-size: 15px; font-weight: 600; }
-  .cab__nav a[aria-current='page'] { box-shadow: inset 0 -2px 0 var(--naranja); padding-bottom: 4px; }
+  .cab__nav a[aria-current='page'] { box-shadow: inset 0 -2px 0 currentColor; padding-bottom: 4px; }
   .cab__acc { display: flex; align-items: center; gap: 10px; }
 
   :global(.cab.cab--fija) { position: fixed; top: 0; background: rgba(255, 255, 255, 0.94); backdrop-filter: saturate(180%) blur(18px); -webkit-backdrop-filter: saturate(180%) blur(18px); color: var(--tinta); box-shadow: 0 1px 0 var(--linea-suave); animation: bajar 0.45s var(--ease); }

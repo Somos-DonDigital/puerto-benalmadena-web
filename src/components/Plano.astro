@@ -70,7 +70,7 @@ const cuenta = (c: string) => locales.filter((l) => l.categoria === c).length;
 
   /* Marcadores */
   .pin { background: none; border: 0; }
-  .pin__punto { --c: var(--naranja); display: flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 50%; background: var(--c); color: #fff; border: 3px solid #fff; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3); font: 700 12px var(--f-texto); transition: transform 0.35s var(--ease); }
+  .pin__punto { --c: var(--acento); display: flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 50%; background: var(--c); color: #fff; border: 3px solid #fff; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3); font: 700 12px var(--f-texto); transition: transform 0.35s var(--ease); }
   .pin:hover .pin__punto { transform: scale(1.15); }
   .pin--activo .pin__punto { transform: scale(1.35); box-shadow: 0 0 0 8px color-mix(in srgb, var(--c) 30%, transparent), 0 8px 20px rgba(0, 0, 0, 0.35); }
   .pin--activo { z-index: 1000 !important; }
@@ -105,7 +105,7 @@ const cuenta = (c: string) => locales.filter((l) => l.categoria === c).length;
   .pl-ficha__cuerpo .eb { margin: 0; }
   .pl-ficha__cuerpo p { font-size: 15px; line-height: 1.6; color: var(--tinta-2); }
   .pl-ficha__datos { list-style: none; font-size: 14px; line-height: 1.5; display: flex; flex-direction: column; gap: 4px; }
-  .pl-web { color: var(--naranja-texto); font-weight: 600; }
+  .pl-web { color: var(--acento-texto); font-weight: 600; }
 
   @media (max-width: 1000px) {
     .plano__cuerpo { grid-template-columns: minmax(0, 1fr); height: auto; }

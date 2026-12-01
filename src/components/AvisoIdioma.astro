@@ -1,0 +1,72 @@
+---
+/**
+ * Sugerencia de idioma (estilo ElevenLabs): si el idioma del navegador no
+ * coincide con el de la página y existe versión en ese idioma, aparece una
+ * tarjeta abajo a la derecha para cambiar. El aviso se escribe en el idioma
+ * del visitante. Al cerrarla o cambiar, se recuerda la elección.
+ */
+import { url } from '../lib/url';
+interface Props { idioma: 'es' | 'en'; alternativa?: string }
+const { idioma, alternativa } = Astro.props;
+const destino = alternativa ?? (idioma === 'es' ? url('en/') : url());
+
+/** Banderas en SVG (sin imágenes externas). */
+const ES = '<svg viewBox="0 0 30 30" aria-hidden="true"><clipPath id="be"><circle cx="15" cy="15" r="15"/></clipPath><g clip-path="url(#be)"><rect width="30" height="30" fill="#AA151B"/><rect y="7.5" width="30" height="15" fill="#F1BF00"/></g></svg>';
+const GB = '<svg viewBox="0 0 30 30" aria-hidden="true"><clipPath id="bg"><circle cx="15" cy="15" r="15"/></clipPath><g clip-path="url(#bg)"><rect width="30" height="30" fill="#012169"/><path d="M0 0l30 30M30 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l30 30M30 0L0 30" stroke="#C8102E" stroke-width="2.4"/><path d="M15 0v30M0 15h30" stroke="#fff" stroke-width="10"/><path d="M15 0v30M0 15h30" stroke="#C8102E" stroke-width="6"/></g></svg>';
+
+/** Textos en el idioma del visitante (el contrario al de la página). */
+const T = idioma === 'es'
+  ? { lang: 'en', titulo: 'Select your preferred language', texto: 'You are browsing in <b>Spanish</b>. Would you prefer to see the site in <b>English</b>?', boton: 'Switch to English', cerrar: 'Close', de: ES, a: GB }
+  : { lang: 'es', titulo: 'Seleccionar idioma preferido', texto: 'Estás navegando en <b>inglés</b>. ¿Preferirías ver el sitio en <b>español</b>?', boton: 'Cambiar a español', cerrar: 'Cerrar', de: GB, a: ES };
+---
+<div class="idioma-aviso" id="idioma-aviso" role="dialog" aria-labelledby="idioma-aviso-t" lang={T.lang} data-objetivo={T.lang} hidden>
+  <button class="idioma-aviso__x" type="button" data-idioma-cerrar aria-label={T.cerrar}>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+  </button>
+  <p class="idioma-aviso__t" id="idioma-aviso-t">{T.titulo}</p>
+  <p class="idioma-aviso__p" set:html={T.texto} />
+  <div class="idioma-aviso__pie">
+    <span class="idioma-aviso__banderas"><span set:html={T.de} /><span aria-hidden="true">›</span><span set:html={T.a} /></span>
+    <a class="btn btn--oscuro btn--s idioma-aviso__btn" href={destino} hreflang={T.lang} data-idioma-cambiar>{T.boton}</a>
+  </div>
+</div>
+
+<style>
+  .idioma-aviso { position: fixed; right: 20px; bottom: 20px; z-index: 56; width: min(440px, calc(100vw - 24px)); background: #fff; color: var(--tinta); border: 1px solid var(--linea-suave); border-radius: var(--r-m); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.18); animation: aparecer 0.5s var(--ease); }
+  .idioma-aviso[hidden] { display: none; }
+  @keyframes aparecer { from { opacity: 0; transform: translateY(16px); } }
+  .idioma-aviso__x { position: absolute; right: 14px; top: 14px; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--linea); background: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: background 0.2s; }
+  .idioma-aviso__x:hover { background: var(--gris); }
+  .idioma-aviso__t { font-weight: 700; font-size: 17px; padding: 24px 64px 0 24px; }
+  .idioma-aviso__p { font-size: 15px; line-height: 1.55; padding: 12px 24px 20px; color: var(--tinta); }
+  .idioma-aviso__pie { display: flex; align-items: center; justify-content: space-between; gap: 16px; border-top: 1px solid var(--linea-suave); padding: 16px 16px 16px 24px; }
+  .idioma-aviso__banderas { display: flex; align-items: center; gap: 8px; font-size: 18px; color: var(--tinta-2); }
+  .idioma-aviso__banderas :global(svg) { width: 28px; height: 28px; display: block; border-radius: 50%; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08); }
+  @media (max-width: 520px) { .idioma-aviso { right: 12px; bottom: 12px; } }
+</style>
+
+<script>
+  const caja = document.getElementById('idioma-aviso');
+  if (caja) {
+    const KEY = 'puerto-idioma';
+    const objetivo = caja.dataset.objetivo!;
+    const navegador = (navigator.languages?.[0] || navigator.language || 'es').slice(0, 2).toLowerCase();
+    let elegido: string | null = null;
+    try { elegido = localStorage.getItem(KEY); } catch { /* */ }
+    const pagina = document.documentElement.lang;
+    // Se muestra sola si el navegador está en el otro idioma y el visitante aún no ha elegido
+    const mostrar = !elegido && navegador === objetivo && navegador !== pagina;
+    const guardar = (v: string) => { try { localStorage.setItem(KEY, v); } catch { /* */ } };
+    const abrir = () => {
+      // En móvil espera a que se cierre el aviso de cookies para no taparlo
+      const cookies = document.getElementById('cookies');
+      if (matchMedia('(max-width: 700px)').matches && cookies && !cookies.hidden) {
+        new MutationObserver((_, o) => { if (cookies.hidden) { o.disconnect(); caja.hidden = false; } }).observe(cookies, { attributes: true });
+      } else caja.hidden = false;
+    };
+    if (mostrar) setTimeout(abrir, 1200);
+    caja.querySelector('[data-idioma-cerrar]')!.addEventListener('click', () => { guardar(pagina); caja.hidden = true; });
+    caja.querySelector('[data-idioma-cambiar]')!.addEventListener('click', () => guardar(objetivo));
+    caja.addEventListener('keydown', (e) => { if (e.key === 'Escape') { guardar(pagina); caja.hidden = true; } });
+  }
+</script>

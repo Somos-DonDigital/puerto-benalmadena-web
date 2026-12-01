@@ -7,7 +7,15 @@
 import { columnasPie, enlacesLegales, site } from '../data/site';
 import { url, esExterno } from '../lib/url';
 import Icono from './Icono.astro';
+interface Props { idioma?: 'es' | 'en'; alternativa?: string }
+const { idioma = 'es', alternativa } = Astro.props;
 const anio = new Date().getFullYear();
+/** Selector de idioma: la opción del otro idioma lleva a su versión (o a su portada). */
+const idiomas = [
+  { codigo: 'es', nombre: 'Español', href: idioma === 'es' ? undefined : (alternativa ?? url()) },
+  { codigo: 'en', nombre: 'English', href: idioma === 'en' ? undefined : (alternativa ?? url('en/')) },
+];
+const actual = idiomas.find((i) => i.codigo === idioma)!;
 ---
 <footer class="pie sobre-oscuro">
   <div class="wrap">
@@ -47,6 +55,22 @@ const anio = new Date().getFullYear();
     </div>
 
     <div class="pie__dir">
+      <details class="pie__idioma" data-idioma-pie>
+        <summary aria-label={`Idioma: ${actual.nombre}. Cambiar idioma`}>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h9M7.5 3v2M5 5c.6 3 2.6 5.6 5.5 7M10 5c-.8 3.6-3.2 6.5-6.5 8M12 21l4.5-10 4.5 10M13.6 17.5h5.8" /></svg>
+          {actual.nombre}
+          <svg class="pie__idioma-flecha" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+        </summary>
+        <ul>
+          {idiomas.map((i) => (
+            <li>
+              {i.href
+                ? <a href={i.href} hreflang={i.codigo} lang={i.codigo} data-idioma={i.codigo}>{i.nombre}</a>
+                : <span aria-current="true">{i.nombre}<Icono n="check" t={16} grosor={2.2} /></span>}
+            </li>
+          ))}
+        </ul>
+      </details>
       <address>{site.direccion.linea} · {site.direccion.cp} {site.direccion.localidad}, {site.direccion.provincia}</address>
       <ul class="pie__redes" aria-label="Redes sociales">
         {site.redes.map((r) => <li><a class="btn btn--cristal btn--s" href={r.url} target="_blank" rel="noopener">{r.nombre}</a></li>)}
@@ -73,7 +97,7 @@ const anio = new Date().getFullYear();
           <path d="M226 140 L226 250 L244 250 Z" opacity=".84" />
         </g>
         <path d="M86 272 H314" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" />
-        <path d="M112 290 Q132 282 152 290 T192 290 T232 290 T272 290 T300 290" stroke="#FFB59A" stroke-width="3" fill="none" stroke-linecap="round" />
+        <path d="M112 290 Q132 282 152 290 T192 290 T232 290 T272 290 T300 290" stroke="#86868B" stroke-width="3" fill="none" stroke-linecap="round" />
       </svg>
       <div class="pie__marca-t">
         <p class="eb">{site.lema}</p>
@@ -89,6 +113,17 @@ const anio = new Date().getFullYear();
     </div>
   </div>
 </footer>
+
+<script>
+  // Recordar el idioma elegido en el pie (lo usa también el aviso de idioma)
+  document.querySelectorAll<HTMLAnchorElement>('[data-idioma]').forEach((a) =>
+    a.addEventListener('click', () => { try { localStorage.setItem('puerto-idioma', a.dataset.idioma!); } catch { /* */ } }),
+  );
+  // Cerrar el desplegable al hacer clic fuera o con Esc
+  const d = document.querySelector<HTMLDetailsElement>('[data-idioma-pie]');
+  document.addEventListener('click', (e) => { if (d && !d.contains(e.target as Node)) d.open = false; });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && d) d.open = false; });
+</script>
 
 <style>
   .pie { background: var(--negro); color: var(--tinta-clara); }
@@ -111,7 +146,17 @@ const anio = new Date().getFullYear();
   .pie__col ul { list-style: none; display: flex; flex-direction: column; gap: 14px; }
 
   .pie__dir { display: flex; flex-wrap: wrap; gap: 24px 40px; justify-content: space-between; align-items: center; padding: 28px 0; border-top: 1px solid rgba(255, 255, 255, 0.1); font-size: 14px; }
-  .pie__dir address { font-style: normal; line-height: 1.6; }
+  .pie__dir address { font-style: normal; line-height: 1.6; flex: 1 1 320px; }
+  .pie__idioma { position: relative; }
+  .pie__idioma summary { list-style: none; display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 16px; border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 999px; color: #fff; font-weight: 600; cursor: pointer; transition: border-color 0.2s; }
+  .pie__idioma summary::-webkit-details-marker { display: none; }
+  .pie__idioma summary:hover { border-color: #fff; }
+  .pie__idioma-flecha { transition: transform 0.25s; }
+  .pie__idioma[open] .pie__idioma-flecha { transform: rotate(180deg); }
+  .pie__idioma ul { list-style: none; position: absolute; bottom: calc(100% + 8px); left: 0; min-width: 180px; background: #fff; color: var(--tinta); border-radius: 16px; padding: 6px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35); z-index: 5; }
+  .pie__idioma li a, .pie__idioma li span { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border-radius: 10px; font-weight: 600; }
+  .pie__idioma li a:hover { background: var(--gris); }
+  .pie__idioma li span { color: var(--tinta-2); }
   .pie__redes { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
   .pie__redes .btn { border-color: rgba(255, 255, 255, 0.22); }
 

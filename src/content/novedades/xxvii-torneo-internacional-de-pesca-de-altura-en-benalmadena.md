@@ -10,8 +10,8 @@ imagen: img/novedades/torneo-pesca-altura.jpg
 alt: "Embarcación de pesca de altura"
 cartel:
   linea: "26 y 27 de agosto"
-  fondo: "#FF8A65"
-  tinta: "#4A1405"
+  fondo: "#F3C4D3"
+  tinta: "#5A1530"
   forma: arco
   encuadre: "60% 50%"
 ---

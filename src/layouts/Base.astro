@@ -13,6 +13,7 @@ import '../styles/global.css';
 import EmblemaDefs from '../components/EmblemaDefs.astro';
 import Cabecera from '../components/Cabecera.astro';
 import Pie from '../components/Pie.astro';
+import AvisoIdioma from '../components/AvisoIdioma.astro';
 import { url } from '../lib/url';
 import { site } from '../data/site';
 
@@ -75,7 +76,7 @@ const staging = import.meta.env.STAGING !== 'false';
     <main id="contenido" tabindex="-1">
       <slot />
     </main>
-    <Pie />
+    <Pie idioma={idioma} alternativa={alternativa} />
 
     <!-- Aviso de cookies: primera capa. Solo se guarda la elección. -->
     <div id="cookies" class="cookies" role="dialog" aria-label="Aviso de cookies" hidden>
@@ -85,6 +86,8 @@ const staging = import.meta.env.STAGING !== 'false';
         <button class="btn btn--oscuro btn--s" type="button" data-cookies="aceptar">Aceptar</button>
       </div>
     </div>
+
+    <AvisoIdioma idioma={idioma} alternativa={alternativa} />
 
     <script>
       import { iniciarUI } from '../scripts/ui';

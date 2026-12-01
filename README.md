@@ -56,9 +56,10 @@ public/img/              Imágenes (portada, locales, servicios, novedades, cola
 ## Sistema de diseño
 
 - **Tipografía:** Instrument Serif para títulos (acento en cursiva con `<em>`), Manrope para todo lo demás.
-- **Color:** sin azul. Blanco y gris Apple (`#F5F5F7`) alternos; texto `#1D1D1F`; acento naranja `#E2440A`
-  (`#C2410C` en etiquetas pequeñas por contraste); oscuros `#111111`; coral `#FFB59A` sobre oscuro.
-- **Botones:** píldora de 56 px (`.btn`, variantes `--naranja`, `--oscuro`, `--linea`, `--blanco`, `--cristal`).
+- **Color:** monocromo, sin azul ni naranja. Blanco y gris Apple (`#F5F5F7`) alternos; texto y acento `#1D1D1F`;
+  antetítulos `#6E6E73`; oscuros `#111111`; gris claro `#D2D2D7` sobre oscuro. El color lo ponen las fotos,
+  los carteles y las categorías del plano.
+- **Botones:** píldora de 56 px (`.btn`, variantes `--acento`, `--oscuro`, `--linea`, `--blanco`, `--cristal`).
 - **Cada sección termina con contacto:** componente `CtaFinal` (botón + «o llámanos al 952 577 022»).
 - **Carteles** de eventos (`Cartel.astro`): color, tinta y forma de máscara (`arco`, `arco-invertido`, `hoja`,
   `circulo`, `redondeado`, `pildora`) se eligen en el frontmatter de cada novedad.

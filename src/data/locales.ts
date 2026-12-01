@@ -26,7 +26,7 @@ export interface Local {
 }
 
 export const categorias: Record<Categoria, { nombre: string; color: string; ruta: string }> = {
-  restauracion: { nombre: 'Restauración', color: '#E2440A', ruta: 'restauracion/' },
+  restauracion: { nombre: 'Restauración', color: '#A0782A', ruta: 'restauracion/' },
   comercio: { nombre: 'Comercio y servicios', color: '#B4235A', ruta: 'tiendas/' },
   nautica: { nombre: 'Náutica', color: '#1D1D1F', ruta: 'directorio/?c=nautica' },
   ocio: { nombre: 'Ocio y turismo', color: '#2A8C82', ruta: 'directorio/?c=ocio' },

@@ -38,7 +38,7 @@ const fotosRedes1 = ['portada/atardecer.jpg', 'novedades/puerto-vivo.jpg', 'port
 const fotosRedes2 = ['portada/vista-aerea.jpg', 'novedades/balance-institucional.jpg', 'portada/darsena.jpg', 'portada/velero-mar-abierto.jpg', 'novedades/nautica-deporte.jpg'];
 const cinta = ['Vive el puerto', 'Vive el mar', 'Vive Benalmádena', 'Live the marina'];
 ---
-<Base titulo={site.nombre}>
+<Base titulo={site.nombre} alternativa={url('en/')}>
   <!-- HERO -->
   <section class="hero sobre-oscuro">
     <img class="hero__img" data-a="hero-img" src={url('img/portada/atardecer.jpg')} alt="Puerto Deportivo de Benalmádena al atardecer, con veleros y palmeras" fetchpriority="high" />
@@ -49,7 +49,7 @@ const cinta = ['Vive el puerto', 'Vive el mar', 'Vive Benalmádena', 'Live the m
         <div class="hero__texto" data-a="aparece">
           <p>{site.lema} El sol, el mar y la montaña se encuentran aquí para crear un escenario único.</p>
           <div class="acciones">
-            <button class="btn btn--naranja" type="button" data-accion="reservar">Reservar amarre de tránsito <Icono n="flecha" t={18} grosor={2} /></button>
+            <button class="btn btn--blanco" type="button" data-accion="reservar">Reservar amarre de tránsito <Icono n="flecha" t={18} grosor={2} /></button>
             <a class="btn btn--cristal" href={url('solicitud-de-puerto-base/')}>Solicitar puerto base</a>
           </div>
         </div>
@@ -258,7 +258,7 @@ const cinta = ['Vive el puerto', 'Vive el mar', 'Vive Benalmádena', 'Live the m
   .hero__ahora :global(.t-e) { font-size: 12px; opacity: 0.7; margin-top: 6px; }
 
   /* Cinta */
-  .cinta { background: var(--naranja); color: #fff; overflow: hidden; white-space: nowrap; height: 84px; display: flex; align-items: center; }
+  .cinta { background: var(--gris); color: var(--tinta); border-bottom: 1px solid var(--linea-suave); overflow: hidden; white-space: nowrap; height: 84px; display: flex; align-items: center; }
   .cinta__pista { display: inline-flex; align-items: center; gap: 44px; font-size: 40px; padding-right: 44px; }
   .cinta__sep { font-size: 16px; }
 
@@ -298,7 +298,7 @@ const cinta = ['Vive el puerto', 'Vive el mar', 'Vive Benalmádena', 'Live the m
   /* Compromiso */
   .certs { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 56px; }
   .certs li { display: inline-flex; align-items: center; gap: 10px; height: 52px; padding: 0 22px; border-radius: 999px; background: #fff; font-weight: 700; }
-  .certs :global(svg) { color: var(--naranja); }
+  .certs :global(svg) { color: var(--acento); }
   .colab__intro { font-size: 15px; font-weight: 600; color: var(--tinta-2); margin-bottom: 20px; }
   .colab { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 12px; }
   .colab li { background: #fff; border-radius: var(--r-m); aspect-ratio: 16 / 10; display: flex; align-items: center; justify-content: center; padding: 14px; }
