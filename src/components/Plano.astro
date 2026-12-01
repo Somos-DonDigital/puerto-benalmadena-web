@@ -49,12 +49,16 @@ const cuenta = (c: string) => locales.filter((l) => l.categoria === c).length;
   </div>
 
   <div class="plano__cuerpo">
-    <div class="plano__mapa" data-plano-mapa role="region" aria-label="Plano del puerto"></div>
+    <div class="plano__mapa-caja">
+      <div class="plano__mapa" data-plano-mapa role="region" aria-label="Plano del puerto"></div>
+      <button type="button" class="plano__activar" data-plano-activar><Icono n="pin" t={18} />Toca para explorar el mapa</button>
+    </div>
     <div class="plano__panel">
       <p class="plano__contador" data-plano-contador aria-live="polite"></p>
       <ul class="plano__lista" data-plano-lista></ul>
-      <div class="plano__ficha" data-plano-ficha hidden aria-live="polite"></div>
+      <div class="plano__ficha" data-plano-ficha hidden aria-live="polite" role="dialog" aria-label="Ficha del local"></div>
     </div>
+    <div class="plano__fondo" data-plano-fondo hidden></div>
   </div>
 </div>
 
@@ -62,7 +66,8 @@ const cuenta = (c: string) => locales.filter((l) => l.categoria === c).length;
   .plano__controles { display: flex; flex-wrap: wrap; gap: 16px 24px; justify-content: space-between; align-items: center; margin-bottom: 20px; }
   .plano__buscar { flex: 0 1 360px; }
   .plano__cuerpo { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 16px; height: var(--alto); }
-  .plano__mapa { border-radius: var(--r-l); overflow: hidden; background: var(--gris-2); box-shadow: var(--sombra); z-index: 0; }
+  .plano__mapa-caja { position: relative; min-height: 0; }
+  .plano__mapa { height: 100%; border-radius: var(--r-l); overflow: hidden; background: var(--gris-2); box-shadow: var(--sombra); z-index: 0; }
   .plano__mapa .leaflet-tile-pane { filter: grayscale(1) contrast(0.92) brightness(1.06); }
   .plano__mapa .leaflet-control-zoom { border: 0; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18); }
   .plano__mapa .leaflet-control-zoom a { width: 44px; height: 44px; line-height: 44px; font: 600 22px var(--f-texto); color: var(--tinta); }
@@ -108,12 +113,44 @@ const cuenta = (c: string) => locales.filter((l) => l.categoria === c).length;
   .pl-ficha__datos { list-style: none; font-size: 14px; line-height: 1.5; display: flex; flex-direction: column; gap: 4px; }
   .pl-web { color: var(--acento-texto); font-weight: 600; }
 
+  .plano__activar, .plano__fondo, .pl-ficha__asa { display: none; }
+
+  /* ---------- Móvil: mapa alto, carrusel de tarjetas y ficha en hoja inferior ---------- */
   @media (max-width: 1000px) {
-    .plano__cuerpo { grid-template-columns: minmax(0, 1fr); height: auto; }
-    .plano__mapa { aspect-ratio: 4 / 3; }
-    .plano__lista { max-height: 520px; }
-    .plano__ficha { position: relative; inset: auto; margin-top: 12px; }
-    .plano--ficha .plano__lista { display: none; }
+    .plano__controles { gap: 12px; }
+    /* Filtros en una sola fila deslizable, a sangre */
+    .plano .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * var(--margen)); padding-inline: var(--margen); width: calc(100% + 2 * var(--margen)); }
+    .plano .chips::-webkit-scrollbar { display: none; }
+    .plano .chip { flex: 0 0 auto; }
+    .plano__buscar { flex: 1 1 100%; }
+    .plano__cuerpo { grid-template-columns: minmax(0, 1fr); height: auto; gap: 14px; }
+    .plano__mapa { height: min(64svh, 560px); min-height: 360px; border-radius: 22px; }
+    .plano__activar { display: inline-flex; align-items: center; gap: 8px; position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 500; height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: rgba(17, 17, 17, 0.88); color: #fff; font: 600 14px var(--f-texto); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25); cursor: pointer; white-space: nowrap; }
+    .plano__activar[hidden] { display: none; }
+    .plano__mapa .leaflet-control-zoom { margin-bottom: 72px !important; }
+
+    /* Lista → carrusel horizontal con imán */
+    .plano__contador { margin: 0 0 8px; }
+    .plano__lista { flex-direction: row; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; gap: 12px; padding: 2px var(--margen) 8px; margin-inline: calc(-1 * var(--margen)); scrollbar-width: none; max-height: none; }
+    .plano__lista::-webkit-scrollbar { display: none; }
+    .plano__lista > li { flex: 0 0 82%; scroll-snap-align: center; }
+    .pl-item { flex-direction: column; align-items: stretch; gap: 0; padding: 0; height: 100%; border-radius: 20px; overflow: hidden; }
+    .pl-item:hover { transform: none; }
+    .pl-item__foto { flex: none; aspect-ratio: 16 / 10; width: 100%; border-radius: 0; }
+    .pl-item__t { padding: 14px 16px 16px; }
+    .pl-item__dir { white-space: normal; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; }
+
+    /* Ficha → hoja inferior */
+    .plano__fondo { display: block; position: fixed; inset: 0; z-index: 990; background: rgba(0, 0, 0, 0.45); animation: aparece 0.3s ease; }
+    .plano__fondo[hidden] { display: none; }
+    @keyframes aparece { from { opacity: 0; } }
+    .plano__ficha { position: fixed; inset: auto 0 0 0; z-index: 1000; max-height: 86svh; border-radius: 24px 24px 0 0; border: 0; animation: subir 0.4s var(--ease); padding-bottom: env(safe-area-inset-bottom); }
+    @keyframes subir { from { transform: translateY(100%); } }
+    .pl-ficha__asa { display: block; position: absolute; top: 8px; left: 50%; transform: translateX(-50%); width: 44px; height: 5px; border-radius: 3px; background: rgba(255, 255, 255, 0.85); z-index: 2; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3); }
+    .pl-ficha__foto { aspect-ratio: 16 / 10; }
+    .pl-ficha__cuerpo { padding: 20px var(--margen) 28px; }
+    .pl-ficha__cuerpo .acciones { position: sticky; bottom: 0; background: #fff; padding-top: 12px; }
+    .pl-ficha__cuerpo .btn { flex: 1 1 0; }
   }
 </style>
 

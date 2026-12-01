@@ -13,6 +13,13 @@
  *    [data-plano-ficha]        ficha del local seleccionado
  *
  * Las fotos de los locales se muestran completas (object-fit: contain), sin recortes.
+ *
+ * En móvil (≤ 1000 px) cambia la forma de uso, pensada para el pulgar:
+ *  - el mapa no se arrastra hasta tocarlo («Toca para explorar»), así no
+ *    atrapa el scroll de la página;
+ *  - los locales son tarjetas que se deslizan en horizontal; la tarjeta
+ *    centrada resalta su chincheta y el mapa la sigue;
+ *  - al tocar una tarjeta o una chincheta, la ficha sube como hoja inferior.
  */
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
@@ -42,9 +49,10 @@ function iniciar(raiz: HTMLElement) {
   let cat = new URLSearchParams(location.search).get('c') || raiz.dataset.cat || 'todos';
   let q = '';
   let sel: string | null = null;
+  const movil = matchMedia('(max-width: 1000px)');
 
-  // Mapa: sin rueda de ratón para no secuestrar el scroll de la página
-  const mapa = L.map(lienzo, { scrollWheelZoom: false, zoomControl: false, attributionControl: true });
+  // Mapa: sin rueda de ratón (ni arrastre en móvil) para no secuestrar el scroll de la página
+  const mapa = L.map(lienzo, { scrollWheelZoom: false, zoomControl: false, attributionControl: true, dragging: !movil.matches, tap: false } as L.MapOptions);
   mapa.attributionControl.setPrefix(false);
   L.control.zoom({ position: 'bottomright', zoomInTitle: 'Acercar', zoomOutTitle: 'Alejar' }).addTo(mapa);
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -52,6 +60,13 @@ function iniciar(raiz: HTMLElement) {
     attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
   }).addTo(mapa);
   lienzo.addEventListener('click', () => mapa.scrollWheelZoom.enable(), { once: true });
+
+  // Móvil: capa «Toca para explorar» que activa el arrastre del mapa
+  const activar = raiz.querySelector<HTMLButtonElement>('[data-plano-activar]');
+  activar?.addEventListener('click', () => {
+    mapa.dragging.enable();
+    activar.hidden = true;
+  });
 
   // Marcadores numerados con el color de su categoría
   const marcadores = new Map<string, L.Marker>();
@@ -89,17 +104,34 @@ function iniciar(raiz: HTMLElement) {
           </span>
         </button></li>`).join('')
       : '<li class="pl-vacio">No hay locales que coincidan con tu búsqueda.</li>';
-    if (encuadrar && v.length) mapa.fitBounds(L.latLngBounds(v.map((l) => [l.lat, l.lng])), { padding: [48, 48], maxZoom: 18 });
+    if (encuadrar && v.length) mapa.fitBounds(L.latLngBounds(v.map((l) => [l.lat, l.lng])), { padding: movil.matches ? [20, 20] : [48, 48], maxZoom: 18 });
   }
+
+  /** Resalta una chincheta y centra el mapa en ella, sin abrir la ficha (carrusel móvil). */
+  function resaltar(slug: string) {
+    marcadores.forEach((m, s) => m.getElement()?.classList.toggle('pin--activo', s === slug));
+    const l = datos.find((x) => x.slug === slug);
+    if (l) mapa.panTo([l.lat, l.lng], { animate: true, duration: 0.5 });
+  }
+
+  /** Lleva la tarjeta de un local al centro del carrusel móvil. */
+  function centrarTarjeta(slug: string) {
+    const b = lista.querySelector<HTMLElement>(`.pl-item[data-slug="${slug}"]`);
+    b?.parentElement?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+  }
+
+  const fondo = raiz.querySelector<HTMLElement>('[data-plano-fondo]');
+  const cerrarHoja = () => { document.documentElement.style.overflow = ''; if (fondo) fondo.hidden = true; };
 
   function seleccionar(slug: string | null) {
     sel = slug;
     marcadores.forEach((m, s) => m.getElement()?.classList.toggle('pin--activo', s === slug));
     lista.querySelectorAll('.pl-item').forEach((b) => b.setAttribute('aria-pressed', String((b as HTMLElement).dataset.slug === slug)));
     const l = datos.find((x) => x.slug === slug);
-    if (!l) { ficha.hidden = true; raiz.classList.remove('plano--ficha'); return; }
+    if (!l) { ficha.hidden = true; raiz.classList.remove('plano--ficha'); cerrarHoja(); return; }
     mapa.flyTo([l.lat, l.lng], Math.max(mapa.getZoom(), 18), { duration: 0.8 });
     ficha.innerHTML = `
+      <span class="pl-ficha__asa" aria-hidden="true"></span>
       <div class="pl-ficha__foto" style="--img:url('${l.foto}')">
         <img src="${l.foto}" alt="${esc(l.nombre)}">
         <button type="button" class="pl-ficha__cerrar" data-cerrar aria-label="Cerrar ficha">×</button>
@@ -121,7 +153,14 @@ function iniciar(raiz: HTMLElement) {
     ficha.hidden = false;
     raiz.classList.add('plano--ficha');
     ficha.querySelector<HTMLButtonElement>('[data-cerrar]')!.addEventListener('click', () => seleccionar(null));
-    if (matchMedia('(max-width: 900px)').matches) ficha.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    if (movil.matches) {
+      // Hoja inferior: bloquea el scroll de la página y muestra el fondo oscuro
+      document.documentElement.style.overflow = 'hidden';
+      if (fondo) fondo.hidden = false;
+      ficha.scrollTop = 0;
+      centrarTarjeta(l.slug);
+      ficha.querySelector<HTMLButtonElement>('[data-cerrar]')!.focus({ preventScroll: true });
+    }
   }
 
   lista.addEventListener('click', (e) => {
@@ -131,6 +170,23 @@ function iniciar(raiz: HTMLElement) {
   chips.forEach((c) => c.addEventListener('click', () => { cat = c.dataset.planoChip!; seleccionar(null); pintar(); }));
   buscar?.addEventListener('input', () => { q = norm(buscar.value.trim()); pintar(); });
   ficha.addEventListener('keydown', (e) => { if (e.key === 'Escape') seleccionar(null); });
+  fondo?.addEventListener('click', () => seleccionar(null));
+
+  // Carrusel móvil: la tarjeta que queda en el centro resalta su chincheta
+  let t: number | undefined;
+  lista.addEventListener('scroll', () => {
+    if (!movil.matches) return;
+    clearTimeout(t);
+    t = window.setTimeout(() => {
+      const centro = lista.getBoundingClientRect().left + lista.clientWidth / 2;
+      let mejor: HTMLElement | null = null, d = Infinity;
+      lista.querySelectorAll<HTMLElement>('.pl-item').forEach((b) => {
+        const r = b.getBoundingClientRect(); const dd = Math.abs(r.left + r.width / 2 - centro);
+        if (dd < d) { d = dd; mejor = b; }
+      });
+      if (mejor) resaltar((mejor as HTMLElement).dataset.slug!);
+    }, 120);
+  }, { passive: true });
 
   pintar();
   // Leaflet necesita recalcular si el contenedor cambia de tamaño

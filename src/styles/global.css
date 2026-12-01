@@ -40,7 +40,7 @@
   /* Ancho amplio, como las webs de Astro o GSAP: el contenido respira en pantallas grandes */
   --ancho: 1840px;
   --margen: clamp(20px, 4.2vw, 96px);
-  --sec: clamp(88px, 9vw, 144px);
+  --sec: clamp(64px, 9vw, 144px);
   --r-s: 14px;
   --r-m: 22px;
   --r-l: 28px;
@@ -276,7 +276,8 @@ a.doc:hover { background: var(--gris); }
 .sec--gris .fila-contacto__icono { background: var(--gris); }
 .fila-contacto__texto { flex: 1; min-width: 0; }
 .fila-contacto__etq { display: block; font-size: 13px; font-weight: 600; color: var(--tinta-2); margin-bottom: 4px; }
-.fila-contacto__valor { display: block; font-weight: 700; font-size: 18px; line-height: 1.25; overflow-wrap: anywhere; }
+.fila-contacto__valor { display: block; font-weight: 700; font-size: clamp(15px, 4vw, 18px); line-height: 1.25; overflow-wrap: anywhere; }
+@media (max-width: 520px) { .fila-contacto { padding: 18px; gap: 14px; } .fila-contacto > svg:last-child { display: none; } .fila-contacto__icono { flex-basis: 44px; height: 44px; } }
 
 /* SweetAlert2 con la identidad del puerto */
 .swal2-popup { font-family: var(--f-texto) !important; border-radius: var(--r-l) !important; padding: 2.4em 2em !important; }
