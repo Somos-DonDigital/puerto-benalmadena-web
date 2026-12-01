@@ -92,6 +92,7 @@ const zona = `https://www.openstreetmap.org/?mlat=${l.lat}&mlon=${l.lng}#map=19/
 </style>
 
 <script>
+  import { avif, fondo } from '../../lib/avif';
   // Cambiar la foto principal al pulsar una miniatura
   document.querySelectorAll<HTMLElement>('[data-galeria]').forEach((g) => {
     const principal = g.querySelector<HTMLElement>('[data-galeria-principal]')!;
@@ -99,8 +100,11 @@ const zona = `https://www.openstreetmap.org/?mlat=${l.lat}&mlon=${l.lng}#map=19/
     const n = g.querySelector('[data-galeria-n]');
     const botones = [...g.querySelectorAll<HTMLButtonElement>('[data-foto]')];
     botones.forEach((b, i) => b.addEventListener('click', () => {
-      img.src = b.dataset.foto!;
-      principal.style.setProperty('--img', `url('${b.dataset.foto}')`);
+      const foto = b.dataset.foto!;
+      const fuente = img.parentElement?.querySelector('source');
+      if (fuente) { fuente.srcset = avif(foto); fuente.removeAttribute('sizes'); }
+      img.src = foto;
+      principal.style.setProperty('--img', fondo(foto));
       botones.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
       if (n) n.textContent = `${i + 1} / ${botones.length}`;
     }));

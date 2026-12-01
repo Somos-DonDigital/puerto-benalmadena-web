@@ -331,3 +331,6 @@ a.doc:hover { background: var(--gris); }
 .centro { text-align: center; }
 .mt-0 { margin-top: 0 !important; }
 .mb-0 { margin-bottom: 0 !important; }
+
+/* Imágenes AVIF: el <picture> que añade la integración no altera el maquetado */
+picture { display: contents; }

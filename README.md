@@ -142,3 +142,11 @@ Astro leerá el CMS en la compilación y se recompilará con un webhook al publi
 ## Créditos
 
 Fotos de portada de Wikimedia Commons con licencia CC (detalle en `/creditos/`). Diseño y desarrollo: DonDigital.
+
+## Imágenes AVIF
+
+Al compilar, `integraciones/avif.mjs` convierte cada JPG/PNG de `public/img` a AVIF
+(`foto.avif` hasta 1920 px, más `foto-640.avif` y `foto-1280.avif`) y reescribe el HTML:
+cada `<img>` local pasa a `<picture>` con AVIF y el original como respaldo; los fondos
+`--img` usan `image-set()`. Los AVIF se guardan también en `public/img` como caché:
+si cambias una foto, borra sus `.avif` y se regeneran en la siguiente compilación.

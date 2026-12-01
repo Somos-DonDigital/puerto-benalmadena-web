@@ -8,11 +8,13 @@
  * todas las rutas internas pasan por el helper `url()` de src/lib/url.ts.
  */
 import { defineConfig } from 'astro/config';
+import avif from './integraciones/avif.mjs';
 
 export default defineConfig({
   site: process.env.SITE_URL ?? 'https://somos-dondigital.github.io',
   base: process.env.BASE_PATH ?? '/puerto-benalmadena-web',
   trailingSlash: 'always',
+  integrations: [avif()],
   build: { format: 'directory' },
   i18n: {
     defaultLocale: 'es',
