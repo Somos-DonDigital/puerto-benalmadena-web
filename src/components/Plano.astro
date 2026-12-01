@@ -51,12 +51,13 @@ const cuenta = (c: string) => locales.filter((l) => l.categoria === c).length;
   <div class="plano__cuerpo">
     <div class="plano__mapa-caja">
       <div class="plano__mapa" data-plano-mapa role="region" aria-label="Plano del puerto"></div>
+      <p class="plano__aviso" data-plano-aviso aria-hidden="true"></p>
       <button type="button" class="plano__activar" data-plano-activar><Icono n="pin" t={18} />Toca para explorar el mapa</button>
     </div>
     <div class="plano__panel">
       <p class="plano__contador" data-plano-contador aria-live="polite"></p>
-      <ul class="plano__lista" data-plano-lista data-lenis-prevent></ul>
-      <div class="plano__ficha" data-lenis-prevent data-plano-ficha hidden aria-live="polite" role="dialog" aria-label="Ficha del local"></div>
+      <ul class="plano__lista" data-plano-lista></ul>
+      <div class="plano__ficha" data-plano-ficha hidden aria-live="polite" role="dialog" aria-label="Ficha del local"></div>
     </div>
     <div class="plano__fondo" data-plano-fondo hidden></div>
   </div>
@@ -114,6 +115,9 @@ const cuenta = (c: string) => locales.filter((l) => l.categoria === c).length;
   .pl-web { color: var(--acento-texto); font-weight: 600; }
 
   .plano__activar, .plano__fondo, .pl-ficha__asa { display: none; }
+  .plano__aviso { position: absolute; left: 14px; bottom: 14px; z-index: 450; margin: 0; padding: 7px 12px; border-radius: 999px; background: rgba(255, 255, 255, 0.92); color: var(--tinta-2); font: 600 12px var(--f-texto); box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12); pointer-events: none; transition: color 0.25s, background 0.25s; }
+  .plano__aviso.ver { background: var(--oscuro); color: #fff; }
+  @media (max-width: 1000px) { .plano__aviso { display: none; } }
 
   /* ---------- Móvil: mapa alto, carrusel de tarjetas y ficha en hoja inferior ---------- */
   @media (max-width: 1000px) {

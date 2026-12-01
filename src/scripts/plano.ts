@@ -59,7 +59,30 @@ function iniciar(raiz: HTMLElement) {
     maxZoom: 19,
     attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
   }).addTo(mapa);
-  lienzo.addEventListener('click', () => mapa.scrollWheelZoom.enable(), { once: true });
+  // La rueda siempre desplaza la página. Zoom con Ctrl/⌘ + rueda (como Google Maps)
+  // o con los botones +/−; la etiqueta de la esquina se resalta al pasar la rueda.
+  const aviso = raiz.querySelector<HTMLElement>('[data-plano-aviso]');
+  if (aviso) aviso.textContent = /Mac|iPhone|iPad/.test(navigator.platform) ? '⌘ + rueda para hacer zoom' : 'Ctrl + rueda para hacer zoom';
+  let tAviso = 0, acumulado = 0, tZoom = 0;
+  lienzo.addEventListener('wheel', (e) => {
+    if (e.ctrlKey || e.metaKey) {
+      e.preventDefault();
+      e.stopPropagation();
+      acumulado += e.deltaY;
+      clearTimeout(tZoom);
+      tZoom = window.setTimeout(() => {
+        const paso = acumulado < 0 ? 1 : -1;
+        acumulado = 0;
+        mapa.setZoomAround(mapa.mouseEventToContainerPoint(e), mapa.getZoom() + paso);
+      }, 40);
+      aviso?.classList.remove('ver');
+      return;
+    }
+    if (movil.matches || !aviso || Math.abs(e.deltaY) < 4) return;
+    aviso.classList.add('ver');
+    clearTimeout(tAviso);
+    tAviso = window.setTimeout(() => aviso.classList.remove('ver'), 1200);
+  }, { passive: false });
 
   // Móvil: capa «Toca para explorar» que activa el arrastre del mapa
   const activar = raiz.querySelector<HTMLButtonElement>('[data-plano-activar]');

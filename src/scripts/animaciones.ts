@@ -44,8 +44,10 @@ export function iniciarAnimaciones() {
     wheelMultiplier: 1,
     smoothWheel: true,         // en táctil se mantiene el scroll nativo del sistema
     anchors: false,            // los anclas los gestionamos abajo (con desfase de cabecera)
-    // Zonas con su propio scroll o zoom: el mapa, carruseles, modales y el menú
-    prevent: (n: HTMLElement) => !!n.closest?.('.leaflet-container, .swal2-container, [data-lenis-prevent], .menu'),
+    // Listas con scroll propio (p. ej. las del plano): se desplazan ellas y, al llegar
+    // al final, sigue la página sin tirones. El mapa ya no corta la rueda.
+    allowNestedScroll: true,
+    prevent: (n: HTMLElement) => !!n.closest?.('.swal2-container, [data-lenis-prevent], .menu'),
   });
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add((t) => lenis.raf(t * 1000));
