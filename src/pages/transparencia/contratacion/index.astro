@@ -6,9 +6,10 @@
  */
 import Transparencia from '../../../components/Transparencia.astro';
 import Icono from '../../../components/Icono.astro';
-import { expedientes, perfilContratante } from '../../../data/transparencia';
-import { url } from '../../../lib/url';
+import { expedientes, perfilContratante, GRUPOS_EXP, PLACSP_FECHA, type GrupoExp } from '../../../data/transparencia';
+import { url, fechaLarga } from '../../../lib/url';
 const anios = [...new Set(expedientes.map((e) => e.anio))].sort((a, b) => b - a);
+const grupos = (Object.keys(GRUPOS_EXP) as GrupoExp[]).map((g) => ({ g, n: expedientes.filter((e) => e.grupo === g).length }));
 ---
 <Transparencia slug="contratacion" titulo="Perfil del contratante" tituloHtml="Perfil del <em>contratante.</em>" entradilla="Licitaciones y contratos del Puerto Deportivo de Benalmádena, publicados en la Plataforma de Contratación del Sector Público.">
   <div class="caja caja--oscura sobre-oscuro placsp" data-r>
@@ -19,6 +20,10 @@ const anios = [...new Set(expedientes.map((e) => e.anio))].sort((a, b) => b - a)
     <a class="btn btn--blanco" href={perfilContratante} target="_blank" rel="noopener">Ir a la plataforma <Icono n="externo" t={18} /></a>
   </div>
 
+  <div class="chips exp__estados" role="group" aria-label="Filtrar por estado" data-estados>
+    <button type="button" class="chip" data-estado="todos" aria-pressed="true">Todos los estados <span class="chip__n">{expedientes.length}</span></button>
+    {grupos.map(({ g, n }) => <button type="button" class="chip" data-estado={g} aria-pressed="false" disabled={n === 0}><span class={`punto punto--${g}`} aria-hidden="true"></span>{GRUPOS_EXP[g]} <span class="chip__n">{n}</span></button>)}
+  </div>
   <div class="exp__controles">
     <div class="chips" role="group" aria-label="Filtrar por año" data-anios>
       <button type="button" class="chip" data-anio="todos" aria-pressed="true">Todos <span class="chip__n">{expedientes.length}</span></button>
@@ -29,16 +34,17 @@ const anios = [...new Set(expedientes.map((e) => e.anio))].sort((a, b) => b - a)
   <p class="exp__n" aria-live="polite" data-exp-n>{expedientes.length} expedientes</p>
   <ul class="docs" data-exp>
     {expedientes.map((e) => (
-      <li data-anio={e.anio} data-texto={e.titulo.toLowerCase()}>
+      <li data-anio={e.anio} data-estado={e.grupo ?? 'curso'} data-texto={e.titulo.toLowerCase()}>
         <a class="doc" href={e.url} target="_blank" rel="noopener">
           <span class="doc__icono num exp__anio">{e.anio}</span>
-          <span class="doc__texto"><span class="doc__titulo">{e.titulo}</span><span class="doc__meta">Ficha del expediente en la PLACSP</span></span>
+          <span class="doc__texto"><span class="doc__titulo">{e.titulo}</span><span class="doc__meta">{e.estado && <span class={`exp__estado exp__estado--${e.grupo}`}>{e.estado}</span>}{[e.tipo, e.importe && `${e.importe} € sin impuestos`].filter(Boolean).join(' · ')}</span></span>
           <Icono class="doc__flecha" n="externo" />
         </a>
       </li>
     ))}
   </ul>
-  <p class="exp__csv"><a class="lnk" href={url('transparencia/contratacion/expedientes.csv')} download>Descargar el listado en CSV</a></p>
+  <p class="exp__fuente">Estado, tipo de contrato y presupuesto base según la ficha de cada expediente en la PLACSP, consultada el {fechaLarga(new Date(PLACSP_FECHA))}.</p>
+  <p class="exp__csv"><a class="lnk" href={url('transparencia/contratacion/expedientes.csv')} download>Descargar en CSV</a> · <a class="lnk" href={url('transparencia/documentos.xlsx')} download>Descargar en Excel</a></p>
 </Transparencia>
 
 <style>
@@ -49,7 +55,15 @@ const anios = [...new Set(expedientes.map((e) => e.anio))].sort((a, b) => b - a)
   .exp__n { font-size: 13px; font-weight: 600; color: var(--tinta-2); margin-bottom: 8px; }
   .exp__anio { font-size: 12px; font-weight: 800; }
   [data-exp] li[hidden] { display: none; }
-  .exp__csv { margin-top: 28px; }
+  .exp__csv { margin-top: 12px; }
+  .exp__fuente { margin-top: 28px; font-size: 13px; color: var(--tinta-2); }
+  .exp__estados { margin-bottom: 12px; }
+  .exp__estados .chip:disabled { opacity: 0.45; }
+  .punto { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 6px; }
+  .punto--abiertas { background: #2e9d5b; } .punto--curso { background: #b8860b; } .punto--adjudicadas { background: var(--tinta); } .punto--anuladas { background: var(--tinta-clara); }
+  .exp__estado { display: inline-block; font-weight: 700; color: var(--tinta); margin-right: 8px; }
+  .exp__estado::before { content: ''; display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; background: #b8860b; }
+  .exp__estado--abiertas::before { background: #2e9d5b; } .exp__estado--adjudicadas::before { background: var(--tinta); } .exp__estado--anuladas::before { background: var(--tinta-clara); }
 </style>
 
 <script>
@@ -57,11 +71,13 @@ const anios = [...new Set(expedientes.map((e) => e.anio))].sort((a, b) => b - a)
   const n = document.querySelector('[data-exp-n]')!;
   const q = document.querySelector<HTMLInputElement>('[data-exp-buscar]')!;
   const grupo = document.querySelector('[data-anios]')!;
+  const gEstado = document.querySelector('[data-estados]')!;
   let anio = 'todos';
+  let estado = 'todos';
   const pintar = () => {
     const t = q.value.trim().toLowerCase();
     let v = 0;
-    items.forEach((li) => { const ok = (anio === 'todos' || li.dataset.anio === anio) && (!t || li.dataset.texto!.includes(t)); li.hidden = !ok; if (ok) v++; });
+    items.forEach((li) => { const ok = (anio === 'todos' || li.dataset.anio === anio) && (estado === 'todos' || li.dataset.estado === estado) && (!t || li.dataset.texto!.includes(t)); li.hidden = !ok; if (ok) v++; });
     n.textContent = `${v} ${v === 1 ? 'expediente' : 'expedientes'}`;
   };
   grupo.addEventListener('click', (e) => {
@@ -69,6 +85,13 @@ const anios = [...new Set(expedientes.map((e) => e.anio))].sort((a, b) => b - a)
     if (!b) return;
     anio = b.dataset.anio!;
     grupo.querySelectorAll('[data-anio]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    pintar();
+  });
+  gEstado.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-estado]');
+    if (!b || b.disabled) return;
+    estado = b.dataset.estado!;
+    gEstado.querySelectorAll('[data-estado]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
     pintar();
   });
   q.addEventListener('input', pintar);

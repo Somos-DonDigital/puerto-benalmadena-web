@@ -37,6 +37,7 @@ const esEvento = d.tipo === 'evento';
           </dl>
           <div class="acciones">
             {d.inscripcion && <a class="btn btn--acento" href={d.inscripcion} target="_blank" rel="noopener">Inscríbete <Icono n="diagonal" t={18} /></a>}
+            {esEvento && d.inicio && <a class="btn btn--linea" href={url(`eventos-y-noticias/${n.id}.ics`)} download={`${n.id}.ics`}><Icono n="calendario" t={18} />Añadir al calendario</a>}
             <button class="btn btn--linea" type="button" data-accion="compartir" data-titulo={d.titulo}><Icono n="compartir" t={18} />Compartir</button>
           </div>
         </div>
@@ -46,6 +47,14 @@ const esEvento = d.tipo === 'evento';
         <p class="articulo__entradilla d">{d.resumen}</p>
         <figure class="articulo__fig"><img src={url(d.imagen)} alt={d.alt} /></figure>
         <div class="prosa"><Content /></div>
+        {d.galeria.length > 0 && (
+          <section class="galeria" aria-label="Galería de fotos">
+            <h2 class="h3">Galería</h2>
+            <ul class="galeria__lista">
+              {d.galeria.map((g) => <li><a href={url(g.src)} target="_blank" rel="noopener"><img src={url(g.src)} alt={g.alt} loading="lazy" /></a></li>)}
+            </ul>
+          </section>
+        )}
       </div>
     </div>
   </article>
@@ -63,6 +72,9 @@ const esEvento = d.tipo === 'evento';
 </Pagina>
 
 <style>
+  .galeria { margin-top: 48px; }
+  .galeria__lista { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; margin-top: 20px; }
+  .galeria__lista img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r-m); display: block; }
   .articulo { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
   .articulo__lado { position: sticky; top: 100px; display: flex; flex-direction: column; gap: 12px; }
   .articulo__ficha dl { margin: 0 0 24px; display: flex; flex-direction: column; gap: 16px; }

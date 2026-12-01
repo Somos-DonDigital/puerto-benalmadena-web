@@ -74,8 +74,21 @@ export const perfilContratante =
 
 const PLACSP = 'https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=';
 
+/**
+ * Datos de cada expediente leídos de su ficha en la PLACSP el 1 de diciembre de 2026:
+ * estado de la licitación, presupuesto base sin impuestos (€) y tipo de contrato.
+ */
+const PLACSP_DATOS: Record<string, [string, string, string]> = {"T0IEB2bczFakU02jNGj1Fw%3D%3D": ["Evaluación", "341.618,56", "Obras"], "eqIc4suK270IYE3ZiZ%2BxmQ%3D%3D": ["Evaluación", "112.500,00", "Servicios"], "UG6cd%2BhXc%2F%2FVGIpKDxgsAQ%3D%3D": ["Evaluación", "121.900,00", "Servicios"], "VvrxBb7svM0UqXM96WStVA%3D%3D": ["Evaluación", "192.000,00", "Servicios"], "w5%2Bqbw8El5U%2FbjW6njtWLw%3D%3D": ["Evaluación", "488.000,00", "Servicios"], "sv5sf1O6l6D%2B3JAijKO%2Bkg%3D%3D": ["Evaluación", "312.000,00", "Servicios"], "ZfAUrnkQgNDI8aL3PRS10Q%3D%3D": ["Anulada", "312.000,00", "Servicios"], "5v8NkJrVn6Y%2FbjW6njtWLw%3D%3D": ["Anulada", "488.000,00", "Servicios"], "hRgxetaNPO4kJPJS%2BPS9vg%3D%3D": ["Evaluación", "133.136,85", "Suministros"], "iOQ5YGtXPFpVq4S9zvaQpQ%3D%3D": ["Evaluación", "76.978,35", "Obras"], "rmaGnVBGo6uFlFRHfEzEaw%3D%3D": ["Evaluación", "192.000,00", "Servicios"], "7ky5tE1RfqzkY6rls5tG9A%3D%3D": ["Adjudicada", "22.901,00", "Suministros"], "Omi8ZaKO7lvmnwcj%2BxbdTg%3D%3D": ["Evaluación", "966.193,31", "Servicios"], "u64jJZ1QwRIIYE3ZiZ%2BxmQ%3D%3D": ["Evaluación", "242.880,00", "Suministros"], "eKmo2aapAmd9PLkba5eRog%3D%3D": ["Evaluación", "131.287,48", "Servicios"], "nXisDA8oNp%2FzAq95uGTrDQ%3D%3D": ["Resuelta", "59.900,00", "Servicios"], "6rg8MaINLtkadbH3CysQuQ%3D%3D": ["Evaluación", "99.400,00", "Suministros"], "ZaqKLNga8pDi0Kd8%2Brcp6w%3D%3D": ["Evaluación", "44.081,76", "Obras"], "AtRkaLz%2BSKI2wEhQbcAqug%3D%3D": ["Evaluación", "252.780,00", "Servicios"], "qit0zKqBHsOTylGzYmBF9Q%3D%3D": ["Evaluación", "266.500,00", "Servicios"], "GNbkItT%2FKjqLAncw3qdZkA%3D%3D": ["Anulada", "252.780,00", "Servicios"], "lZX1mQuRubgadbH3CysQuQ%3D%3D": ["Evaluación", "85.168,21", "Servicios"], "1iqspyXqyUpSYrkJkLlFdw%3D%3D": ["Evaluación", "95.000,00", "Servicios"], "opVCD7jWkbF9PLkba5eRog%3D%3D": ["Adjudicada", "56.100,00", "Servicios"], "uPpHh5xBrT2ExvMJXBMHHQ%3D%3D": ["Evaluación", "214.600,00", "Servicios"], "4s2tPN%2BJHhJ4zIRvjBVCSw%3D%3D": ["Resuelta", "74.800,00", "Servicios"], "aIyxxjtUVipVYjgxA4nMUw%3D%3D": ["Evaluación", "81.112,59", "Suministros"], "RkP1GhUsfZT%2B3JAijKO%2Bkg%3D%3D": ["Evaluación", "59.671,00", "Servicios"], "JZEAT9mP4217h85%2Fpmmsfw%3D%3D": ["Evaluación", "1.066.666,67", "Suministros"], "4JrAh5Qj72Auf4aBO%2BvQlQ%3D%3D": ["Evaluación", "118.800,00", "Servicios"], "UrkIL9Gy2%2FUBPRBxZ4nJ%2Fg%3D%3D": ["Evaluación", "28.000,00", "Servicios"], "NZWaNQwl7KIBPRBxZ4nJ%2Fg%3D%3D": ["Anulada", "28.000,00", "Servicios"], "le3TwjKbM%2B2XQV0WE7lYPw%3D%3D": ["Anuncio Previo", "28.000,00", "Servicios"], "W1COl8cKVbyFQ%2FlhRK79lA%3D%3D": ["Evaluación", "50.000,00", "Servicios"]};
+export const PLACSP_FECHA = '2026-12-01';
+
+/** Agrupación de los estados de la PLACSP en los filtros del pliego. */
+export type GrupoExp = 'abiertas' | 'curso' | 'adjudicadas' | 'anuladas';
+export const GRUPOS_EXP: Record<GrupoExp, string> = { abiertas: 'Abiertas', curso: 'En curso', adjudicadas: 'Adjudicadas', anuladas: 'Anuladas' };
+const grupoDe = (estado: string): GrupoExp =>
+  /plazo/i.test(estado) ? 'abiertas' : /adjudicada|resuelta|formalizada/i.test(estado) ? 'adjudicadas' : /anulada|desierta|desistid/i.test(estado) ? 'anuladas' : 'curso';
+
 /** Expedientes publicados: [título, idEvl, año]. El año se deduce de la referencia del expediente. */
-export const expedientes: { titulo: string; url: string; anio: number }[] = (
+export const expedientes: { titulo: string; url: string; anio: number; estado?: string; grupo?: GrupoExp; importe?: string; tipo?: string }[] = (
   [
     ['01.26 Adecuación y recalce muelle', 'T0IEB2bczFakU02jNGj1Fw%3D%3D', 2026],
     ['14.25 Reurbanización Av. Puerto Benalmádena', 'eqIc4suK270IYE3ZiZ%2BxmQ%3D%3D', 2025],
@@ -112,7 +125,10 @@ export const expedientes: { titulo: string; url: string; anio: number }[] = (
     ['0006/2022 Auditoría financiera de las cuentas anuales 2022, 2023 y 2024', 'NZWaNQwl7KIBPRBxZ4nJ%2Fg%3D%3D', 2022],
     ['006/2022 Auditoría financiera de las cuentas anuales 2022, 2023 y 2024', 'le3TwjKbM%2B2XQV0WE7lYPw%3D%3D', 2022],
   ] as [string, string, number][]
-).map(([titulo, id, anio]) => ({ titulo, url: PLACSP + id, anio }));
+).map(([titulo, id, anio]) => {
+  const x = PLACSP_DATOS[id];
+  return { titulo, url: PLACSP + id, anio, ...(x ? { estado: x[0], grupo: grupoDe(x[0]), importe: x[1], tipo: x[2] } : {}) };
+});
 
 /**
  * Convocatorias de personal con sus documentos (pliego: página por convocatoria,
@@ -215,3 +231,46 @@ export const regulacionCharter: Documento[] = [
 export const listaEspera: Documento[] = [
   { titulo: 'Lista de espera de amarres', url: doc('/wp-content/uploads/2026/06/LISTA-DE-ESPERA-WEB.pdf'), formato: 'PDF · 226 KB' },
 ];
+
+/**
+ * Categorías del pliego (Ley 19/2013 y Ley 1/2014 de Andalucía) con lo que hay
+ * publicado en cada una. Lo que no tiene documentos se muestra como tal.
+ */
+export interface Categoria { id: string; titulo: string; items: { texto: string; href: string; externo?: boolean }[] }
+export const categorias: Categoria[] = [
+  { id: 'institucional', titulo: 'Institucional y organizativa', items: [
+    { texto: 'Organigrama y Consejo de Administración', href: 'transparencia/organigrama/' },
+    { texto: 'Empleo: procesos de selección y bolsa', href: 'empleo/' },
+    { texto: 'Listado de consejeros 2023-2027', href: 'transparencia/documentacion/' },
+    { texto: 'Datos para atención al ciudadano', href: 'transparencia/documentacion/' },
+  ] },
+  { id: 'normativa', titulo: 'Normativa', items: [
+    { texto: 'Estatutos del Puerto Deportivo de Benalmádena', href: 'transparencia/documentacion/' },
+    { texto: 'Regulación chárter', href: 'transparencia/regulacion-charter/' },
+  ] },
+  { id: 'economica', titulo: 'Económica y presupuestaria', items: [
+    { texto: 'Presupuestos anuales', href: 'transparencia/presupuestos/' },
+    { texto: 'Informes de auditoría', href: 'transparencia/presupuestos/' },
+    { texto: 'Inmovilizado material', href: 'transparencia/presupuestos/' },
+  ] },
+  { id: 'contratos', titulo: 'Contratos, convenios y subvenciones', items: [
+    { texto: 'Perfil del contratante y expedientes', href: 'transparencia/contratacion/' },
+  ] },
+  { id: 'retribuciones', titulo: 'Retribuciones', items: [
+    { texto: 'Retribuciones de las personas de máxima responsabilidad', href: 'transparencia/documentacion/' },
+  ] },
+  { id: 'otros', titulo: 'Otra información', items: [
+    { texto: 'Lista de espera de amarres', href: 'transparencia/amarres/' },
+    { texto: 'Censo de actividades', href: 'transparencia/documentacion/' },
+  ] },
+];
+
+/** Inventario de todos los documentos del portal (para la descarga en CSV y Excel). */
+export const inventario = (): { bloque: string; titulo: string; formato: string; url: string }[] => [
+  ...documentacion.map((d) => ({ bloque: 'Documentación', ...d })),
+  ...presupuestos.map((d) => ({ bloque: 'Presupuestos', ...d })),
+  ...auditorias.map((d) => ({ bloque: 'Auditorías', ...d })),
+  ...regulacionCharter.map((d) => ({ bloque: 'Regulación chárter', ...d })),
+  ...listaEspera.map((d) => ({ bloque: 'Lista de espera de amarres', ...d })),
+  ...convocatorias.flatMap((c) => c.documentos.map((d) => ({ bloque: `Empleo · ${c.puesto}`, ...d }))),
+].map(({ bloque, titulo, formato, url }) => ({ bloque, titulo, formato, url }));

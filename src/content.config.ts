@@ -25,6 +25,12 @@ const novedades = defineCollection({
     resumen: z.string(),
     /** Fecha del evento en texto libre, tal y como la publica el puerto. */
     cuando: z.string().optional(),
+    /** Fechas para la agenda y el «Añadir al calendario» (ISO). Sin hora = todo el día. */
+    inicio: z.coerce.date().optional(),
+    fin: z.coerce.date().optional(),
+    todoElDia: z.boolean().default(false),
+    /** Galería de fotos del evento (opcional). */
+    galeria: z.array(z.object({ src: z.string(), alt: z.string() })).default([]),
     lugar: z.string().optional(),
     inscripcion: z.string().url().optional(),
     /** Nota editorial interna (datos por confirmar, correcciones hechas). */

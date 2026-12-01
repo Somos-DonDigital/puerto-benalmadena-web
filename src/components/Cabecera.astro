@@ -79,6 +79,11 @@ const activo = (href: string) => actual.startsWith(url(href));
       {menu.map((m, i) => <a href={url(m.href)} style={`--i:${i}`} aria-current={activo(m.href) ? 'page' : undefined}>{m.texto}</a>)}
     </nav>
   </div>
+  <nav class="wrap menu__inst" aria-label="Información pública">
+    {menuInstitucional.map((m) => (
+      <a href={url(m.href)} {...(esExterno(m.href) ? { target: '_blank', rel: 'noopener' } : {})}>{m.texto}</a>
+    ))}
+  </nav>
   <div class="wrap menu__pie">
     <a class="menu__tel" href={site.telefonoHref}>{site.telefono}</a>
     <a class="btn btn--blanco menu__btn" href={url('tarifas/#reserva')}>{ui.reservar}</a>
@@ -131,6 +136,11 @@ const activo = (href: string) => actual.startsWith(url(href));
   .menu__principal a[aria-current='page'] { color: #fff; }
   .menu__pie { flex: none; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-block: 20px 28px; border-top: 1px solid rgba(255, 255, 255, 0.14); }
   .menu__tel { font-size: 18px; font-weight: 600; letter-spacing: -0.01em; }
+  /* Información pública (en móvil no hay barra superior): pequeña, sin restar protagonismo */
+  .menu__inst { flex: none; display: flex; flex-wrap: wrap; gap: 8px 20px; padding-block: 0 18px; font-size: 14px; font-weight: 600; }
+  .menu__inst a { color: rgba(255, 255, 255, 0.62); transition: color 0.2s; }
+  .menu__inst a:hover { color: #fff; }
+  .menu:not([hidden]) .menu__inst { animation: menu-fondo 0.6s ease-out 0.4s both; }
 
   /* Entrada: el emblema gira y escala, el nombre y los enlaces suben en cascada */
   @keyframes menu-fondo { from { opacity: 0; } }

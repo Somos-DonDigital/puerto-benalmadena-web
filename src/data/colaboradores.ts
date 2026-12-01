@@ -20,6 +20,7 @@ export const colaboradores = [
  * Todas proceden de Wikimedia Commons con licencias Creative Commons.
  */
 export const creditosFotos = [
+  { imagen: 'img/portada/aerea-puerto-marina.jpg', titulo: 'Vista aérea de Puerto Marina', autor: 'Facilitada por DonDigital (origen y licencia por confirmar)', licencia: 'Pendiente', fuente: '' },
   { imagen: 'img/portada/paseo-comercios.jpg', titulo: 'Paseo de los comercios de Puerto Marina', autor: 'Hombre1896', licencia: 'CC BY-SA 3.0', fuente: 'https://commons.wikimedia.org/wiki/File:Benalm%C3%A1dena_Puerto_Marinas_(01).JPG' },
   { imagen: 'img/portada/tarifas-pantalan.jpg', titulo: 'Pantalanes del puerto deportivo', autor: 'LANOEL', licencia: 'CC BY-SA 3.0', fuente: 'https://commons.wikimedia.org/wiki/File:Puerto_deportivo_de_Benalm%C3%A1dena_-_Provincia_de_M%C3%A1laga_-_Andaluc%C3%ADa_-_panoramio.jpg' },
   { imagen: 'img/portada/puerto-marina-hd.jpg', titulo: 'Puerto Marina', autor: 'Tiia Monto', licencia: 'CC BY-SA 3.0', fuente: 'https://commons.wikimedia.org/wiki/File:Benalmadena_-_Puerto_Marina.jpg' },

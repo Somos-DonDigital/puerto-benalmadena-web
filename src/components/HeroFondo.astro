@@ -13,15 +13,18 @@ const pub = (r: string) => existsSync(new URL(`../../public/${r}`, import.meta.u
 const mp4 = pub('video/cabecera.mp4');
 const webm = pub('video/cabecera.webm');
 const movil = pub('video/cabecera-movil.mp4');
-const foto = 'img/portada/atardecer.jpg';
+const foto = 'img/portada/aerea-puerto-marina.jpg';
 /**
  * PROVISIONAL (maqueta para el cliente): vista previa con marca de agua de Adobe Stock
  * n.º 307570259 «4K Drone footage of the port Puerto Marina in Benalmadena».
  * Cuando el puerto dé el visto bueno se compra la licencia, se guarda el archivo en
  * public/video/cabecera.mp4 y esta constante deja de usarse.
  */
-const PROVISIONAL = 'https://v.ftcdn.net/03/07/57/02/700_F_307570259_UmYCMv4j0CafKhOcMWIJCcBI8taZxkPI_ST.mp4';
+// Desactivado (1 dic. 2026): la vista previa era de baja resolución; se usa la foto aérea.
+const PROVISIONAL = '';
 const hayVideo = mp4 || !!PROVISIONAL;
+// Encuadre de la foto aérea: las islas de Puerto Marina al centro
+const encuadre = '50% 50%';
 ---
 {hayVideo ? (
   <video class="hero__img" data-a="hero-img" data-hero-video muted loop playsinline preload="none" poster={url(foto)} aria-label={altVideo}>
@@ -30,7 +33,7 @@ const hayVideo = mp4 || !!PROVISIONAL;
     {mp4 ? <source src={url('video/cabecera.mp4')} type="video/mp4" /> : <source src={PROVISIONAL} type="video/mp4" />}
   </video>
 ) : (
-  <img class="hero__img" data-a="hero-img" src={url(foto)} alt={alt} fetchpriority={prioridad ? 'high' : undefined} />
+  <img class="hero__img" data-a="hero-img" src={url(foto)} alt={alt} style={`object-position:${encuadre}`} fetchpriority={prioridad ? 'high' : undefined} />
 )}
 
 <script>

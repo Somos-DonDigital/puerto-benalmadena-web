@@ -13,7 +13,7 @@ import { url } from '../../lib/url';
         {creditosFotos.map((c) => (
           <li class="tarjeta">
             <span class="tarjeta__foto"><img src={url(c.imagen)} alt="" loading="lazy" /></span>
-            <span class="tarjeta__cuerpo"><b>{c.titulo}</b><span class="tarjeta__texto">Foto: {c.autor} · {c.licencia} · <a class="lnk" href={c.fuente} target="_blank" rel="noopener">Wikimedia Commons</a></span></span>
+            <span class="tarjeta__cuerpo"><b>{c.titulo}</b><span class="tarjeta__texto">Foto: {c.autor} · {c.licencia}{c.fuente && <> · <a class="lnk" href={c.fuente} target="_blank" rel="noopener">Wikimedia Commons</a></>}</span></span>
           </li>
         ))}
       </ul>

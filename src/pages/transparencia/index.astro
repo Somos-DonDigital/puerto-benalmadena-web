@@ -3,7 +3,8 @@
 import Pagina from '../../layouts/Pagina.astro';
 import Icono from '../../components/Icono.astro';
 import CtaFinal from '../../components/CtaFinal.astro';
-import { bloques } from '../../data/transparencia';
+import { categorias } from '../../data/transparencia';
+import { site } from '../../data/site';
 import { url, mesAnio } from '../../lib/url';
 ---
 <Pagina
@@ -14,32 +15,60 @@ import { url, mesAnio } from '../../lib/url';
 >
   <section class="sec">
     <div class="wrap">
-      <ul class="rejilla rejilla--3 bloques">
-        {bloques.map((b, i) => (
-          <li data-r>
-            <a class="bloque" href={b.externo ?? url(b.ruta ?? `transparencia/${b.slug}/`)} {...(b.externo ? { target: '_blank', rel: 'noopener' } : {})}>
-              <span class="bloque__n d">{String(i + 1).padStart(2, '0')}</span>
-              <span class="bloque__t h3">{b.titulo}</span>
-              <span class="bloque__d">{b.descripcion}</span>
-              <span class="bloque__pie">
-                <span>{b.externo ? 'Enlace externo' : b.actualizado ? `Actualizado: ${mesAnio(b.actualizado)}` : 'Sin documentos publicados'}</span>
-                <Icono n={b.externo ? 'externo' : 'flecha'} />
-              </span>
-            </a>
+      <ul class="rejilla rejilla--3 cats">
+        {categorias.map((c, i) => (
+          <li class="cat" data-r>
+            <span class="cat__n d">{String(i + 1).padStart(2, '0')}</span>
+            <h2 class="cat__t h3">{c.titulo}</h2>
+            {c.items.length ? (
+              <ul class="cat__lista">
+                {c.items.map((x) => (
+                  <li><a href={x.externo ? x.href : url(x.href)} {...(x.externo ? { target: '_blank', rel: 'noopener' } : {})}><span>{x.texto}</span><Icono n={x.externo ? 'externo' : 'flecha'} t={16} /></a></li>
+                ))}
+              </ul>
+            ) : <p class="cat__vacio">No hay información publicada.</p>}
+            {c.id === 'contratos' && <p class="cat__vacio">Convenios y subvenciones: no hay información publicada.</p>}
           </li>
         ))}
       </ul>
+
+      <div class="transp-pie">
+        <div class="caja descargas" data-r>
+          <p class="eb">Datos reutilizables</p>
+          <p class="d descargas__t">Todos los documentos del portal <em>en una hoja.</em></p>
+          <div class="acciones">
+            <a class="btn btn--oscuro" href={url('transparencia/documentos.xlsx')} download>Descargar en Excel <Icono n="descarga" t={18} /></a>
+            <a class="btn btn--linea" href={url('transparencia/documentos.csv')} download>Descargar en CSV</a>
+          </div>
+        </div>
+        <a class="caja caja--oscura sobre-oscuro denuncias" href={site.canalDenuncias} target="_blank" rel="noopener" data-r>
+          <p class="eb">Ley 2/2023 de protección del informante</p>
+          <p class="d descargas__t">Canal <em>de denuncias.</em></p>
+          <p class="denuncias__txt">Canal confidencial para comunicar irregularidades o incumplimientos.</p>
+          <span class="btn btn--blanco">Acceder al canal <Icono n="externo" t={18} /></span>
+        </a>
+      </div>
       <CtaFinal texto="Solicitar información pública" accion="peticion" />
     </div>
   </section>
 </Pagina>
 
 <style>
-  .bloques { list-style: none; }
-  .bloque { display: flex; flex-direction: column; gap: 12px; height: 100%; min-height: 280px; background: var(--gris); border-radius: var(--r-l); padding: 30px; transition: background 0.3s, color 0.3s, transform 0.3s; }
-  .bloque:hover { background: var(--oscuro); color: #fff; transform: translateY(-3px); }
-  .bloque__n { font-size: 40px; line-height: 1; color: var(--acento); }
-  .bloque__d { color: var(--tinta-2); font-size: 15px; line-height: 1.55; transition: color 0.3s; }
-  .bloque:hover .bloque__d, .bloque:hover .bloque__pie { color: var(--tinta-clara); }
-  .bloque__pie { margin-top: auto; padding-top: 16px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 600; color: var(--tinta-2); }
+  .cats { list-style: none; }
+  .cat { display: flex; flex-direction: column; gap: 14px; background: var(--gris); border-radius: var(--r-l); padding: 30px; min-height: 280px; }
+  .cat__n { font-size: 40px; line-height: 1; color: var(--acento); }
+  .cat__t { margin: 0; }
+  .cat__lista { list-style: none; display: flex; flex-direction: column; margin-top: 4px; }
+  .cat__lista a { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--linea-suave); font-weight: 600; font-size: 15px; transition: color 0.2s, padding 0.3s var(--ease); }
+  .cat__lista li:last-child a { border-bottom: 0; }
+  .cat__lista a:hover { padding-left: 6px; }
+  .cat__lista :global(svg) { flex: none; color: var(--tinta-2); }
+  .cat__vacio { font-size: 14px; color: var(--tinta-2); margin: 0; }
+  .transp-pie { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+  .descargas, .denuncias { display: flex; flex-direction: column; gap: 14px; }
+  .descargas__t { font-size: clamp(24px, 2.2vw, 34px); line-height: 1.1; }
+  .denuncias__txt { color: rgba(255, 255, 255, 0.72); }
+  .denuncias .btn { align-self: flex-start; margin-top: auto; }
+  .descargas .acciones { margin-top: auto; }
+  @media (max-width: 800px) { .transp-pie { grid-template-columns: 1fr; } }
 </style>

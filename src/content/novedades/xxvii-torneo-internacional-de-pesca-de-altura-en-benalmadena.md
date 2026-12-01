@@ -5,6 +5,10 @@ fecha: 2026-01-14
 tipo: evento
 resumen: "Una de las citas más destacadas del calendario náutico-deportivo de la Costa del Sol."
 cuando: "26 y 27 de agosto"
+# Año deducido de la fecha de publicación (enero de 2026)
+inicio: 2026-08-26
+fin: 2026-08-27
+todoElDia: true
 nota: "Pendiente de confirmar con el puerto: esta ficha indica «XXVII … 26 y 27 de agosto», mientras que el balance náutico de 2025 cita el «XXVIII Torneo de Pesca de Altura (30 y 31 de agosto)»."
 imagen: img/novedades/torneo-pesca-altura.jpg
 alt: "Embarcación de pesca de altura"

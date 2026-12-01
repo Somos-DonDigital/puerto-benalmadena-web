@@ -5,6 +5,8 @@ fecha: 2026-01-14
 tipo: evento
 resumen: "Jornada para profesionales del sector náutico sobre mercado, intermediación y oportunidades de negocio."
 cuando: "12 de febrero · 10:00 h"
+# Año deducido de la fecha de publicación (enero de 2026); hora de fin no publicada
+inicio: 2026-02-12T10:00:00+01:00
 lugar: "Yachting Spain (Edificio Varadero, Local 9)"
 inscripcion: "https://www.eventbrite.com/e/brokers-nauticos-tickets-1979976311447"
 imagen: img/novedades/brokers-nauticos.jpg
