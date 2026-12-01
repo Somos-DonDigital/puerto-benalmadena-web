@@ -127,7 +127,7 @@ export async function reservar() {
 export async function camara() {
   await swal.fire({
     title: 'Cámara de la torre',
-    html: `<img src="${BASE}img/portada/puerto-marina.jpg" alt="Imagen de respaldo de la dársena" style="width:100%;border-radius:18px;margin-bottom:16px">La señal en directo se servirá a través de un servicio de streaming intermedio, con HTTPS y esta imagen de respaldo si la cámara no está disponible.<p style="margin-top:12px;font-size:13px">El encuadre y la resolución no permiten identificar personas ni matrículas. <a href="${BASE}camara/"><b>Más información</b></a></p>`,
+    html: `<img src="${BASE}img/portada/panoramica-noria.jpg" alt="Imagen de respaldo de la dársena" style="width:100%;border-radius:18px;margin-bottom:16px">La señal en directo se servirá a través de un servicio de streaming intermedio, con HTTPS y esta imagen de respaldo si la cámara no está disponible.<p style="margin-top:12px;font-size:13px">El encuadre y la resolución no permiten identificar personas ni matrículas. <a href="${BASE}camara/"><b>Más información</b></a></p>`,
     width: 720,
   });
 }

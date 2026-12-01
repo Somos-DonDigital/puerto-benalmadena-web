@@ -22,6 +22,4 @@ export const colaboradores = [
 export const creditosFotos = [
   { imagen: 'img/portada/atardecer.jpg', titulo: 'Puerto Marina al atardecer', autor: 'Bjørn from Oslo', licencia: 'CC BY-SA 2.0', fuente: 'https://commons.wikimedia.org/' },
   { imagen: 'img/portada/faro.jpg', titulo: 'Faro de la bocana', autor: 'Jason Boldero', licencia: 'CC BY 2.0', fuente: 'https://commons.wikimedia.org/' },
-  { imagen: 'img/portada/puerto-marina.jpg', titulo: 'Puerto Marina', autor: 'LANOEL (Panoramio)', licencia: 'CC BY-SA 3.0', fuente: 'https://commons.wikimedia.org/' },
-  { imagen: 'img/portada/darsena.jpg', titulo: 'Dársena del puerto', autor: 'Hombre1896', licencia: 'CC BY-SA 3.0', fuente: 'https://commons.wikimedia.org/' },
 ];

@@ -33,26 +33,26 @@ const L = (slug: string) => `img/locales/${slug}.jpg?v=2`;
  * a su listado o servicio y usa la foto real de un local del puerto.
  */
 const planes = [
-  { img: L('toro-puerto-marina'), alt: 'Terraza con vistas a la dársena de Puerto Marina', eb: `${nRestaurantes} restaurantes`, t: 'Come <em>frente al mar</em>', href: 'restauracion/', grande: true },
-  { img: L('sea-life-benalmadena'), alt: 'Túnel del acuario Sea Life Benalmádena', eb: 'En familia', t: 'Acuario y <em>noria panorámica</em>', href: 'directorio/?c=ocio' },
-  { img: L('enasol-escuela-nautica'), alt: 'Catamarán navegando frente a la costa', eb: 'Navega', t: 'Chárter y <em>escuelas náuticas</em>', href: 'directorio/?c=nautica' },
-  { img: L('kaleido-puerto-marina'), alt: 'Ambiente de copas por la noche', eb: 'Por la noche', t: 'Copas y <em>ocio nocturno</em>', href: 'restauracion/' },
-  { img: L('gelateria-di-porto-marina'), alt: 'Helado artesano', eb: 'Para picar', t: 'Helados y <em>cafeterías</em>', href: 'restauracion/' },
+  { img: 'img/portada/puerto-noche.jpg', alt: 'Vista aérea del puerto iluminado al anochecer', eb: 'De día y de noche', t: 'Pasea, cena <em>y quédate a ver anochecer</em>', href: 'directorio/', grande: true },
+  { img: 'img/portada/noria-palmeras.jpg', alt: 'Noria Mirador Princess entre palmeras', pos: '30% 15%', eb: 'En familia', t: 'Noria, acuario <em>y paseo</em>', href: 'directorio/?c=ocio' },
+  { img: L('restaurante-pinocho-puerto-marina'), alt: 'Mesa con vistas a los veleros al atardecer', eb: `${nRestaurantes} restaurantes`, t: 'Come <em>frente al mar</em>', href: 'restauracion/' },
+  { img: L('enasol-escuela-nautica'), alt: 'Catamarán navegando frente a la costa', eb: 'Navega', t: 'Chárter <em>y escuelas</em>', href: 'directorio/?c=nautica' },
+  { img: L('kaleido-puerto-marina'), alt: 'Ambiente de copas por la noche', eb: 'Por la noche', t: 'Copas <em>y música</em>', href: 'restauracion/' },
   { img: L('salvador-artesano'), alt: 'Calzado artesano', eb: `${cuenta('comercio')} comercios`, t: 'Tiendas <em>y servicios</em>', href: 'tiendas/' },
 ];
 
 /** Accesos rápidos para el visitante (debajo del hero). */
 const accesos = [
-  { icono: 'calendario', texto: 'Agenda', href: 'eventos-y-noticias/' },
-  { icono: 'pin', texto: 'Plano del puerto', href: 'directorio/' },
-  { icono: 'ancla', texto: 'Amarres y tarifas', href: 'tarifas/' },
-  { icono: 'reloj', texto: 'Horarios y contacto', href: 'contacto/' },
-  { icono: 'diagonal', texto: 'Cómo llegar', href: 'contacto/#como-llegar' },
+  { icono: 'calendario', texto: 'Agenda', sub: 'Eventos y noticias', href: 'eventos-y-noticias/' },
+  { icono: 'pin', texto: 'Plano del puerto', sub: `${locales.length} locales`, href: 'directorio/' },
+  { icono: 'ancla', texto: 'Amarres', sub: 'Tarifas 2026', href: 'tarifas/' },
+  { icono: 'reloj', texto: 'Capitanía', sub: 'Horario y contacto', href: 'contacto/' },
+  { icono: 'diagonal', texto: 'Cómo llegar', sub: 'Av. Juan Sebastián Elcano', href: 'contacto/#como-llegar' },
 ] as const;
 
 /** Fotos de la cinta de redes (solo imágenes reales del puerto, sin etiquetas inventadas). */
-const fotosRedes1 = ['portada/atardecer.jpg', 'novedades/puerto-vivo.jpg', 'portada/faro.jpg', 'locales/noria-mirador-princess.jpg?v=2', 'novedades/torneo-pesca-altura.jpg'];
-const fotosRedes2 = ['portada/vista-aerea.jpg', 'novedades/balance-institucional.jpg', 'locales/escuela-nautica-maritima-benalmadena.jpg?v=2', 'portada/velero-mar-abierto.jpg', 'novedades/nautica-deporte.jpg'];
+const fotosRedes1 = ['portada/atardecer.jpg', 'novedades/puerto-vivo.jpg', 'portada/noria-palmeras.jpg', 'locales/restaurante-pinocho-puerto-marina.jpg?v=2', 'portada/gasolinera.jpg'];
+const fotosRedes2 = ['portada/puerto-noche.jpg', 'portada/capitania.jpg', 'locales/escuela-nautica-maritima-benalmadena.jpg?v=2', 'portada/panoramica-noria.jpg', 'portada/vista-cenital.jpg'];
 const cinta = ['Vive el puerto', 'Vive el mar', 'Vive Benalmádena', 'Live the marina'];
 ---
 <Base titulo={site.nombre} alternativa={url('en/')}>
@@ -72,7 +72,7 @@ const cinta = ['Vive el puerto', 'Vive el mar', 'Vive Benalmádena', 'Live the m
         </div>
         <div class="hero__widgets solo-escritorio" data-a="aparece">
           <button class="hero__cam" type="button" data-accion="camara">
-            <img src={url('img/portada/puerto-marina.jpg')} alt="" />
+            <img src={url('img/portada/panoramica-noria.jpg')} alt="" />
             <span class="hero__cam-t"><span class="hero__directo"><span></span>En directo</span><b>Cámara de la torre</b></span>
             <Icono n="flecha" />
           </button>
@@ -92,7 +92,13 @@ const cinta = ['Vive el puerto', 'Vive el mar', 'Vive Benalmádena', 'Live the m
   <!-- ACCESOS RÁPIDOS -->
   <nav class="accesos" aria-label="Accesos rápidos">
     <div class="wrap accesos__cont">
-      {accesos.map((a) => <a class="acceso" href={url(a.href)}><Icono n={a.icono} t={20} />{a.texto}</a>)}
+      {accesos.map((a) => (
+        <a class="acceso" href={url(a.href)}>
+          <span class="acceso__icono"><Icono n={a.icono} t={20} /></span>
+          <span class="acceso__t"><b>{a.texto}</b><span>{a.sub}</span></span>
+          <Icono class="acceso__flecha" n="flecha" t={16} />
+        </a>
+      ))}
     </div>
   </nav>
 
@@ -112,7 +118,7 @@ const cinta = ['Vive el puerto', 'Vive el mar', 'Vive Benalmádena', 'Live the m
       <div class="planes">
         {planes.map((m) => (
           <a class:list={['plan zoom', { 'plan--grande': m.grande }]} href={url(m.href)} data-r>
-            <img src={url(m.img)} alt={m.alt} loading="lazy" />
+            <img src={url(m.img)} alt={m.alt} loading="lazy" style={m.pos ? `object-position:${m.pos}` : undefined} />
             <span class="plan__t">
               <span>
                 <span class="eb eb--blanco">{m.eb}</span>
@@ -303,18 +309,27 @@ const cinta = ['Vive el puerto', 'Vive el mar', 'Vive Benalmádena', 'Live the m
   .cifras__n { display: block; font-size: clamp(60px, 6.4vw, 100px); line-height: 0.9; }
   .cifras__e { display: block; margin-top: 14px; font-size: 16px; font-weight: 600; color: var(--tinta-2); }
 
-  /* Accesos rápidos */
+  /* Accesos rápidos: barra de servicio con cinco celdas separadas por filetes */
   .accesos { border-bottom: 1px solid var(--linea-suave); }
-  .accesos__cont { display: flex; gap: 8px; overflow-x: auto; padding-block: 18px; scrollbar-width: none; }
-  .accesos__cont::-webkit-scrollbar { display: none; }
-  .acceso { flex: 1 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 56px; padding: 0 22px; border-radius: 999px; background: var(--gris); font-weight: 600; font-size: 15px; white-space: nowrap; transition: background 0.25s, color 0.25s; }
-  .acceso:hover { background: var(--oscuro); color: #fff; }
+  .accesos__cont { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .acceso { display: flex; align-items: center; gap: 14px; padding: 26px 22px; border-left: 1px solid var(--linea-suave); transition: background 0.25s; }
+  .acceso:first-child { border-left: 0; padding-left: 0; }
+  .acceso:hover { background: var(--gris); }
+  .acceso__icono { flex: 0 0 44px; height: 44px; border-radius: 50%; background: var(--gris); display: flex; align-items: center; justify-content: center; transition: background 0.25s, color 0.25s; }
+  .acceso:hover .acceso__icono { background: var(--oscuro); color: #fff; }
+  .acceso__t { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .acceso__t b { font-size: 15px; }
+  .acceso__t span { font-size: 13px; color: var(--tinta-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .accesos :global(.acceso__flecha) { color: var(--tinta-2); transition: transform 0.25s; }
+  .acceso:hover :global(.acceso__flecha) { transform: translateX(3px); color: var(--tinta); }
+  @media (max-width: 1100px) { .accesos :global(.acceso__flecha) { display: none; } .acceso { padding: 22px 14px; } }
 
   /* Qué hacer: un plan grande y cinco medianos, foto a sangre con rótulo */
   .planes { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: clamp(150px, 12vw, 230px); gap: 16px; }
   .plan { position: relative; grid-column: span 3; grid-row: span 2; border-radius: var(--r-xl); overflow: hidden; color: #fff; display: flex; align-items: flex-end; background: var(--oscuro); }
   .plan--grande { grid-column: span 8; grid-row: span 3; }
   .plan:nth-child(2) { grid-column: span 4; grid-row: span 3; }
+  .plan img { image-rendering: auto; }
   .plan img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .plan::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, 0) 38%, rgba(0, 0, 0, 0.75) 100%); }
   .plan__t { position: relative; z-index: 1; width: 100%; padding: clamp(20px, 2.2vw, 36px); display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; }
@@ -324,7 +339,10 @@ const cinta = ['Vive el puerto', 'Vive el mar', 'Vive Benalmádena', 'Live the m
   .plan__flecha { flex: 0 0 52px; height: 52px; border-radius: 50%; background: #fff; color: var(--tinta); display: flex; align-items: center; justify-content: center; transition: transform 0.3s; }
   .plan:hover .plan__flecha { transform: rotate(45deg); }
   @media (max-width: 900px) {
-    .acceso { flex: 0 0 auto; height: 48px; padding: 0 18px; font-size: 14px; }
+    .accesos__cont { display: flex; overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * var(--margen)); padding-inline: var(--margen); }
+    .accesos__cont::-webkit-scrollbar { display: none; }
+    .acceso, .acceso:first-child { flex: 0 0 auto; padding: 16px 18px; border-left: 1px solid var(--linea-suave); }
+    .acceso:first-child { border-left: 0; padding-left: 0; }
     .planes { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: auto; gap: 10px; }
     .plan, .plan:nth-child(2) { grid-column: auto; grid-row: auto; min-height: 240px; border-radius: 22px; }
     .plan--grande { grid-column: 1 / -1; min-height: 360px; }
@@ -332,7 +350,6 @@ const cinta = ['Vive el puerto', 'Vive el mar', 'Vive Benalmádena', 'Live the m
     .plan__titulo { font-size: 22px; }
     .plan__t .eb { font-size: 10px; margin-bottom: 6px; }
     .plan__flecha { display: none; }
-    .plan:last-child { grid-column: 1 / -1; min-height: 220px; }
   }
   /* Móvil: servicios en carrusel, cifras compactas, certificados 2 × 2 */
   @media (max-width: 900px) {
