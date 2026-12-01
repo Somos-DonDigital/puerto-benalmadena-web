@@ -18,7 +18,7 @@
   --linea: #d2d2d7;
   --linea-suave: #e5e5ea;
   --oscuro: #1d1d1f;        /* texto y bloques oscuros */
-  --negro: #111111;         /* pie y secciones a sangre */
+  --negro: #000000;         /* negro puro: pie, menú y secciones a sangre (OLED) */
 
   /* Texto */
   --tinta: #1d1d1f;
