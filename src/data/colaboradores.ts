@@ -20,6 +20,7 @@ export const colaboradores = [
  * Todas proceden de Wikimedia Commons con licencias Creative Commons.
  */
 export const creditosFotos = [
+  { imagen: 'img/portada/tarifas-pantalan.jpg', titulo: 'Pantalanes del puerto deportivo', autor: 'LANOEL', licencia: 'CC BY-SA 3.0', fuente: 'https://commons.wikimedia.org/wiki/File:Puerto_deportivo_de_Benalm%C3%A1dena_-_Provincia_de_M%C3%A1laga_-_Andaluc%C3%ADa_-_panoramio.jpg' },
   { imagen: 'img/portada/puerto-marina-hd.jpg', titulo: 'Puerto Marina', autor: 'Tiia Monto', licencia: 'CC BY-SA 3.0', fuente: 'https://commons.wikimedia.org/wiki/File:Benalmadena_-_Puerto_Marina.jpg' },
   { imagen: 'img/portada/atardecer.jpg', titulo: 'Puerto Marina al atardecer', autor: 'Bjørn from Oslo', licencia: 'CC BY-SA 2.0', fuente: 'https://commons.wikimedia.org/' },
   { imagen: 'img/portada/faro.jpg', titulo: 'Faro de la bocana', autor: 'Jason Boldero', licencia: 'CC BY 2.0', fuente: 'https://commons.wikimedia.org/' },
