@@ -22,7 +22,7 @@
  *  - al tocar una tarjeta o una chincheta, la ficha sube como hoja inferior.
  */
 import L from 'leaflet';
-import { fondo, picture } from '../lib/avif';
+import { fondo as fondoAvif, picture } from '../lib/avif';
 import 'leaflet/dist/leaflet.css';
 
 interface LocalPlano {
@@ -56,9 +56,15 @@ function iniciar(raiz: HTMLElement) {
   const mapa = L.map(lienzo, { scrollWheelZoom: false, zoomControl: false, attributionControl: true, dragging: !movil.matches, tap: false } as L.MapOptions);
   mapa.attributionControl.setPrefix(false);
   L.control.zoom({ position: 'bottomright', zoomInTitle: 'Acercar', zoomOutTitle: 'Alejar' }).addTo(mapa);
-  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    maxZoom: 19,
-    attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+  // Teselas de CARTO (CDN rápido, ya en gris claro y con versión retina): sin filtros CSS,
+  // que en móvil ralentizaban el pintado. Datos © OpenStreetMap.
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+    maxZoom: 20,
+    subdomains: 'abcd',
+    detectRetina: false,
+    updateWhenIdle: false,
+    keepBuffer: 4,
+    attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · © <a href="https://carto.com/attributions">CARTO</a>',
   }).addTo(mapa);
   // La rueda siempre desplaza la página. Zoom con Ctrl/⌘ + rueda (como Google Maps)
   // o con los botones +/−; la etiqueta de la esquina se resalta al pasar la rueda.
@@ -120,7 +126,7 @@ function iniciar(raiz: HTMLElement) {
     lista.innerHTML = v.length
       ? v.map((l) => `
         <li><button type="button" class="pl-item" data-slug="${l.slug}" aria-pressed="${sel === l.slug}">
-          <span class="pl-item__foto" style="--img:${fondo(l.foto)}">${picture(l.foto, `<img src="${l.foto}" alt="" loading="lazy">`)}</span>
+          <span class="pl-item__foto" style="--img:${fondoAvif(l.foto)}">${picture(l.foto, `<img src="${l.foto}" alt="" loading="lazy">`)}</span>
           <span class="pl-item__t">
             <span class="pl-item__cat"><span class="punto" style="background:${l.color}"></span>${numero(l.slug)} · ${esc(l.catNombre)}</span>
             <span class="pl-item__nombre">${esc(l.nombre)}</span>
@@ -156,7 +162,7 @@ function iniciar(raiz: HTMLElement) {
     mapa.flyTo([l.lat, l.lng], Math.max(mapa.getZoom(), 18), { duration: 0.8 });
     ficha.innerHTML = `
       <span class="pl-ficha__asa" aria-hidden="true"></span>
-      <div class="pl-ficha__foto" style="--img:${fondo(l.foto)}">
+      <div class="pl-ficha__foto" style="--img:${fondoAvif(l.foto)}">
         ${picture(l.foto, `<img src="${l.foto}" alt="${esc(l.nombre)}">`)}
         <button type="button" class="pl-ficha__cerrar" data-cerrar aria-label="Cerrar ficha">×</button>
       </div>

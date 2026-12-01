@@ -130,7 +130,7 @@ const actual = idiomas.find((i) => i.codigo === idioma)!;
       const disponible = cont.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
       const apilado = matchMedia('(max-width: 700px)').matches;
       // escritorio: ancho = linea·f + emblema (1,84 f) + hueco (0,2 f)
-      const f = apilado ? disponible / linea : disponible / (linea + 1.84 + 0.2);
+      const f = apilado ? (disponible * 0.985) / linea : disponible / (linea + 1.84 + 0.2);
       lockup.style.fontSize = `${Math.floor(f * 100) / 100}px`;
     };
     ajustar();
@@ -198,8 +198,10 @@ const actual = idiomas.find((i) => i.codigo === idioma)!;
   @media (prefers-reduced-motion: reduce) { .pie__emblema [data-a='anillo'] { animation: none; } }
   .pie__lockup:focus-visible { outline: 2px solid #fff; outline-offset: 8px; border-radius: 8px; }
   @media (max-width: 700px) {
-    .pie__lockup { flex-direction: column; align-items: flex-start; gap: 22px; }
-    .pie__emblema { width: min(44vw, 180px); height: auto; }
+    .pie__lema { text-align: center; }
+    .pie__lockup { flex-direction: column; align-items: center; gap: 24px; }
+    .pie__emblema { width: min(40vw, 168px); height: auto; }
+    .pie__gigante { align-items: center; }
   }
   /* Base: instituciones a la izquierda, legal a la derecha, con su propia línea */
   .pie__base { display: flex; align-items: center; justify-content: space-between; gap: 32px; padding-block: 32px 40px; border-top: 1px solid rgba(255, 255, 255, 0.12); }
