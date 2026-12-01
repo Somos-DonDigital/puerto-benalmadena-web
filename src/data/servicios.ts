@@ -27,7 +27,7 @@ export const servicios: Servicio[] = [
       'Encontrar el lugar perfecto para tu barco es más fácil de lo que imaginas. Te ofrecemos una amplia variedad de amarres adaptados a diferentes esloras, tanto si estás de paso y buscas una estancia corta como si quieres convertir nuestro puerto en tu base permanente.',
       'Puedes consultar las plazas disponibles y las condiciones en nuestras oficinas, por teléfono o email, y solicitar tu puesto en la lista de espera con total comodidad. Si lo que buscas es un contrato de base, solo tienes que rellenar el formulario web y nuestro equipo de administración se pondrá en contacto contigo de inmediato.',
     ],
-    imagen: 'img/portada/puerto-noche.jpg',
+    imagen: 'img/locales/escuela-nautica-maritima-benalmadena.jpg',
     cta: { texto: 'Solicitud de puerto base', href: 'solicitud-de-puerto-base/' },
   },
   {
@@ -64,7 +64,7 @@ export const servicios: Servicio[] = [
       'Llegar al puerto, aparcar y empezar a disfrutar es todo uno. Disponemos de tres zonas de aparcamiento exclusivo dentro del recinto (dos exteriores y una subterránea) para que dejes tu coche a un paso de los barcos y de la zona de ocio. Tanto nuestro aparcamiento subterráneo como el de superficie están operativos y vigilados las 24 horas para tu total tranquilidad.',
       'Además, nos sumamos a la movilidad sostenible: ahora cuentas con dos puntos de recarga eléctrica en el parking descubierto de la Zona de Varadero. Así, mientras tú navegas, tu coche recupera energía para estar listo cuando regreses.',
     ],
-    imagen: 'img/portada/noria-palmeras.jpg',
+    imagen: 'img/portada/vista-cenital.jpg',
   },
   {
     id: 'charter',
@@ -75,7 +75,7 @@ export const servicios: Servicio[] = [
       'La Costa del Sol se vive mejor desde el agua. Con nuestro servicio de chárter náutico, te lo ponemos muy fácil para que disfrutes del mar a tu medida. Alquila la embarcación perfecta, con o sin patrón, adaptada al tipo de navegación que buscas y siempre con las máximas garantías de seguridad.',
       '¿Eres profesional del sector? Si gestionas servicios de chárter y quieres operar en una base portuaria de primer nivel, te invitamos a colaborar con nosotros como proveedor autorizado. Solicita tu registro a través de nuestro formulario y consulta la normativa específica del puerto.',
     ],
-    imagen: 'img/locales/enasol-escuela-nautica.jpg',
+    imagen: 'img/locales/carrera-yachting.jpg',
     cta: { texto: 'Regulación chárter', href: 'transparencia/regulacion-charter/' },
   },
   {

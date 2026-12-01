@@ -1,54 +1,101 @@
 ---
-/** Bloque de atención al cliente: tarjeta con foto (petición) + vías de contacto. */
+/**
+ * «¿Qué necesitas?»: cierre de la portada pensado para la acción.
+ * Seis gestiones habituales como tarjetas (reservar, puerto base, chárter,
+ * tarifas, petición, seguimiento) y una barra con teléfono, correo, dirección,
+ * horario de Capitanía y redes. Sin foto, para no repetir imágenes.
+ */
 import Icono from './Icono.astro';
 import { site } from '../data/site';
 import { url } from '../lib/url';
+
+/** `accion` abre un modal (avisos.ts); `href` navega. */
+const gestiones = [
+  { icono: 'ancla', t: 'Reservar un amarre de tránsito', d: 'Estancias cortas para tu barco', accion: 'reservar' },
+  { icono: 'doc', t: 'Solicitar puerto base', d: 'Amarre permanente y lista de espera', href: 'solicitud-de-puerto-base/' },
+  { icono: 'ola', t: 'Alquilar un barco', d: 'Chárter con o sin patrón y escuelas', href: 'directorio/?c=nautica' },
+  { icono: 'euro', t: 'Consultar tarifas', d: 'Amarres y suministros 2026', href: 'tarifas/' },
+  { icono: 'mail', t: 'Abrir una petición', d: 'Consultas, quejas y sugerencias, con acuse', accion: 'peticion' },
+  { icono: 'buscar', t: 'Seguir mi petición', d: 'Con tu número de referencia', accion: 'consultar' },
+] as const;
 ---
-<section class="sec" aria-labelledby="atencion-t">
-  <div class="wrap atencion">
-    <div class="atencion__foto sobre-oscuro" data-r>
-      <img src={url('img/portada/atardecer.jpg')} alt="" loading="lazy" />
-      <div class="atencion__t">
-        <p class="eb eb--blanco">Atención al cliente</p>
-        <h2 id="atencion-t" class="h2">¿En qué podemos <em>ayudarte?</em></h2>
-        <p>Solicitudes, consultas, quejas y sugerencias. Recibirás un acuse con número de referencia y tu petición llegará al departamento que corresponde.</p>
-        <div class="acciones">
-          <button class="btn btn--blanco" type="button" data-accion="peticion">Abrir una petición <Icono n="flecha" t={18} grosor={2} /></button>
-          <button class="btn btn--cristal" type="button" data-accion="consultar">Consultar mi petición</button>
-        </div>
+<section class="sec atencion" aria-labelledby="atencion-t">
+  <div class="wrap">
+    <div class="cabeza" data-r>
+      <div class="cabeza__titulo">
+        <p class="eb">Atención al cliente</p>
+        <h2 id="atencion-t" class="h2">¿Qué <em>necesitas?</em></h2>
+      </div>
+      <div class="cabeza__lateral atencion__tel">
+        <span>Llámanos</span>
+        <a href={site.telefonoHref}>952 577 022</a>
       </div>
     </div>
-    <div class="atencion__vias">
-      <p class="eb atencion__eb">Otras formas de contacto</p>
-      <a class="fila-contacto" href={site.telefonoHref} data-r>
-        <span class="fila-contacto__icono"><Icono n="tel" t={22} /></span>
-        <span class="fila-contacto__texto"><span class="fila-contacto__etq">Llámanos</span><span class="fila-contacto__valor atencion__tel">952 577 022</span></span>
-        <Icono n="diagonal" />
-      </a>
-      <a class="fila-contacto" href={`mailto:${site.email}`} data-r>
-        <span class="fila-contacto__icono"><Icono n="mail" t={22} /></span>
-        <span class="fila-contacto__texto"><span class="fila-contacto__etq">Escríbenos</span><span class="fila-contacto__valor">{site.email}</span></span>
-        <Icono n="diagonal" />
-      </a>
-      <a class="fila-contacto" href={url('contacto/#como-llegar')} data-r>
-        <span class="fila-contacto__icono"><Icono n="pin" t={22} /></span>
-        <span class="fila-contacto__texto"><span class="fila-contacto__etq">Visítanos</span><span class="fila-contacto__valor atencion__dir">Edificio Capitanía · Av. Juan Sebastián Elcano, s/n</span></span>
-        <Icono n="diagonal" />
-      </a>
+
+    <ul class="gestiones">
+      {gestiones.map((g) => (
+        <li data-r>
+          {'accion' in g
+            ? <button type="button" class="gestion" data-accion={g.accion}><span class="gestion__icono"><Icono n={g.icono} t={22} /></span><span class="gestion__t"><b>{g.t}</b><span>{g.d}</span></span><Icono class="gestion__flecha" n="flecha" t={20} /></button>
+            : <a class="gestion" href={url(g.href)}><span class="gestion__icono"><Icono n={g.icono} t={22} /></span><span class="gestion__t"><b>{g.t}</b><span>{g.d}</span></span><Icono class="gestion__flecha" n="flecha" t={20} /></a>}
+        </li>
+      ))}
+    </ul>
+
+    <div class="contacto-barra" data-r>
+      <a href={`mailto:${site.email}`}><Icono n="mail" t={20} /><span><small>Escríbenos</small>{site.email}</span></a>
+      <a href={url('contacto/#como-llegar')}><Icono n="pin" t={20} /><span><small>Visítanos</small>Edificio Capitanía, Av. Juan Sebastián Elcano</span></a>
+      <a href={url('contacto/')}><Icono n="reloj" t={20} /><span><small>Capitanía</small>Desde las 8:00 · horario según temporada</span></a>
+      <div class="contacto-barra__redes" aria-label="Redes sociales">
+        <small>Síguenos</small>
+        <span>{site.redes.slice(0, 3).map((r) => <a href={r.url} target="_blank" rel="noopener">{r.nombre}</a>)}</span>
+      </div>
     </div>
   </div>
 </section>
 
 <style>
-  .atencion { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 16px; align-items: stretch; }
-  .atencion__foto { position: relative; overflow: hidden; border-radius: var(--r-xl); color: #fff; min-height: 540px; display: flex; flex-direction: column; justify-content: flex-end; padding: clamp(28px, 4vw, 56px); }
-  .atencion__foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 80%; }
-  .atencion__foto::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, 0.05) 0%, rgba(0, 0, 0, 0.25) 40%, rgba(0, 0, 0, 0.8) 100%); }
-  .atencion__t { position: relative; z-index: 1; max-width: 560px; }
-  .atencion__t > p:not(.eb) { margin: 20px 0 32px; font-size: 17px; line-height: 1.65; opacity: 0.9; }
-  .atencion__vias { display: flex; flex-direction: column; gap: 12px; justify-content: center; }
-  .atencion__eb { color: var(--tinta-2); margin: 0 0 4px 4px; }
-  .atencion__tel { font-size: 26px; }
-  .atencion__dir { font-size: 16px; }
-  @media (max-width: 900px) { .atencion { grid-template-columns: 1fr; } .atencion__foto { min-height: 480px; } }
+  .atencion__tel { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; flex: 0 0 auto; }
+  .atencion__tel span { font-size: 13px; font-weight: 600; color: var(--tinta-2); }
+  .atencion__tel a { font-family: var(--f-titulo); font-size: clamp(40px, 4vw, 64px); line-height: 1; white-space: nowrap; }
+  .atencion__tel a:hover { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
+
+  .gestiones { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .gestion { width: 100%; height: 100%; display: flex; align-items: center; gap: 18px; text-align: left; background: var(--gris); border: 0; border-radius: var(--r-l); padding: 26px 26px; cursor: pointer; transition: background 0.3s, color 0.3s, transform 0.3s; }
+  .gestion:hover { background: var(--oscuro); color: #fff; transform: translateY(-2px); }
+  .gestion__icono { flex: 0 0 56px; height: 56px; border-radius: 50%; background: #fff; color: var(--tinta); display: flex; align-items: center; justify-content: center; }
+  .gestion__t { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+  .gestion__t b { font-size: 18px; line-height: 1.25; }
+  .gestion__t span { font-size: 14px; color: var(--tinta-2); transition: color 0.3s; }
+  .gestion:hover .gestion__t span { color: var(--tinta-clara); }
+  .gestiones :global(.gestion__flecha) { flex: 0 0 auto; transition: transform 0.3s; }
+  .gestion:hover :global(.gestion__flecha) { transform: translateX(4px); }
+
+  .contacto-barra { margin-top: 12px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--linea-suave); border-radius: var(--r-l); }
+  .contacto-barra > * { display: flex; align-items: center; gap: 14px; padding: 22px 24px; border-left: 1px solid var(--linea-suave); font-weight: 600; font-size: 15px; min-width: 0; }
+  .contacto-barra > :first-child { border-left: 0; }
+  .contacto-barra > a:hover { background: var(--gris); }
+  .contacto-barra > * > span { display: flex; flex-direction: column; gap: 2px; min-width: 0; overflow-wrap: anywhere; }
+  .contacto-barra small { font-size: 12px; font-weight: 600; color: var(--tinta-2); }
+  .contacto-barra :global(svg) { flex: 0 0 auto; color: var(--tinta-2); }
+  .contacto-barra__redes { flex-direction: column; align-items: flex-start !important; justify-content: center; gap: 4px !important; }
+  .contacto-barra__redes span { flex-direction: row !important; gap: 14px !important; }
+  .contacto-barra__redes a { text-decoration: underline; text-underline-offset: 3px; }
+
+  @media (max-width: 1100px) {
+    .gestiones { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .contacto-barra { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .contacto-barra > :nth-child(3) { border-left: 0; }
+    .contacto-barra > :nth-child(n + 3) { border-top: 1px solid var(--linea-suave); }
+  }
+  @media (max-width: 700px) {
+    .atencion__tel { align-items: flex-start; }
+    .gestiones { grid-template-columns: 1fr; gap: 8px; }
+    .gestion { padding: 18px; gap: 14px; border-radius: 20px; }
+    .gestion__icono { flex-basis: 46px; height: 46px; }
+    .gestion__t b { font-size: 16px; }
+    .contacto-barra { grid-template-columns: 1fr; }
+    .contacto-barra > * { border-left: 0 !important; padding: 18px; }
+    .contacto-barra > :nth-child(n + 2) { border-top: 1px solid var(--linea-suave); }
+  }
 </style>
