@@ -8,7 +8,7 @@ import { organigrama } from '../../data/transparencia';
   <section class="sec sec--org" slot="ancho">
     <div class="wrap"><Organigrama /></div>
   </section>
-  <Documentos titulo="Consejo de Administración" docs={organigrama.consejo} />
+  <div id="consejo"><Documentos titulo="Consejo de Administración" docs={organigrama.consejo} /></div>
   <Documentos titulo="Organigrama en PDF" docs={organigrama.equipo} />
 </Transparencia>
 <style>

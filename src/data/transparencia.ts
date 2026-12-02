@@ -18,6 +18,8 @@ export interface Documento {
   url: string;
   /** «PDF · 391 KB» o «Enlace externo». */
   formato: string;
+  /** Fecha exacta (AAAA-MM-DD) cuando el documento la indica. */
+  fecha?: string;
 }
 
 export interface Bloque {
@@ -34,9 +36,10 @@ export interface Bloque {
 export const bloques: Bloque[] = [
   { slug: 'organigrama', titulo: 'Organigrama', descripcion: 'Estructura organizativa y responsables del Puerto de Benalmádena.', actualizado: '2026-06' },
   { slug: 'contratacion', titulo: 'Contratación', descripcion: 'Información sobre procesos de contratación y licitaciones públicas.', actualizado: '2026-12' },
-  { slug: 'convocatorias', titulo: 'Empleo y convocatorias', descripcion: 'Procesos de selección de personal, su estado y documentación, y bolsa de trabajo.', actualizado: '2026-03', ruta: 'empleo/' },
+  { slug: 'convocatorias', titulo: 'Empleo y convocatorias', descripcion: 'Procesos de selección de personal, su estado y documentación, y bolsa de trabajo.', actualizado: '2026-12', ruta: 'empleo/' },
   { slug: 'presupuestos', titulo: 'Presupuestos y auditorías', descripcion: 'Presupuestos anuales e informes de auditoría de cuentas.', actualizado: '2026-01' },
-  { slug: 'documentacion', titulo: 'Documentación', descripcion: 'Estatutos, retribuciones, consejeros y documentación general.', actualizado: '2026-01' },
+  { slug: 'documentacion', titulo: 'Documentación', descripcion: 'Estatutos, censo de actividades y documentación general.', actualizado: '2026-01' },
+  { slug: 'atencion-al-ciudadano', titulo: 'Atención al ciudadano', descripcion: 'Datos de contacto del Puerto Deportivo de Benalmádena para la atención al ciudadano.', actualizado: '2026-12' },
   { slug: 'regulacion-charter', titulo: 'Regulación chárter', descripcion: 'Normativa aplicable a la actividad de chárter náutico.', actualizado: '2026-03' },
   { slug: 'amarres', titulo: 'Lista de espera de amarres', descripcion: 'Acceso a la lista de solicitudes de amarre de puerto base.', actualizado: '2026-06' },
   { slug: 'canal-de-denuncias', titulo: 'Canal de denuncias', descripcion: 'Canal confidencial para comunicar irregularidades o incumplimientos.', externo: 'https://canaldenuncia.datagestion.net/puertodeportivobenalmadena' },
@@ -62,8 +65,7 @@ export const organigrama = {
     },
   ],
   consejo: [
-    { titulo: 'Consejo de Administración · Concejales (página 1)', url: 'https://www.benalmadena.es/contenido_transparencia.php?m=benalmadena-transparencia&s=corporacion&c=3&p=2', formato: 'Enlace externo' },
-    { titulo: 'Consejo de Administración · Concejales (página 2)', url: 'https://www.benalmadena.es/contenido_transparencia.php?m=benalmadena-transparencia&s=corporacion&c=1&p=1', formato: 'Enlace externo' },
+    { titulo: 'Listado de consejeros 2023-2027', url: doc('/wp-content/uploads/2026/01/consejeros-2023-2027.pdf'), formato: 'PDF · 133 KB' },
   ] as Documento[],
   equipo: [{ titulo: 'Organigrama RPT', url: doc('/wp-content/uploads/2026/06/organigrama-260622.pdf'), formato: 'PDF · 391 KB' }] as Documento[],
 };
@@ -77,10 +79,10 @@ export const organigrama = {
 export interface Nodo { id: string; titulo: string; plazas?: number; nombre?: string; nivel: 'gobierno' | 'direccion' | 'area' | 'equipo'; enlaces?: Documento[]; hijos?: Nodo[] }
 export const arbolOrganigrama: Nodo = {
   id: 'consejo', titulo: 'Consejo de Administración', nivel: 'gobierno',
-  nombre: 'Presidente: Juan Antonio Lara Martín', enlaces: organigrama.cargos[0].enlaces,
+  nombre: 'Presidente: Juan Antonio Lara Martín',
   hijos: [{
     id: 'consejero', titulo: 'Consejero Delegado', nivel: 'gobierno',
-    nombre: 'José Luis Bergillos Roldán', enlaces: organigrama.cargos[1].enlaces,
+    nombre: 'José Luis Bergillos Roldán',
     hijos: [
       { id: 'explotacion', titulo: 'Dirección de Explotación', plazas: 1, nivel: 'direccion', hijos: [
         { id: 'mantenimiento', titulo: 'Encargado/a de Mantenimiento', plazas: 1, nivel: 'area', hijos: [
@@ -209,7 +211,104 @@ export const mesDoc = (d: Documento) =>
   d.url.match(/\/uploads\/(\d{4})\/(\d{2})\//)?.slice(1, 3).join('-') ??
   d.url.match(/edicto=(\d{4})(\d{2})\d{2}/)?.slice(1, 3).join('-') ?? null; // BOP: fecha del edicto
 
-export const convocatorias = [
+/**
+ * Procesos de selección. `estado` y `situacion`: los indica el puerto (revisión de
+ * diciembre de 2026); si faltan, el estado se deduce de los documentos. `publicada`:
+ * fecha (AAAA-MM-DD) o, si solo se conoce el mes, AAAA-MM. Documentos de las bolsas
+ * de 2026: puertobenalmadena.es/convocatorias-y-tramites/bolsa-de-empleo.
+ */
+export interface Convocatoria { slug: string; puesto: string; publicada: string; estado?: EstadoConvocatoria; situacion?: string; documentos: Documento[] }
+export const estadoConv = (c: Convocatoria): EstadoConvocatoria => c.estado ?? estadoDe(c.documentos);
+/** Fecha del documento (AAAA-MM-DD) si se conoce, o el mes de subida. */
+export const fechaDoc = (d: Documento) => d.fecha ?? mesDoc(d);
+export const convocatorias: Convocatoria[] = [
+  {
+    slug: 'controlador-financiero',
+    puesto: '1 plaza de Controlador/a Financiero/a',
+    publicada: '2026-09-01',
+    estado: 'abierta' as EstadoConvocatoria,
+    situacion: 'Iniciado. Pendiente de fecha de examen.',
+    documentos: [
+      { titulo: 'Publicación en el BOP', url: 'https://eag3dmvuqj8.exactdn.com/wp-content/uploads/2026/09/Bop.pdf', formato: 'PDF', fecha: '2026-09-01' },
+      { titulo: 'Bases de la convocatoria', url: 'https://eag3dmvuqj8.exactdn.com/wp-content/uploads/2026/09/DOC010926-01092026110819.pdf', formato: 'PDF' },
+      { titulo: 'Anexo de subsanación de las bases', url: 'https://eag3dmvuqj8.exactdn.com/wp-content/uploads/2026/09/Anexo-Subsanacion-Bases-CF.pdf', formato: 'PDF', fecha: '2026-09-13' },
+      { titulo: 'Solicitud del proceso de selección', url: 'https://eag3dmvuqj8.exactdn.com/wp-content/uploads/2026/04/Solicitud-bolsas.pdf', formato: 'PDF' },
+    ] as Documento[],
+  },
+  {
+    slug: 'bolsa-administrativo',
+    puesto: 'Bolsa de Administrativo/a',
+    publicada: '2026-04',
+    estado: 'resolucion' as EstadoConvocatoria,
+    situacion: 'En proceso de resolución.',
+    documentos: [
+      { titulo: 'Publicación en el BOP', url: 'https://eag3dmvuqj8.exactdn.com/wp-content/uploads/2026/04/BOP.pdf', formato: 'PDF' },
+      { titulo: 'Bases de la convocatoria', url: 'https://eag3dmvuqj8.exactdn.com/wp-content/uploads/2026/04/BOLSA-ADMINISTRATIVO.pdf', formato: 'PDF' },
+      { titulo: 'Solicitud del proceso de selección', url: 'https://eag3dmvuqj8.exactdn.com/wp-content/uploads/2026/04/Solicitud-bolsas.pdf', formato: 'PDF' },
+      { titulo: 'Tribunal calificador', url: 'https://eag3dmvuqj8.exactdn.com/wp-content/uploads/2026/06/TRIBUNAL-BOLSA-ADMINISTRATIVO-2026.pdf', formato: 'PDF' },
+      { titulo: 'Listado provisional de admitidos y excluidos', url: 'https://eag3dmvuqj8.exactdn.com/wp-content/uploads/2026/06/LISTADO-PROVISIONAL-ADMIN-CORREC.pdf', formato: 'PDF' },
+      { titulo: 'Listado definitivo de admitidos y excluidos', url: 'https://eag3dmvuqj8.exactdn.com/wp-content/uploads/2026/10/LISTADO-DEFINITIVO-DE-ADMITIDOS-BOLSA-DE-ADMINISTRATIVO.pdf', formato: 'PDF', fecha: '2026-10-23' },
+      { titulo: 'Convocatoria de la 1.ª prueba', url: 'https://eag3dmvuqj8.exactdn.com/wp-content/uploads/2026/10/CONVOCATORIA-1a-PRUEBA-BOLSA-DE-ADMINISTRATIVO.pdf', formato: 'PDF' },
+      { titulo: 'Puntuación provisional de la 1.ª prueba', url: 'https://eag3dmvuqj8.exactdn.com/wp-content/uploads/2026/11/PUNTUACIONES-PROVISIONALES-1a-PRUEBA-BOLSA-ADMINISTRATIVO-06.11.26.pdf', formato: 'PDF', fecha: '2026-11-06' },
+      { titulo: 'Plantilla de respuestas', url: 'https://eag3dmvuqj8.exactdn.com/wp-content/uploads/2026/11/RESPUESTAS-CORRECTAS-EXAMEN-TIPO-TEST-1a-PRUEBA-ADMINISTRATIVO-6.11.26.pdf', formato: 'PDF', fecha: '2026-11-06' },
+      { titulo: 'Examen con respuestas', url: 'https://eag3dmvuqj8.exactdn.com/wp-content/uploads/2026/11/EXAMEN-COMPLETO-CON-RESPUESTAS.pdf', formato: 'PDF' },
+      { titulo: 'Convocatoria de la 2.ª prueba', url: 'https://eag3dmvuqj8.exactdn.com/wp-content/uploads/2026/11/CONVOCATORIA-2a-PRUEBA-LISTADO-DEFINITIVO.pdf', formato: 'PDF' },
+      { titulo: 'Puntuación provisional de la 2.ª prueba', url: 'https://eag3dmvuqj8.exactdn.com/wp-content/uploads/2026/12/PUNTUACIONES-PROVISIONALES-2a-PRUEBA.pdf', formato: 'PDF', fecha: '2026-12-01' },
+    ] as Documento[],
+  },
+  {
+    slug: 'bolsa-oficial-1-mantenimiento',
+    puesto: 'Bolsa de Oficial 1.ª de Mantenimiento',
+    publicada: '2026-04',
+    estado: 'cerrada' as EstadoConvocatoria,
+    situacion: 'Cerrado. Bolsa creada.',
+    documentos: [
+      { titulo: 'Publicación en el BOP', url: 'https://eag3dmvuqj8.exactdn.com/wp-content/uploads/2026/04/BOP.pdf', formato: 'PDF' },
+      { titulo: 'Bases de la convocatoria', url: 'https://eag3dmvuqj8.exactdn.com/wp-content/uploads/2026/04/BOLSA-OFICIAL-1a-MANTENIMIENTO.pdf', formato: 'PDF' },
+      { titulo: 'Solicitud del proceso de selección', url: 'https://eag3dmvuqj8.exactdn.com/wp-content/uploads/2026/04/Solicitud-bolsas.pdf', formato: 'PDF' },
+      { titulo: 'Tribunal calificador', url: 'https://eag3dmvuqj8.exactdn.com/wp-content/uploads/2026/06/TRIBUNAL-BOLSA-MANTENIMIENTO.pdf', formato: 'PDF' },
+      { titulo: 'Listado provisional de admitidos y excluidos', url: 'https://eag3dmvuqj8.exactdn.com/wp-content/uploads/2026/06/LISTADOS-ADMITIDOS-Y-EXCLUIDOS-MANTENIMIENTO.pdf', formato: 'PDF' },
+      { titulo: 'Listado definitivo de admitidos', url: 'https://eag3dmvuqj8.exactdn.com/wp-content/uploads/2026/06/LISTADO-DEFINITIVO-ADMITIDOS-MANT.pdf', formato: 'PDF' },
+      { titulo: 'Convocatoria de la 1.ª prueba (natación)', url: 'https://eag3dmvuqj8.exactdn.com/wp-content/uploads/2026/06/Piscina.pdf', formato: 'PDF' },
+      { titulo: 'Resultados de la 1.ª prueba (natación)', url: 'https://eag3dmvuqj8.exactdn.com/wp-content/uploads/2026/06/MANTENIMIENTO-1a-PRUEBA-NATACION.pdf', formato: 'PDF' },
+      { titulo: 'Resolución de alegaciones de la 1.ª prueba', url: 'https://eag3dmvuqj8.exactdn.com/wp-content/uploads/2026/06/ESTIMACION-ALEGACIONES-1a-PRUEBA-Y-FECHA-DE-REPETICION-mantenimiento_removed.pdf', formato: 'PDF' },
+      { titulo: 'Convocatoria de la 2.ª prueba', url: 'https://eag3dmvuqj8.exactdn.com/wp-content/uploads/2026/07/MANTENIMIENTO-1a-PRUEBA.pdf', formato: 'PDF' },
+      { titulo: 'Resolución de alegaciones', url: 'https://eag3dmvuqj8.exactdn.com/wp-content/uploads/2026/07/ESTIMACION-ALEGACION-1a-PRUEBA-Mario-Fernandez-Marquez-mantenimiento.pdf', formato: 'PDF' },
+      { titulo: 'Puntuación provisional de la 2.ª prueba', url: 'https://eag3dmvuqj8.exactdn.com/wp-content/uploads/2026/07/PUNTUACION-PROVISIONAL-2a-PRUEBA-OFICIAL-1a-MANTENIMIENTO.pdf', formato: 'PDF' },
+      { titulo: 'Puntuación definitiva de la 2.ª prueba y convocatoria de la 3.ª prueba', url: 'https://eag3dmvuqj8.exactdn.com/wp-content/uploads/2026/08/PUNTUACION-DEFINITIVA-2a-PRUEBA-OFICIAL-1a-MANTENIMIENTO-Y-CONVOCATORIA-3a-PRUEBA.pdf', formato: 'PDF', fecha: '2026-08-05' },
+      { titulo: 'Puntuación provisional de la 3.ª prueba', url: 'https://eag3dmvuqj8.exactdn.com/wp-content/uploads/2026/08/PUNTUACION-PROVISIONAL-3a-PRUEBA-OFICIAL-1a-MANTENIMIENTO.pdf', formato: 'PDF', fecha: '2026-08-21' },
+      { titulo: 'Puntuación provisional de la fase de concurso', url: 'https://eag3dmvuqj8.exactdn.com/wp-content/uploads/2026/08/PUNTUACION-PROVISIONAL-FASE-CONCURSO-OFICIAL-1a-MANTENIMIENTO.pdf', formato: 'PDF', fecha: '2026-08-21' },
+      { titulo: 'Puntuación definitiva de la 3.ª prueba', url: 'https://eag3dmvuqj8.exactdn.com/wp-content/uploads/2026/09/PUNTUACION-DEFINITIVA-3a-PRUEBA-OFICIAL-1a-MANTENIMIENTO.pdf', formato: 'PDF', fecha: '2026-09-30' },
+      { titulo: 'Puntuación definitiva de la fase de concurso', url: 'https://eag3dmvuqj8.exactdn.com/wp-content/uploads/2026/09/PUNTUACION-DEFINITIVA-FASE-CONCURSO-OFICIAL-1a-MANTENIMIENTO.pdf', formato: 'PDF', fecha: '2026-09-30' },
+      { titulo: 'Certificado de aprobación de la bolsa', url: 'https://eag3dmvuqj8.exactdn.com/wp-content/uploads/2026/09/CERTIFICADO-APROBACION-BOLSA-DE-MANTENIMIENTO.pdf', formato: 'PDF', fecha: '2026-09-30' },
+    ] as Documento[],
+  },
+  {
+    slug: 'bolsa-oficial-1-marineria',
+    puesto: 'Bolsa de Oficial 1.ª de Marinería',
+    publicada: '2026-04',
+    estado: 'cerrada' as EstadoConvocatoria,
+    situacion: 'Cerrado. Bolsa creada.',
+    documentos: [
+      { titulo: 'Publicación en el BOP', url: 'https://eag3dmvuqj8.exactdn.com/wp-content/uploads/2026/04/BOP.pdf', formato: 'PDF' },
+      { titulo: 'Bases de la convocatoria', url: 'https://eag3dmvuqj8.exactdn.com/wp-content/uploads/2026/04/BOLSA-OFICIAL-1a-MARINERIA.pdf', formato: 'PDF' },
+      { titulo: 'Solicitud del proceso de selección', url: 'https://eag3dmvuqj8.exactdn.com/wp-content/uploads/2026/04/Solicitud-bolsas.pdf', formato: 'PDF' },
+      { titulo: 'Tribunal calificador', url: 'https://eag3dmvuqj8.exactdn.com/wp-content/uploads/2026/06/TRIIBUNAL-BOLSA-MARINERIA.pdf', formato: 'PDF' },
+      { titulo: 'Listado provisional de admitidos y excluidos', url: 'https://eag3dmvuqj8.exactdn.com/wp-content/uploads/2026/06/LISTADOS-ADMITIDOS-Y-EXCLUIDOS-MARINERIA.pdf', formato: 'PDF' },
+      { titulo: 'Listado definitivo de admitidos', url: 'https://eag3dmvuqj8.exactdn.com/wp-content/uploads/2026/06/LISTADO-DEFINITIVO-ADMITIDOS-MARINE.pdf', formato: 'PDF' },
+      { titulo: 'Convocatoria de la 1.ª prueba (natación)', url: 'https://eag3dmvuqj8.exactdn.com/wp-content/uploads/2026/06/Piscina.pdf', formato: 'PDF' },
+      { titulo: 'Resultados de la 1.ª prueba (natación)', url: 'https://eag3dmvuqj8.exactdn.com/wp-content/uploads/2026/06/MARINERIA-1a-PRUEBA-NATACION.pdf', formato: 'PDF' },
+      { titulo: 'Resolución de alegaciones', url: 'https://eag3dmvuqj8.exactdn.com/wp-content/uploads/2026/06/ESTIMACION-ALEGACIONES-1a-PRUEBA-Y-FECHA-DE-REPETICION-Marineria.pdf', formato: 'PDF' },
+      { titulo: 'Convocatoria de la 2.ª prueba', url: 'https://eag3dmvuqj8.exactdn.com/wp-content/uploads/2026/07/MARINERIA-1a-PRUEBA.pdf', formato: 'PDF' },
+      { titulo: 'Puntuación provisional de la 2.ª prueba', url: 'https://eag3dmvuqj8.exactdn.com/wp-content/uploads/2026/07/PUNTUACION-PROVISIONAL-2a-PRUEBA-OFICIAL-1a-MARINERIA.pdf', formato: 'PDF' },
+      { titulo: 'Puntuación definitiva de la 2.ª prueba y convocatoria de la 3.ª prueba', url: 'https://eag3dmvuqj8.exactdn.com/wp-content/uploads/2026/08/PUNTUACION-DEFINITIVA-2a-PRUEBA-OFICIAL-1a-MARINERIA-Y-CONVOCTORIA-3a-PRUEBA.pdf', formato: 'PDF', fecha: '2026-08-05' },
+      { titulo: 'Puntuación provisional de la 3.ª prueba', url: 'https://eag3dmvuqj8.exactdn.com/wp-content/uploads/2026/08/PUNTUACION-PROVISIONAL-3a-PRUEBA-OFICIAL-1a-MARINERIA.pdf', formato: 'PDF', fecha: '2026-08-21' },
+      { titulo: 'Puntuación provisional de la fase de concurso', url: 'https://eag3dmvuqj8.exactdn.com/wp-content/uploads/2026/08/PUNTUACION-PROVISIONAL-FASE-CONCURSO-OFICIAL-1a-MARINERIA.pdf', formato: 'PDF', fecha: '2026-08-21' },
+      { titulo: 'Puntuación definitiva de la 3.ª prueba', url: 'https://eag3dmvuqj8.exactdn.com/wp-content/uploads/2026/09/PUNTUACION-DEFINITIVA-3a-PRUEBA-FASE-OPOSICION-OFICIAL-1a-MARINARIA.pdf', formato: 'PDF', fecha: '2026-09-30' },
+      { titulo: 'Puntuación definitiva de la fase de concurso', url: 'https://eag3dmvuqj8.exactdn.com/wp-content/uploads/2026/09/PUNTUACION-DEFINITIVA-FASE-CONCURSO-OFICIAL-1a-MARINERIA.pdf', formato: 'PDF', fecha: '2026-09-30' },
+      { titulo: 'Certificado de aprobación de la bolsa', url: 'https://eag3dmvuqj8.exactdn.com/wp-content/uploads/2026/09/CERTIFICADO-APROBACION-BOLSA-DE-MARINERIA.pdf', formato: 'PDF', fecha: '2026-09-30' },
+    ] as Documento[],
+  },
   {
     slug: 'jefe-de-logistica',
     puesto: 'Jefe de Logística',
@@ -277,10 +376,15 @@ export const auditorias: Documento[] = [
 
 export const documentacion: Documento[] = [
   { titulo: 'Estatutos del Puerto Deportivo de Benalmádena', url: doc('/wp-content/uploads/2026/01/ESTATUTOS-DEL-PUERTO_compressed.pdf'), formato: 'PDF · 4.136 KB' },
-  { titulo: 'Datos para atención al ciudadano', url: doc('/wp-content/uploads/2026/01/Datos-atencion-al-ciudadano.pdf'), formato: 'PDF · 47 KB' },
-  { titulo: 'Retribuciones de las personas de máxima responsabilidad', url: doc('/wp-content/uploads/2026/01/retribuciones-personal-maxima-responsabilidad-t.pdf'), formato: 'PDF · 605 KB' },
-  { titulo: 'Listado de consejeros 2023-2027', url: doc('/wp-content/uploads/2026/01/consejeros-2023-2027.pdf'), formato: 'PDF · 133 KB' },
   { titulo: 'Censo de actividades', url: doc('/wp-content/uploads/2026/01/CENSO-ACTIVIDADES.pdf'), formato: 'PDF · 320 KB' },
+];
+
+/** Datos para atención al ciudadano (facilitados por el puerto, diciembre de 2026). */
+export const atencionCiudadano = [
+  { etiqueta: 'Información general', correo: 'info@puertobenalmadena.es' },
+  { etiqueta: 'Dirección', correo: 'direccion@puertobenalmadena.es' },
+  { etiqueta: 'Consejero Delegado', correo: 'joseluis.bergillos@benalmadena.es' },
+  { etiqueta: 'Registro', correo: 'registro@puertobenalmadena.es' },
 ];
 
 export const regulacionCharter: Documento[] = [
@@ -300,11 +404,11 @@ export const categorias: Categoria[] = [
   { id: 'institucional', titulo: 'Institucional y organizativa', items: [
     { texto: 'Organigrama y Consejo de Administración', href: 'transparencia/organigrama/' },
     { texto: 'Empleo: procesos de selección y bolsa', href: 'empleo/' },
-    { texto: 'Listado de consejeros 2023-2027', href: 'transparencia/documentacion/' },
-    { texto: 'Datos para atención al ciudadano', href: 'transparencia/documentacion/' },
+    { texto: 'Listado de consejeros 2023-2027', href: 'transparencia/organigrama/#consejo' },
+    { texto: 'Datos para atención al ciudadano', href: 'transparencia/atencion-al-ciudadano/' },
   ] },
   { id: 'normativa', titulo: 'Normativa', items: [
-    { texto: 'Estatutos del Puerto Deportivo de Benalmádena', href: 'transparencia/documentacion/' },
+    { texto: 'Estatutos del Puerto Deportivo de Benalmádena', href: doc('/wp-content/uploads/2026/01/ESTATUTOS-DEL-PUERTO_compressed.pdf'), externo: true },
     { texto: 'Regulación chárter', href: 'transparencia/regulacion-charter/' },
   ] },
   { id: 'economica', titulo: 'Económica y presupuestaria', items: [
@@ -316,11 +420,12 @@ export const categorias: Categoria[] = [
     { texto: 'Perfil del contratante y expedientes', href: 'transparencia/contratacion/' },
   ] },
   { id: 'retribuciones', titulo: 'Retribuciones', items: [
-    { texto: 'Retribuciones de las personas de máxima responsabilidad', href: 'transparencia/documentacion/' },
+
   ] },
   { id: 'otros', titulo: 'Otra información', items: [
     { texto: 'Lista de espera de amarres', href: 'transparencia/amarres/' },
-    { texto: 'Censo de actividades', href: 'transparencia/documentacion/' },
+    { texto: 'Censo de actividades', href: doc('/wp-content/uploads/2026/01/CENSO-ACTIVIDADES.pdf'), externo: true },
+    { texto: 'Documentación', href: 'transparencia/documentacion/' },
   ] },
 ];
 

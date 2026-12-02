@@ -3,22 +3,22 @@
 import Pagina from '../../layouts/Pagina.astro';
 import CtaFinal from '../../components/CtaFinal.astro';
 import Icono from '../../components/Icono.astro';
-import { convocatorias, estadoDe, ESTADOS, mesDoc } from '../../data/transparencia';
-import { fechaLarga, mesAnio, url } from '../../lib/url';
+import { convocatorias, estadoConv, ESTADOS, fechaDoc } from '../../data/transparencia';
+import { url, fechaLarga, mesAnio, fechaTexto, publicadaTexto } from '../../lib/url';
 
 export function getStaticPaths() {
   return convocatorias.map((c) => ({ params: { slug: c.slug }, props: { c } }));
 }
 const { c } = Astro.props as { c: (typeof convocatorias)[number] };
-const estado = estadoDe(c.documentos);
+const estado = estadoConv(c);
 // Orden de publicación (estable: a igual mes, el de la web actual)
-const docs = c.documentos.map((d, i) => ({ d, i, mes: mesDoc(d) ?? '9999' })).sort((a, b) => a.mes.localeCompare(b.mes) || a.i - b.i).map((x) => x.d);
+const docs = c.documentos.map((d, i) => ({ d, i, f: (fechaDoc(d) ?? '9999').slice(0, 7) })).sort((a, b) => a.f.localeCompare(b.f) || a.i - b.i).map((x) => x.d);
 ---
 <Pagina
   titulo={`${c.puesto} · Convocatoria`}
   tituloHtml={c.puesto}
   antetitulo="Convocatoria de empleo"
-  entradilla={`Publicada el ${fechaLarga(new Date(c.publicada))}. Documentos del proceso de selección en orden de publicación.`}
+  entradilla={`${publicadaTexto(c.publicada)}. Documentos del proceso de selección en orden de publicación.`}
   migas={[{ texto: 'Empleo', href: 'empleo/' }, { texto: c.puesto }]}
 >
   <section class="sec">
@@ -26,7 +26,8 @@ const docs = c.documentos.map((d, i) => ({ d, i, mes: mesDoc(d) ?? '9999' })).so
       <div class="ficha__datos" data-r>
         <span class={`estado estado--${estado}`}><span class={`punto punto--${estado}`} aria-hidden="true"></span>{ESTADOS[estado]}</span>
         <dl>
-          <div><dt>Publicada</dt><dd>{fechaLarga(new Date(c.publicada))}</dd></div>
+          <div><dt>Publicada</dt><dd>{fechaTexto(c.publicada)}</dd></div>
+          {c.situacion && <div><dt>Situación</dt><dd>{c.situacion}</dd></div>}
           <div><dt>Documentos</dt><dd>{c.documentos.length}</dd></div>
         </dl>
         <a class="ficha__volver" href={url('empleo/')}><Icono n="flecha" t={16} class="girada" /> Todas las convocatorias</a>
@@ -35,11 +36,11 @@ const docs = c.documentos.map((d, i) => ({ d, i, mes: mesDoc(d) ?? '9999' })).so
         <h2 class="h3 ficha__t">Documentos del proceso</h2>
         <ol class="linea">
           {docs.map((d) => {
-            const mes = mesDoc(d);
+            const mes = fechaDoc(d);
             const externo = d.formato === 'Enlace externo';
             return (
               <li class="linea__item" data-r>
-                <span class="linea__fecha">{mes ? mesAnio(mes) : 'Sin fecha'}</span>
+                <span class="linea__fecha">{mes ? fechaTexto(mes) : 'Sin fecha'}</span>
                 <a class="doc" href={d.url} target="_blank" rel="noopener">
                   <span class="doc__icono"><Icono n={externo ? 'externo' : 'doc'} /></span>
                   <span class="doc__texto">

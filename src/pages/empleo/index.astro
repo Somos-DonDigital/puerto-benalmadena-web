@@ -7,13 +7,13 @@
 import Pagina from '../../layouts/Pagina.astro';
 import CtaFinal from '../../components/CtaFinal.astro';
 import Icono from '../../components/Icono.astro';
-import { convocatorias, estadoDe, ESTADOS, mesDoc, type EstadoConvocatoria } from '../../data/transparencia';
-import { url, fechaLarga, mesAnio } from '../../lib/url';
+import { convocatorias, estadoConv, ESTADOS, fechaDoc, type EstadoConvocatoria } from '../../data/transparencia';
+import { url, fechaLarga, mesAnio, fechaTexto, publicadaTexto } from '../../lib/url';
 
 const lista = convocatorias
   .map((c) => {
-    const meses = c.documentos.map(mesDoc).filter(Boolean) as string[];
-    return { ...c, estado: estadoDe(c.documentos), ultimo: meses.sort().at(-1) ?? null };
+    const fechas = c.documentos.map(fechaDoc).filter(Boolean) as string[];
+    return { ...c, estado: estadoConv(c), ultimo: fechas.sort().at(-1) ?? null };
   })
   .sort((a, b) => b.publicada.localeCompare(a.publicada));
 const cuenta = (e: EstadoConvocatoria) => lista.filter((c) => c.estado === e).length;
@@ -54,9 +54,10 @@ const filtros: { id: 'todas' | EstadoConvocatoria; texto: string; n: number }[] 
             <a class="conv" href={url(`empleo/${c.slug}/`)}>
               <span class={`estado estado--${c.estado}`}><span class={`punto punto--${c.estado}`} aria-hidden="true"></span>{ESTADOS[c.estado]}</span>
               <span class="conv__titulo h3">{c.puesto}</span>
+              {c.situacion && <span class="conv__sit">{c.situacion}</span>}
               <span class="conv__datos">
-                <span><Icono n="calendario" t={16} />Publicada el {fechaLarga(new Date(c.publicada))}</span>
-                {c.ultimo && <span>Último documento: {mesAnio(c.ultimo)}</span>}
+                <span><Icono n="calendario" t={16} />{publicadaTexto(c.publicada)}</span>
+                {c.ultimo && <span>Último documento: {fechaTexto(c.ultimo)}</span>}
                 <span>{c.documentos.length} documentos</span>
               </span>
               <span class="conv__flecha" aria-hidden="true"><Icono n="flecha" /></span>
@@ -101,6 +102,7 @@ const filtros: { id: 'todas' | EstadoConvocatoria; texto: string; n: number }[] 
   .emp__lista li[hidden] { display: none; }
   .conv { position: relative; display: flex; flex-direction: column; gap: 18px; height: 100%; background: var(--gris); border-radius: var(--r-xl); padding: clamp(24px, 2.4vw, 36px); transition: background 0.3s, color 0.3s; }
   .conv:hover { background: var(--oscuro); color: #fff; }
+  .conv__sit { font-size: 14px; color: var(--tinta-2); }
   .estado { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; background: #fff; border-radius: 999px; padding: 7px 14px; font-size: 13px; font-weight: 600; color: var(--tinta); }
   .conv__titulo { padding-right: 48px; }
   .conv__datos { display: flex; flex-direction: column; gap: 6px; margin-top: auto; font-size: 14px; color: var(--tinta-2); }

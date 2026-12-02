@@ -26,6 +26,11 @@ export const mesAnio = (ym: string) => {
   return new Date(y, m - 1, 1).toLocaleDateString('es-ES', { month: 'long', year: 'numeric' });
 };
 
+/** «2026-09-30» → «30 de septiembre de 2026»; «2026-04» → «abril de 2026». */
+export const fechaTexto = (f: string) => (f.length > 7 ? fechaLarga(new Date(f + 'T12:00:00')) : mesAnio(f));
+/** Texto de publicación de una convocatoria, con fecha exacta o solo el mes. */
+export const publicadaTexto = (f: string) => (f.length > 7 ? `Publicada el ${fechaTexto(f)}` : `Publicada en ${fechaTexto(f)}`);
+
 /** Número con separador de miles español: 88145 → «88.145». */
 export const miles = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 

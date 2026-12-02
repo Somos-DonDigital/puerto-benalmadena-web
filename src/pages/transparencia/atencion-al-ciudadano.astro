@@ -1,0 +1,35 @@
+---
+/** Datos de contacto para la atención al ciudadano (sustituye al PDF antiguo, con datos erróneos). */
+import Transparencia from '../../components/Transparencia.astro';
+import Icono from '../../components/Icono.astro';
+import { atencionCiudadano } from '../../data/transparencia';
+import { site } from '../../data/site';
+---
+<Transparencia slug="atencion-al-ciudadano">
+  <div class="aten">
+    <ul class="aten__lista">
+      {atencionCiudadano.map((c) => (
+        <li class="caja aten__item" data-r>
+          <span class="eb">{c.etiqueta}</span>
+          <a class="aten__dato" href={`mailto:${c.correo}`}><Icono n="mail" t={18} />{c.correo}</a>
+        </li>
+      ))}
+      <li class="caja aten__item" data-r>
+        <span class="eb">Teléfono</span>
+        <a class="aten__dato" href={site.telefonoHref}><Icono n="tel" t={18} />952 577 022</a>
+      </li>
+      <li class="caja aten__item" data-r>
+        <span class="eb">Dirección postal</span>
+        <span class="aten__dato"><Icono n="pin" t={18} />Av. Juan Sebastián Elcano, s/n · 29630 Benalmádena (Málaga)</span>
+      </li>
+    </ul>
+  </div>
+</Transparencia>
+<style>
+  .aten__lista { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .aten__item { display: flex; flex-direction: column; gap: 8px; }
+  .aten__dato { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; word-break: break-word; }
+  .aten__dato :global(svg) { flex: none; }
+  a.aten__dato:hover { text-decoration: underline; text-underline-offset: 3px; }
+  @media (max-width: 700px) { .aten__lista { grid-template-columns: 1fr; } }
+</style>
