@@ -106,6 +106,19 @@ export const arbolOrganigrama: Nodo = {
     ],
   }],
 };
+/** Consejo de Administración (relación facilitada por el Puerto, diciembre de 2026). */
+export const consejeros: { nombre: string; cargo?: string }[] = [
+  { nombre: 'D. Juan Antonio Lara Martín', cargo: 'Presidente' },
+  { nombre: 'D. José Luis Bergillos Roldán', cargo: 'Consejero-Delegado' },
+  { nombre: 'Dª María Presentación Aguilera Crespillo' },
+  { nombre: 'D. Agustín Calderón Gutiérrez' },
+  { nombre: 'D. Antoine Miranda de Fazio' },
+  { nombre: 'D. Enrique San Miguel Manzanares' },
+  { nombre: 'D. Manuel Arroyo García' },
+  { nombre: 'D. Juan Francisco Fernández López' },
+  { nombre: 'D. Enrique García Moreno' },
+  { nombre: 'D. Ignacio Ruz Hernández-Pinzón', cargo: 'Secretario no consejero' },
+];
 /** Total de plazas del organigrama (suma de los números del documento). */
 export const totalPlazas = (n: Nodo = arbolOrganigrama): number => (n.plazas ?? 0) + (n.hijos ?? []).reduce((s, h) => s + totalPlazas(h), 0);
 

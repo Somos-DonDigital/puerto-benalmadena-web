@@ -6,7 +6,7 @@
  * nivel al entrar en pantalla. En pantallas estrechas pasa a lista con sangría.
  */
 import Icono from './Icono.astro';
-import { arbolOrganigrama, totalPlazas, type Nodo } from '../data/transparencia';
+import { arbolOrganigrama, totalPlazas, consejeros, type Nodo } from '../data/transparencia';
 const plazas = (n: number) => `${n} ${n === 1 ? 'plaza' : 'plazas'}`;
 const cuenta = (nivel: Nodo['nivel'], n: Nodo = arbolOrganigrama): number =>
   (n.nivel === nivel ? 1 : 0) + (n.hijos ?? []).reduce((s, h) => s + cuenta(nivel, h), 0);
@@ -30,6 +30,7 @@ const cuenta = (nivel: Nodo['nivel'], n: Nodo = arbolOrganigrama): number =>
               <span class="org__titulo">{n.titulo}</span>
               {n.nombre && <span class="org__nombre">{n.nombre}</span>}
               {n.plazas !== undefined && <span class="org__plazas">{plazas(n.plazas)}</span>}
+              {n.id === 'consejo' && <button type="button" class="org__cta" data-org-consejeros>Ver consejeros<Icono n="flecha" t={12} /></button>}
               {n.enlaces && (
                 <span class="org__enlaces">
                   {n.enlaces.map((e) => <a href={e.url} target="_blank" rel="noopener">{e.titulo === 'Información de transparencia' ? 'Transparencia' : e.titulo}<Icono n="externo" t={11} /></a>)}
@@ -42,6 +43,11 @@ const cuenta = (nivel: Nodo['nivel'], n: Nodo = arbolOrganigrama): number =>
       })(arbolOrganigrama, 0)}
     </ul>
   </div>
+  <template data-org-lista>
+    <ol class="org__consejeros">
+      {consejeros.map((c) => <li><span class="org__consejero">{c.nombre}</span>{c.cargo && <span class="org__cargo">{c.cargo}</span>}</li>)}
+    </ol>
+  </template>
   <p class="org__fuente">Fuente: «Organigrama estructural de plazas» del Puerto Deportivo de Benalmádena (junio de 2026). La cifra indica el número de plazas de cada puesto.</p>
 </div>
 
@@ -86,6 +92,14 @@ const cuenta = (nivel: Nodo['nivel'], n: Nodo = arbolOrganigrama): number =>
   .org__nodo--area .org__plazas { margin-top: auto; }
   .org__nodo--equipo { background: #f4f4f4; border-color: #f4f4f4; }
 
+  .org__cta { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; padding: 7px 14px; border: 1px solid rgba(255, 255, 255, 0.55); border-radius: 999px; background: transparent; color: #fff; font-size: 12.5px; font-weight: 600; cursor: pointer; transition: background 0.2s, color 0.2s; }
+  .org__cta:hover, .org__cta:focus-visible { background: #fff; color: var(--tinta); outline: none; }
+  :global(.org__consejeros) { list-style: none; margin: 0; padding: 0; text-align: left; border-top: 1px solid var(--linea-suave); }
+  :global(.org__consejeros li) { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 11px 0; border-bottom: 1px solid var(--linea-suave); }
+  :global(.org__consejero) { color: var(--tinta); font-weight: 600; font-size: 15px; line-height: 1.35; }
+  :global(.org__cargo) { flex: none; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--tinta-2); text-align: right; }
+  @media (max-width: 520px) { :global(.org__consejeros li) { flex-direction: column; gap: 2px; } :global(.org__cargo) { text-align: left; } }
+
   .org__fuente { margin-top: 28px; padding-top: 14px; border-top: 1px solid var(--linea-suave); font-size: 13px; color: var(--tinta-2); }
 
   /* Pantallas estrechas: lista con sangría y líneas por CSS */
@@ -111,9 +125,14 @@ const cuenta = (nivel: Nodo['nivel'], n: Nodo = arbolOrganigrama): number =>
 <script>
   import { gsap } from 'gsap';
   import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  import { swal } from '../scripts/avisos';
   gsap.registerPlugin(ScrollTrigger);
 
   const org = document.querySelector<HTMLElement>('[data-org]');
+  org?.querySelector('[data-org-consejeros]')?.addEventListener('click', () => {
+    const lista = org.querySelector<HTMLTemplateElement>('[data-org-lista]')!.innerHTML;
+    swal.fire({ title: 'Consejo de Administración', html: lista, width: 620, showConfirmButton: false });
+  });
   if (org) {
     const lienzo = org.querySelector<HTMLElement>('[data-org-lienzo]')!;
     const svg = org.querySelector<SVGSVGElement>('[data-org-lineas]')!;
