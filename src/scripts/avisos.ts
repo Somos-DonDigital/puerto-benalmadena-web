@@ -86,19 +86,20 @@ export async function abrirPeticion(tipo?: string) {
   const r = await swal.fire({
     title: L.abrir,
     html: `
-      <form id="f-pet" class="form" style="text-align:left;margin-top:8px" novalidate>
-        <div class="campo"><label for="p-tipo">${L.tipo} <span class="req">*</span></label><select id="p-tipo" required><option value="">${L.selecciona}</option>${opciones}</select></div>
-        <div class="campo"><label for="p-nombre">${L.nombre} <span class="req">*</span></label><input id="p-nombre" autocomplete="name" required></div>
-        <div class="campo"><label for="p-email">${L.email} <span class="req">*</span></label><input id="p-email" type="email" autocomplete="email" required></div>
-        <div class="campo"><label for="p-msg">${L.msg} <span class="req">*</span></label><textarea id="p-msg" required></textarea></div>
-        <div class="campo"><label for="p-adj">${L.adj}</label><input id="p-adj" type="file" multiple accept=".pdf,.jpg,.jpeg,.png"><span class="campo__ayuda">${L.adjAyuda}</span></div>
-        <label class="check"><input id="p-priv" type="checkbox" required><span>${L.acepto(BASE)}</span></label>
+      <form id="f-pet" class="form form-pet" novalidate>
+        <div class="campo form-pet__tipo"><label for="p-tipo">${L.tipo} <span class="req">*</span></label><select id="p-tipo" required><option value="">${L.selecciona}</option>${opciones}</select></div>
+        <div class="campo form-pet__nombre"><label for="p-nombre">${L.nombre} <span class="req">*</span></label><input id="p-nombre" autocomplete="name" required></div>
+        <div class="campo form-pet__email"><label for="p-email">${L.email} <span class="req">*</span></label><input id="p-email" type="email" autocomplete="email" required></div>
+        <div class="campo form-pet__msg"><label for="p-msg">${L.msg} <span class="req">*</span></label><textarea id="p-msg" required></textarea></div>
+        <div class="campo form-pet__adj"><label for="p-adj">${L.adj}</label><input id="p-adj" type="file" multiple accept=".pdf,.jpg,.jpeg,.png"><span class="campo__ayuda">${L.adjAyuda}</span></div>
+        <label class="check form-pet__priv"><input id="p-priv" type="checkbox" required><span>${L.acepto(BASE)}</span></label>
         <input class="trampa" id="p-web" tabindex="-1" autocomplete="off" aria-hidden="true">
       </form>`,
     showCancelButton: true,
     confirmButtonText: L.enviar,
     focusConfirm: false,
-    width: 620,
+    width: 'min(1040px, 94vw)',
+    customClass: { popup: 'swal-form' },
     preConfirm: () => {
       const v = (id: string) => (document.getElementById(id) as HTMLInputElement);
       if ((v('p-web').value || '').trim()) return false; // antispam

@@ -320,6 +320,33 @@ a.doc:hover { background: var(--gris); }
 .swal2-styled.swal2-confirm { background: var(--acento) !important; }
 .swal2-styled.swal2-cancel { background: #fff !important; color: var(--tinta) !important; border: 1px solid var(--linea) !important; }
 .swal2-input, .swal2-select, .swal2-textarea { border-radius: var(--r-s) !important; font-size: 15px !important; margin: 6px 0 0 !important; width: 100% !important; max-width: none !important; box-shadow: none !important; }
+.swal2-close:focus, .swal2-close:focus-visible { box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.14) !important; outline: none !important; }
+
+/* Modal «Abrir una petición»: en horizontal para que quepa sin desplazarse */
+.swal-form.swal2-popup { padding: 1.9em 2.2em 1.7em !important; }
+.swal-form .swal2-title { font-size: 1.7em !important; padding: 0 1.4em !important; }
+.swal-form .swal2-html-container { margin: 1.1em 0 0 !important; padding: 0 !important; overflow: visible !important; }
+.swal-form .swal2-actions { margin-top: 1.2em !important; }
+.form-pet { text-align: left; gap: 14px 24px; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: 'tipo msg' 'nombre msg' 'email msg' 'adj priv'; }
+.form-pet__tipo { grid-area: tipo; } .form-pet__nombre { grid-area: nombre; } .form-pet__email { grid-area: email; }
+.form-pet__msg { grid-area: msg; } .form-pet__adj { grid-area: adj; } .form-pet__priv { grid-area: priv; align-self: end; margin-bottom: 26px; }
+.form-pet .campo { gap: 6px; }
+.form-pet .campo input, .form-pet .campo select { min-height: 50px; padding: 11px 16px; }
+.form-pet .campo input[type='file'] { padding: 9px 12px; font-size: 14px; }
+.form-pet .form-pet__msg textarea { flex: 1; min-height: 0; height: 100%; }
+@media (max-width: 760px) {
+  .swal-form.swal2-popup { padding: 1.3em 1.1em 1.1em !important; }
+  .swal-form .swal2-title { font-size: 1.45em !important; }
+  .swal-form .swal2-html-container { margin-top: 0.8em !important; }
+  .swal-form .swal2-actions { margin-top: 0.9em !important; }
+  .swal-form .swal2-styled { padding: 0.85em 1.6em !important; }
+  .form-pet { gap: 11px 12px; grid-template-areas: 'tipo tipo' 'nombre email' 'msg msg' 'adj adj' 'priv priv'; }
+  .form-pet .campo label { font-size: 13px; }
+  .form-pet .campo input, .form-pet .campo select { min-height: 46px; padding: 10px 13px; font-size: 16px; }
+  .form-pet .form-pet__msg textarea { height: auto; min-height: 92px; }
+  .form-pet__priv { margin-bottom: 0; font-size: 13px; }
+  .form-pet .campo__ayuda { font-size: 12px; }
+}
 .swal-ref { display: inline-block; margin-top: 12px; font: 700 22px var(--f-texto); letter-spacing: 0.08em; color: var(--tinta); background: var(--gris); border-radius: 12px; padding: 10px 18px; }
 
 /* 5. UTILIDADES ============================================================ */
