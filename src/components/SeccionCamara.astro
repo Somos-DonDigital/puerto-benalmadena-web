@@ -8,15 +8,15 @@ import { url } from '../lib/url';
     <div data-r>
       <p class="eb">Cámara en directo</p>
       <h2 id="camara-t" class="h2">El puerto, <em>ahora mismo.</em></h2>
-      <p class="lead camara__lead">Imagen en tiempo real desde la torre de control. Encuadre y resolución pensados para no identificar personas ni matrículas.</p>
+      <p class="lead camara__lead">Imagen en tiempo real de las cámaras de Bocana y Marina. Encuadre y resolución pensados para no identificar personas ni matrículas.</p>
       <div class="acciones">
-        <button class="btn btn--oscuro" type="button" data-accion="camara">Ver a pantalla completa</button>
+        <button class="btn btn--oscuro" type="button" data-accion="camara">Ver la cámara en directo</button>
         <a class="lnk" href={url('camara/')}>Aviso de privacidad</a>
       </div>
     </div>
     <button class="camara__visor" type="button" data-accion="camara" aria-label="Abrir la cámara en directo">
       <img src={url('img/portada/dia-reflejos.jpg')} alt="" loading="lazy" />
-      <span class="camara__en-directo"><span></span>EN DIRECTO · TORRE</span>
+      <span class="camara__en-directo"><span></span>EN DIRECTO</span>
       <span class="camara__play"><Icono n="play" t={28} /></span>
     </button>
   </div>

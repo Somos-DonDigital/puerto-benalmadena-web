@@ -8,6 +8,7 @@
  */
 import Swal from 'sweetalert2';
 import { TIPOS_PETICION as TIPOS_ES, TIPOS_EN } from '../data/peticiones';
+import { plantillaCamara, montarCamara } from './camara';
 
 /** Idioma de la página (las páginas /en/ llevan lang="en"). */
 const EN = typeof document !== 'undefined' && document.documentElement.lang === 'en';
@@ -21,7 +22,7 @@ const L = EN ? {
   consultar: 'Check my request', ref: 'Reference number', consultarBtn: 'Check', refMal: 'Enter the reference exactly as it appears in your acknowledgement.',
   tramite: 'In progress', recibidaEl: (f: string) => `Received on ${f}.`, noEncontrada: 'Not found', noHay: (r: string, tel: string) => `There is no request with reference <b>${r}</b> on this device. If you need help, call us on <a href="tel:+34952577022"><b>${tel}</b></a>.`,
   reservaT: 'Visitor berth booking', reservaH: (tel: string) => `Benalmádena Marina will offer a fully digital and accessible visitor berth booking system.<br><br><b>Coming soon.</b> In the meantime, request it by phone on <a href="tel:+34952577022"><b>${tel}</b></a> or open a request.`,
-  camT: 'Tower camera', camH: (b: string) => `<img src="${b}img/portada/panoramica-noria.jpg" alt="Fallback image of the marina basin" style="width:100%;border-radius:18px;margin-bottom:16px">The live signal will be delivered through an intermediate streaming service, over HTTPS, with this fallback image if the camera is unavailable.<p style="margin-top:12px;font-size:13px">The framing and resolution do not allow people or number plates to be identified. <a href="${b}en/live-camera/"><b>More information</b></a></p>`,
+  camT: 'Live cameras', camH: (b: string) => `<img src="${b}img/portada/panoramica-noria.jpg" alt="Fallback image of the marina basin" style="width:100%;border-radius:18px;margin-bottom:16px">The live signal will be delivered through an intermediate streaming service, over HTTPS, with this fallback image if the camera is unavailable.<p style="margin-top:12px;font-size:13px">The framing and resolution do not allow people or number plates to be identified. <a href="${b}en/live-camera/"><b>More information</b></a></p>`,
   compartir: 'Share', copiar: 'Copy link', copiado: 'Link copied', locale: 'en-GB',
 } : {
   ok: 'Entendido', cancel: 'Cancelar', cerrar: 'Cerrar', recibida: 'Petición recibida',
@@ -32,7 +33,7 @@ const L = EN ? {
   consultar: 'Consultar mi petición', ref: 'Número de referencia', consultarBtn: 'Consultar', refMal: 'Escribe la referencia tal y como aparece en tu acuse.',
   tramite: 'En tramitación', recibidaEl: (f: string) => `Recibida el ${f}.`, noEncontrada: 'No la encontramos', noHay: (r: string, tel: string) => `No hay ninguna petición con la referencia <b>${r}</b> en este dispositivo. Si necesitas ayuda, llámanos al <a href="tel:+34952577022"><b>${tel}</b></a>.`,
   reservaT: 'Reserva de amarres de tránsito', reservaH: (tel: string) => `El Puerto de Benalmádena pone a tu disposición un sistema de reservas de amarres de tránsito totalmente digital y accesible.<br><br><b>Próximamente.</b> Mientras tanto, solicítalo por teléfono al <a href="tel:+34952577022"><b>${tel}</b></a> o abre una petición.`,
-  camT: 'Cámara de la torre', camH: (b: string) => `<img src="${b}img/portada/panoramica-noria.jpg" alt="Imagen de respaldo de la dársena" style="width:100%;border-radius:18px;margin-bottom:16px">La señal en directo se servirá a través de un servicio de streaming intermedio, con HTTPS y esta imagen de respaldo si la cámara no está disponible.<p style="margin-top:12px;font-size:13px">El encuadre y la resolución no permiten identificar personas ni matrículas. <a href="${b}camara/"><b>Más información</b></a></p>`,
+  camT: 'Cámaras en directo', camH: (b: string) => `<img src="${b}img/portada/panoramica-noria.jpg" alt="Imagen de respaldo de la dársena" style="width:100%;border-radius:18px;margin-bottom:16px">La señal en directo se servirá a través de un servicio de streaming intermedio, con HTTPS y esta imagen de respaldo si la cámara no está disponible.<p style="margin-top:12px;font-size:13px">El encuadre y la resolución no permiten identificar personas ni matrículas. <a href="${b}camara/"><b>Más información</b></a></p>`,
   compartir: 'Compartir', copiar: 'Copiar enlace', copiado: 'Enlace copiado', locale: 'es-ES',
 };
 /** Textos de interfaz de los modales, para otros scripts (boletín). */
@@ -153,12 +154,21 @@ export async function reservar() {
   if (r.isConfirmed) await abrirPeticion();
 }
 
-/** Cámara de la torre: pendiente del servicio de streaming intermedio (pliego). */
+/** Cámaras en directo del puerto: reproductor HLS propio con selector. */
 export async function camara() {
+  let detener: (() => void) | undefined;
   await swal.fire({
     title: L.camT,
-    html: L.camH(BASE),
-    width: 720,
+    html: plantillaCamara(),
+    width: 900,
+    showConfirmButton: false,
+    showCloseButton: true,
+    customClass: { popup: 'swal-cam' },
+    didOpen: (el) => {
+      const raiz = el.querySelector<HTMLElement>('[data-cam]');
+      if (raiz) detener = montarCamara(raiz);
+    },
+    willClose: () => detener?.(),
   });
 }
 

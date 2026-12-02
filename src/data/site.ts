@@ -50,6 +50,26 @@ export const site = {
     { nombre: 'ISO 14001', logo: 'img/certificados/iso-14001.png' },
     { nombre: 'ISO 45001', logo: 'img/certificados/iso-45001.png' },
   ],
+  /**
+   * Cámaras en directo del puerto. La señal se sirve en HLS (.m3u8) a través
+   * del proveedor meteo365. El visor abre el flujo con nuestro propio
+   * reproductor (sin iframes). El proveedor restringe la reproducción al
+   * dominio del puerto: en otros dominios muestra la imagen de respaldo.
+   */
+  camaras: [
+    {
+      id: 'bocana',
+      nombre: 'Bocana',
+      stream: 'https://webcam.meteo365.es/hls_live/benalmadenabocana.m3u8',
+      portada: 'https://webcam.meteo365.es/livecams/benalmadenabocana/current.webp',
+    },
+    {
+      id: 'marina',
+      nombre: 'Marina',
+      stream: 'https://webcam.meteo365.es/hls_live/benalmadenamarina.m3u8',
+      portada: 'https://webcam.meteo365.es/livecams/benalmadenamarina/current.webp',
+    },
+  ],
 } as const;
 
 /** Menú principal. Las rutas son relativas a la base del sitio (ver `url()`). */
