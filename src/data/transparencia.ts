@@ -10,6 +10,7 @@
  * se toma la fecha de subida más reciente de sus documentos.
  */
 
+import { url } from '../lib/url';
 const ORIGEN = 'https://puertobenalmadena.trabajando.online';
 const doc = (ruta: string) => (ruta.startsWith('http') ? ruta : ORIGEN + ruta);
 
@@ -67,7 +68,7 @@ export const organigrama = {
   consejo: [
     { titulo: 'Listado de consejeros 2023-2027', url: doc('/wp-content/uploads/2026/01/consejeros-2023-2027.pdf'), formato: 'PDF · 133 KB' },
   ] as Documento[],
-  equipo: [{ titulo: 'Organigrama RPT', url: doc('/wp-content/uploads/2026/06/organigrama-260622.pdf'), formato: 'PDF · 391 KB' }] as Documento[],
+  equipo: [{ titulo: 'Relación de Puestos de Trabajo (RPT)', url: url('docs/rpt-puerto-benalmadena.pdf'), formato: 'PDF' }] as Documento[],
 };
 
 /**

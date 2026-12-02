@@ -9,7 +9,23 @@ export const TIPOS_PETICION: Record<string, { texto: string; departamento: strin
   administracion: { texto: 'Administración y facturación', departamento: 'Administración' },
   queja: { texto: 'Quejas y reclamaciones', departamento: 'Dirección' },
   sugerencia: { texto: 'Sugerencias', departamento: 'Dirección' },
+  local: { texto: 'Cambios en la ficha de un local', departamento: 'Actividades Comerciales' },
+  evento: { texto: 'Organización de un evento en el puerto', departamento: 'Actividades Comerciales' },
   otras: { texto: 'Otras consultas', departamento: 'Atención al cliente' },
+};
+
+/**
+ * Correo de destino de cada departamento, para el envío real del formulario.
+ * Las peticiones de locales y de eventos van al Controlador/a de Actividades
+ * Comerciales (petición del puerto, dic. 2026). Pendiente: que el puerto confirme
+ * los correos; mientras falten, la petición se registra pero no se envía.
+ */
+export const DESTINOS: Record<string, string> = {
+  'Actividades Comerciales': '', // Pendiente: correo del Controlador/a de Actividades Comerciales
+  'Marinería': '',
+  'Administración': '',
+  'Dirección': 'direccion@puertobenalmadena.es',
+  'Atención al cliente': 'info@puertobenalmadena.es',
 };
 
 /** Textos de los tipos de petición y departamentos en inglés. */
@@ -19,5 +35,7 @@ export const TIPOS_EN: Record<string, { texto: string; departamento: string }> =
   administracion: { texto: 'Administration and invoicing', departamento: 'Administration' },
   queja: { texto: 'Complaints', departamento: 'Management' },
   sugerencia: { texto: 'Suggestions', departamento: 'Management' },
+  local: { texto: 'Changes to a business listing', departamento: 'Commercial activities' },
+  evento: { texto: 'Organising an event at the marina', departamento: 'Commercial activities' },
   otras: { texto: 'Other enquiries', departamento: 'Customer service' },
 };

@@ -81,8 +81,8 @@ export async function registrarPeticion(datos: { tipo: string; nombre: string })
 }
 
 /** Modal «Abrir una petición» (portada y contacto). */
-export async function abrirPeticion() {
-  const opciones = Object.entries(TIPOS_PETICION).map(([v, t]) => `<option value="${v}">${t.texto}</option>`).join('');
+export async function abrirPeticion(tipo?: string) {
+  const opciones = Object.entries(TIPOS_PETICION).map(([v, t]) => `<option value="${v}"${v === tipo ? ' selected' : ''}>${t.texto}</option>`).join('');
   const r = await swal.fire({
     title: L.abrir,
     html: `
@@ -198,7 +198,7 @@ export function enlazarAcciones() {
     const a = b.dataset.accion;
     if (a === 'reservar') reservar();
     else if (a === 'camara') camara();
-    else if (a === 'peticion') abrirPeticion();
+    else if (a === 'peticion') abrirPeticion(b.dataset.tipo);
     else if (a === 'consultar') consultarPeticion();
     else if (a === 'compartir') compartir(b.dataset.titulo || document.title, b.dataset.url);
   });

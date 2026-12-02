@@ -1,0 +1,57 @@
+---
+/**
+ * Versión imprimible de la RPT (Relación de Puestos de Trabajo). Sale de los mismos
+ * datos que el organigrama de la web (arbolOrganigrama), así el PDF y la web
+ * coinciden siempre. El PDF se genera con: node scripts/rpt-pdf.mjs
+ * Página técnica: no se enlaza ni se indexa.
+ */
+import { arbolOrganigrama, totalPlazas, type Nodo } from '../../data/transparencia';
+const filas: { n: Nodo; d: number; padre?: string }[] = [];
+(function rec(n: Nodo, d: number, padre?: string) { filas.push({ n, d, padre }); (n.hijos ?? []).forEach((h) => rec(h, d + 1, n.titulo)); })(arbolOrganigrama, 0);
+const puestos = filas.filter((f) => f.n.plazas !== undefined);
+const hoy = new Date().toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Madrid' });
+---
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>RPT · Puerto Deportivo de Benalmádena</title>
+<style>
+  @page { size: A4; margin: 18mm 18mm 16mm; }
+  * { box-sizing: border-box; }
+  body { font-family: 'Geologica', system-ui, sans-serif; color: #111; font-size: 10pt; line-height: 1.45; margin: 0; }
+  header { border-bottom: 2px solid #111; padding-bottom: 5mm; margin-bottom: 6mm; display: flex; justify-content: space-between; align-items: flex-end; gap: 10mm; }
+  h1 { font-size: 18pt; margin: 0 0 1mm; letter-spacing: -0.02em; }
+  .sub { color: #555; margin: 0; }
+  .fecha { color: #555; font-size: 9pt; text-align: right; white-space: nowrap; }
+  h2 { font-size: 9pt; text-transform: uppercase; letter-spacing: .08em; color: #555; margin: 7mm 0 2mm; }
+  .gob { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+  .gob div { border: 1px solid #ccc; border-radius: 2mm; padding: 3mm 4mm; }
+  .gob b { display: block; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 2.2mm 2mm; border-bottom: 1px solid #ddd; vertical-align: top; }
+  th { font-size: 8pt; text-transform: uppercase; letter-spacing: .06em; color: #555; border-bottom: 1.5px solid #111; }
+  td.n { text-align: right; width: 18mm; font-variant-numeric: tabular-nums; }
+  tr.direccion td { font-weight: 700; background: #f2f2f2; }
+  tr.equipo td:first-child { padding-left: 8mm; }
+  tfoot td { font-weight: 700; border-top: 1.5px solid #111; border-bottom: 0; }
+  .nota { margin-top: 6mm; font-size: 8.5pt; color: #555; }
+</style></head>
+<body>
+  <header>
+    <div><h1>Relación de Puestos de Trabajo</h1><p class="sub">Organigrama estructural de plazas · Puerto Deportivo de Benalmádena, S.A.M.</p></div>
+    <p class="fecha">Generado el {hoy}</p>
+  </header>
+  <h2>Órganos de gobierno</h2>
+  <div class="gob">
+    {filas.filter((f) => f.n.nivel === 'gobierno').map((f) => <div><b>{f.n.titulo}</b>{f.n.nombre}</div>)}
+  </div>
+  <h2>Puestos de trabajo</h2>
+  <table>
+    <thead><tr><th>Puesto</th><th>Depende de</th><th style="text-align:right">Plazas</th></tr></thead>
+    <tbody>
+      {puestos.map((f) => (
+        <tr class={f.n.nivel}><td>{f.n.titulo}</td><td>{f.padre}</td><td class="n">{f.n.plazas}</td></tr>
+      ))}
+    </tbody>
+    <tfoot><tr><td colspan="2">Total de plazas</td><td class="n">{totalPlazas()}</td></tr></tfoot>
+  </table>
+  <p class="nota">Documento generado a partir de los mismos datos que el organigrama publicado en la web del Puerto Deportivo de Benalmádena (Portal de Transparencia · Organigrama). Fuente: «Organigrama estructural de plazas», junio de 2026.</p>
+</body></html>
