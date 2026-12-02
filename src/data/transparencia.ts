@@ -11,8 +11,8 @@
  */
 
 import { url } from '../lib/url';
-const ORIGEN = 'https://puertobenalmadena.trabajando.online';
-const doc = (ruta: string) => (ruta.startsWith('http') ? ruta : ORIGEN + ruta);
+/** Documentos alojados en la propia web (public/docs/AAAA/MM/), copiados de la web anterior. */
+const doc = (ruta: string) => (ruta.startsWith('http') ? ruta : url('docs' + ruta.replace('/wp-content/uploads', '')));
 
 export interface Documento {
   titulo: string;
@@ -209,7 +209,7 @@ export const estadoDe = (docs: Documento[]): EstadoConvocatoria =>
   : 'abierta';
 /** «2026-02» a partir de la ruta del archivo; null si es un enlace externo. */
 export const mesDoc = (d: Documento) =>
-  d.url.match(/\/uploads\/(\d{4})\/(\d{2})\//)?.slice(1, 3).join('-') ??
+  d.url.match(/\/(?:uploads|docs)\/(\d{4})\/(\d{2})\//)?.slice(1, 3).join('-') ??
   d.url.match(/edicto=(\d{4})(\d{2})\d{2}/)?.slice(1, 3).join('-') ?? null; // BOP: fecha del edicto
 
 /**
@@ -438,4 +438,6 @@ export const inventario = (): { bloque: string; titulo: string; formato: string;
   ...regulacionCharter.map((d) => ({ bloque: 'Regulación chárter', ...d })),
   ...listaEspera.map((d) => ({ bloque: 'Lista de espera de amarres', ...d })),
   ...convocatorias.flatMap((c) => c.documentos.map((d) => ({ bloque: `Empleo · ${c.puesto}`, ...d }))),
-].map(({ bloque, titulo, formato, url }) => ({ bloque, titulo, formato, url }));
+].map(({ bloque, titulo, formato, url: u }) => ({ bloque, titulo, formato, url: absoluta(u) }));
+/** Enlace completo (con dominio) para las descargas en CSV y Excel. */
+const absoluta = (u: string) => (/^https?:/.test(u) ? u : new URL(u, import.meta.env.SITE ?? 'https://somos-dondigital.github.io').href);
