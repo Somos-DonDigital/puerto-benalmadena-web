@@ -293,7 +293,7 @@ export const convocatorias: Convocatoria[] = [
       { titulo: 'Puntuación provisional de la fase de concurso', url: 'https://eag3dmvuqj8.exactdn.com/wp-content/uploads/2026/08/PUNTUACION-PROVISIONAL-FASE-CONCURSO-OFICIAL-1a-MANTENIMIENTO.pdf', formato: 'PDF', fecha: '2026-08-21' },
       { titulo: 'Puntuación definitiva de la 3.ª prueba', url: 'https://eag3dmvuqj8.exactdn.com/wp-content/uploads/2026/09/PUNTUACION-DEFINITIVA-3a-PRUEBA-OFICIAL-1a-MANTENIMIENTO.pdf', formato: 'PDF', fecha: '2026-09-30' },
       { titulo: 'Puntuación definitiva de la fase de concurso', url: 'https://eag3dmvuqj8.exactdn.com/wp-content/uploads/2026/09/PUNTUACION-DEFINITIVA-FASE-CONCURSO-OFICIAL-1a-MANTENIMIENTO.pdf', formato: 'PDF', fecha: '2026-09-30' },
-      { titulo: 'Certificado de aprobación de la bolsa', url: 'https://eag3dmvuqj8.exactdn.com/wp-content/uploads/2026/09/CERTIFICADO-APROBACION-BOLSA-DE-MANTENIMIENTO.pdf', formato: 'PDF', fecha: '2026-09-30' },
+      { titulo: 'Certificado de aprobación de la bolsa', url: url('docs/2026/09/certificado-aprobacion-bolsa-mantenimiento.pdf'), formato: 'PDF', fecha: '2026-09-30' },
     ] as Documento[],
   },
   {
