@@ -68,29 +68,37 @@ const docs = c.documentos.map((d, i) => ({ d, i, f: (fechaDoc(d) ?? '0000').slic
 
 <script>
   const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
-  function filtrarDocs(inp: HTMLInputElement) {
-    const lista = inp.closest('.ficha')?.querySelector('[data-docs-lista]');
-    if (!lista) return;
-    const items = [...lista.querySelectorAll<HTMLElement>('.linea__item')];
+  function iniciarBuscadorDocs() {
+    const inp = document.querySelector<HTMLInputElement>('[data-busca-docs]');
+    const lista = document.querySelector<HTMLElement>('[data-docs-lista]');
+    if (!inp || !lista || inp.dataset.listo) return;
+    inp.dataset.listo = '1';
+    const items = [...lista.querySelectorAll<HTMLElement>('.linea__item')].map((li) => ({
+      li,
+      clave: norm(`${li.querySelector('.doc__titulo')?.textContent ?? ''} ${li.querySelector('.linea__fecha')?.textContent ?? ''}`),
+    }));
     const vacio = lista.querySelector<HTMLElement>('[data-docs-vacio]');
-    const q = norm(inp.value.trim());
-    let n = 0;
-    items.forEach((li) => {
-      const t = norm(`${li.querySelector('.doc__titulo')?.textContent ?? ''} ${li.querySelector('.linea__fecha')?.textContent ?? ''}`);
-      const ok = !q || t.includes(q);
-      li.hidden = !ok;
-      if (ok) n++;
-    });
-    if (vacio) vacio.hidden = n !== 0;
+    let ultimo: string | null = null;
+    const filtrar = () => {
+      const q = norm(inp.value.trim());
+      if (q === ultimo) return;
+      ultimo = q;
+      let n = 0;
+      items.forEach(({ li, clave }) => {
+        const ok = !q || clave.includes(q);
+        li.hidden = !ok;
+        if (ok) n++;
+      });
+      if (vacio) vacio.hidden = n !== 0;
+    };
+    inp.addEventListener('input', filtrar);
+    inp.addEventListener('keyup', filtrar);
+    inp.addEventListener('search', filtrar);
+    // Red de seguridad: comprueba el texto aunque no salte ningún evento.
+    setInterval(filtrar, 150);
   }
-  // Delegación en el documento: funciona con tecleo real y aunque se recargue el DOM.
-  const manejar = (e: Event) => {
-    const inp = (e.target as HTMLElement)?.closest?.('[data-busca-docs]') as HTMLInputElement | null;
-    if (inp) filtrarDocs(inp);
-  };
-  document.addEventListener('input', manejar);
-  document.addEventListener('keyup', manejar);
-  document.addEventListener('search', manejar);
+  iniciarBuscadorDocs();
+  document.addEventListener('astro:page-load', iniciarBuscadorDocs);
 </script>
 
 <style>
