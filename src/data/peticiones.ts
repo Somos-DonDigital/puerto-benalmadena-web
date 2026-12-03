@@ -21,7 +21,7 @@ export const TIPOS_PETICION: Record<string, { texto: string; departamento: strin
  * los correos; mientras falten, la petición se registra pero no se envía.
  */
 export const DESTINOS: Record<string, string> = {
-  'Actividades Comerciales': '', // Pendiente: correo del Controlador/a de Actividades Comerciales
+  'Actividades Comerciales': 'irene.torres@puertobenalmadena.es', // Controladora de Actividades Comerciales (tel. 669 966 133)
   'Marinería': '',
   'Administración': '',
   'Dirección': 'direccion@puertobenalmadena.es',
