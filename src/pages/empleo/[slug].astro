@@ -34,7 +34,13 @@ const docs = c.documentos.map((d, i) => ({ d, i, f: (fechaDoc(d) ?? '9999').slic
       </div>
       <div>
         <h2 class="h3 ficha__t">Documentos del proceso</h2>
-        <ol class="linea">
+        {c.documentos.length > 5 && (
+          <label class="buscador ficha__buscar">
+            <Icono n="buscar" t={18} />
+            <input type="search" placeholder="Busca un documento…" data-busca-docs aria-label="Buscar un documento" autocomplete="off" />
+          </label>
+        )}
+        <ol class="linea" data-docs-lista>
           {docs.map((d) => {
             const mes = fechaDoc(d);
             const externo = d.formato === 'Enlace externo';
@@ -52,12 +58,39 @@ const docs = c.documentos.map((d, i) => ({ d, i, f: (fechaDoc(d) ?? '9999').slic
               </li>
             );
           })}
+          <li class="linea__vacio" data-docs-vacio hidden>No hay documentos que coincidan con la búsqueda.</li>
         </ol>
         <CtaFinal texto="Consultar sobre esta convocatoria" href="contacto/" />
       </div>
     </div>
   </section>
 </Pagina>
+
+<script>
+  const inp = document.querySelector<HTMLInputElement>('[data-busca-docs]');
+  if (inp) {
+    const items = [...document.querySelectorAll<HTMLElement>('[data-docs-lista] .linea__item')];
+    const vacio = document.querySelector<HTMLElement>('[data-docs-vacio]');
+    const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+    const claves = items.map((li) => norm(`${li.querySelector('.doc__titulo')?.textContent ?? ''} ${li.querySelector('.linea__fecha')?.textContent ?? ''}`));
+    const filtrar = () => {
+      const q = norm(inp.value.trim());
+      let n = 0;
+      items.forEach((li, i) => {
+        const ok = !q || claves[i].includes(q);
+        li.hidden = !ok;
+        if (ok) n++;
+      });
+      if (vacio) vacio.hidden = n !== 0;
+    };
+    inp.addEventListener('input', filtrar);
+  }
+</script>
+
+<style>
+  .ficha__buscar { margin: 0 0 20px; max-width: 440px; }
+  .linea__vacio { list-style: none; padding: 18px 2px; color: var(--tinta-2); font-weight: 600; }
+</style>
 
 <style>
   .ficha { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
