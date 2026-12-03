@@ -11,14 +11,14 @@ export function getStaticPaths() {
 }
 const { c } = Astro.props as { c: (typeof convocatorias)[number] };
 const estado = estadoConv(c);
-// Orden de publicación (estable: a igual mes, el de la web actual)
-const docs = c.documentos.map((d, i) => ({ d, i, f: (fechaDoc(d) ?? '9999').slice(0, 7) })).sort((a, b) => a.f.localeCompare(b.f) || a.i - b.i).map((x) => x.d);
+// Del más reciente al más antiguo (a igual mes, el último de la secuencia primero)
+const docs = c.documentos.map((d, i) => ({ d, i, f: (fechaDoc(d) ?? '0000').slice(0, 7) })).sort((a, b) => b.f.localeCompare(a.f) || b.i - a.i).map((x) => x.d);
 ---
 <Pagina
   titulo={`${c.puesto} · Convocatoria`}
   tituloHtml={c.puesto}
   antetitulo="Convocatoria de empleo"
-  entradilla={`${publicadaTexto(c.publicada)}. Documentos del proceso de selección en orden de publicación.`}
+  entradilla={`${publicadaTexto(c.publicada)}. Documentos del proceso de selección, los más recientes primero.`}
   migas={[{ texto: 'Empleo', href: 'empleo/' }, { texto: c.puesto }]}
 >
   <section class="sec">
