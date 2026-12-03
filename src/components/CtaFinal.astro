@@ -8,16 +8,18 @@ import { site } from '../data/site';
 import { url } from '../lib/url';
 import type { Idioma } from '../lib/idiomas';
 import { t } from '../lib/i18n';
-interface Props { texto?: string; href?: string; accion?: string; /** Tipo de petición preseleccionado (data/peticiones). */ tipo?: string; claro?: boolean; variante?: string; idioma?: Idioma }
-const { idioma = 'es', accion, tipo, claro = false, variante } = Astro.props;
+interface Props { texto?: string; href?: string; accion?: string; /** Tipo de petición preseleccionado (data/peticiones). */ tipo?: string; claro?: boolean; variante?: string; /** Teléfono a mostrar en «o llámanos al…»; por defecto, el general del puerto. */ tel?: string; idioma?: Idioma }
+const { idioma = 'es', accion, tipo, claro = false, variante, tel } = Astro.props;
 const tx = t(idioma);
 const texto = Astro.props.texto ?? tx.contactar;
 const href = Astro.props.href ?? (idioma === 'en' ? 'en/contact/' : 'contacto/');
 const clase = variante ?? (claro ? 'btn--blanco' : 'btn--oscuro');
+const telTexto = tel ?? '952 577 022';
+const telHref = tel ? `tel:+34${tel.replace(/\D/g, '')}` : site.telefonoHref;
 ---
 <div class:list={['cta-fin', { 'cta-fin--claro': claro }]}>
   {accion
     ? <button type="button" class:list={['btn', clase]} data-accion={accion} data-tipo={tipo}>{texto} <Icono n="flecha" t={18} grosor={2} /></button>
     : <a class:list={['btn', clase]} href={url(href)}>{texto} <Icono n="flecha" t={18} grosor={2} /></a>}
-  <span>{tx.llamanos} <a class="tel" href={site.telefonoHref}>952 577 022</a></span>
+  <span>{tx.llamanos} <a class="tel" href={telHref}>{telTexto}</a></span>
 </div>
