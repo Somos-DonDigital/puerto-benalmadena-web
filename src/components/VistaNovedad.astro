@@ -46,7 +46,6 @@ const T = en ? {
             {d.lugar && <div><dt>{T.donde}</dt><dd>{d.lugar}</dd></div>}
           </dl>
           <div class="acciones">
-            {d.inscripcion && <a class="btn btn--acento" href={d.inscripcion} target="_blank" rel="noopener">{T.inscribete} <Icono n="diagonal" t={18} /></a>}
             {esEvento && d.inicio && <a class="btn btn--linea" href={url(`eventos-y-noticias/${n.id}.ics`)} download={`${n.id}.ics`}><Icono n="calendario" t={18} />{T.calendario}</a>}
             <button class="btn btn--linea" type="button" data-accion="compartir" data-titulo={d.titulo}><Icono n="compartir" t={18} />{T.compartir}</button>
           </div>
