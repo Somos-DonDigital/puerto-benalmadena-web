@@ -42,7 +42,7 @@ export const bloques: Bloque[] = [
   { slug: 'documentacion', titulo: 'Documentación', descripcion: 'Estatutos, censo de actividades y documentación general.', actualizado: '2026-01' },
   { slug: 'atencion-al-ciudadano', titulo: 'Atención al ciudadano', descripcion: 'Datos de contacto del Puerto Deportivo de Benalmádena para la atención al ciudadano.', actualizado: '2026-12' },
   { slug: 'regulacion-charter', titulo: 'Regulación chárter', descripcion: 'Normativa aplicable a la actividad de chárter náutico.', actualizado: '2026-03' },
-  { slug: 'amarres', titulo: 'Lista de espera de amarres', descripcion: 'Acceso a la lista de solicitudes de amarre de puerto base.', actualizado: '2026-06' },
+  { slug: 'amarres', titulo: 'Listas de espera', descripcion: 'Listas de espera del Puerto Deportivo de Benalmádena.', actualizado: '2026-06' },
   { slug: 'canal-de-denuncias', titulo: 'Canal de denuncias', descripcion: 'Canal confidencial para comunicar irregularidades o incumplimientos.', externo: 'https://canaldenuncia.datagestion.net/puertodeportivobenalmadena' },
 ];
 
@@ -436,7 +436,7 @@ export const categorias: Categoria[] = [
 
   ] },
   { id: 'otros', titulo: 'Otra información', items: [
-    { texto: 'Lista de espera de amarres', href: 'transparencia/amarres/' },
+    { texto: 'Listas de espera', href: 'transparencia/amarres/' },
     { texto: 'Censo de actividades', href: doc('/wp-content/uploads/2026/01/CENSO-ACTIVIDADES.pdf'), externo: true },
     { texto: 'Documentación', href: 'transparencia/documentacion/' },
   ] },
@@ -448,7 +448,7 @@ export const inventario = (): { bloque: string; titulo: string; formato: string;
   ...presupuestos.map((d) => ({ bloque: 'Presupuestos', ...d })),
   ...auditorias.map((d) => ({ bloque: 'Auditorías', ...d })),
   ...regulacionCharter.map((d) => ({ bloque: 'Regulación chárter', ...d })),
-  ...listaEspera.map((d) => ({ bloque: 'Lista de espera de amarres', ...d })),
+  ...listaEspera.map((d) => ({ bloque: 'Listas de espera', ...d })),
   ...convocatorias.flatMap((c) => c.documentos.map((d) => ({ bloque: `Empleo · ${c.puesto}`, ...d }))),
 ].map(({ bloque, titulo, formato, url: u }) => ({ bloque, titulo, formato, url: absoluta(u) }));
 /** Enlace completo (con dominio) para las descargas en CSV y Excel. */

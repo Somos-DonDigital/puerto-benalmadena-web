@@ -81,7 +81,7 @@ export const servicios: Servicio[] = [
   {
     id: 'varadero',
     etiqueta: 'Varadero',
-    titulo: 'Servicios en varadero',
+    titulo: 'Servicios de varadero',
     resumen: 'Varadas, botaduras, limpiezas, patentes, reparaciones e invernaje.',
     texto: ['Varadas, botaduras, limpiezas, patentes, reparaciones, invernaje, etc.'],
     imagen: 'img/locales/varadero-benalmadena.jpg',

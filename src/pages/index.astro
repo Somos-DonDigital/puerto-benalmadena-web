@@ -52,7 +52,7 @@ const cinta = ['Vive el puerto', 'Vive el mar', 'Vive Benalmádena', 'Live the m
     <HeroFondo alt="Vista aérea de Puerto Marina, el Puerto Deportivo de Benalmádena, con sus islas y pantalanes" altVideo="Vista aérea de Puerto Marina, el Puerto Deportivo de Benalmádena, con la sierra al fondo" prioridad />
     <div class="wrap hero__cont">
       <p class="eb eb--blanco" data-a="aparece">Puerto Deportivo · Costa del Sol</p>
-      <h1 class="h1"><span class="ln"><span data-a="linea">Vive el puerto,</span></span><span class="ln"><span data-a="linea"><em>vive el mar.</em></span></span></h1>
+      <h1 class="h1"><span class="ln"><span data-a="linea">El Mediterráneo tiene puerto.</span></span><span class="ln"><span data-a="linea"><em>Es este.</em></span></span></h1>
       <div class="hero__pie">
         <div class="hero__texto" data-a="aparece">
           <p>{site.lema} El sol, el mar y la montaña se encuentran aquí para crear un escenario único.</p>
@@ -65,7 +65,7 @@ const cinta = ['Vive el puerto', 'Vive el mar', 'Vive Benalmádena', 'Live the m
         <div class="hero__widgets solo-escritorio" data-a="aparece">
           <button class="hero__cam" type="button" data-accion="camara">
             <span class="hero__cam-icono"><Icono n="play" t={22} /></span>
-            <span class="hero__cam-t"><span class="hero__directo"><span></span>En directo</span><b>Cámara de la torre</b></span>
+            <span class="hero__cam-t"><span class="hero__directo"><span></span>En directo</span></span>
             <Icono n="flecha" />
           </button>
           <div class="hero__ahora num" data-tiempo-ahora hidden aria-label="Tiempo ahora en el puerto"></div>
@@ -90,7 +90,7 @@ const cinta = ['Vive el puerto', 'Vive el mar', 'Vive Benalmádena', 'Live the m
           <h2 id="vive-t" class="h2">El Puerto Deportivo de Benalmádena <em>te da la bienvenida.</em></h2>
         </div>
         <div class="cabeza__lateral">
-          <p class="lead">El sol, el mar y la montaña se encuentran aquí para crear un escenario único. Todo cobra una nueva perspectiva: la calma del Mediterráneo, el pulso del ocio, el placer de lo inesperado.</p>
+          <p class="lead">Llegar es solo el principio.</p>
           <a class="lnk" href={url('directorio/')}>Ver todos los locales en el plano</a>
         </div>
       </div>
@@ -167,17 +167,6 @@ const cinta = ['Vive el puerto', 'Vive el mar', 'Vive Benalmádena', 'Live the m
           </a>
         ))}
       </div>
-      <div class="reserva caja caja--oscura sobre-oscuro" data-r>
-        <div>
-          <p class="eb">Reserva online de amarres de tránsito</p>
-          <p class="d reserva__t">Un sistema de reservas <em>totalmente digital.</em></p>
-        </div>
-        <div class="acciones">
-          <span class="reserva__pronto">Próximamente</span>
-          <a class="btn btn--blanco" href={url('tarifas/')}>Ver tarifas</a>
-        </div>
-      </div>
-      <CtaFinal texto="Consultar disponibilidad" accion="peticion" />
     </div>
   </section>
 
@@ -217,7 +206,7 @@ const cinta = ['Vive el puerto', 'Vive el mar', 'Vive Benalmádena', 'Live the m
           </li>
         ))}
       </ul>
-      <p class="eb colab__intro" data-r>Colaboramos con las siguientes entidades para la preservación del medio marítimo</p>
+      <p class="eb colab__intro" data-r>Entidades colaboradoras</p>
     </div>
     <!-- Logotipos en marquesina infinita (la lista va duplicada para el bucle) -->
     <div class="colab" data-r>
