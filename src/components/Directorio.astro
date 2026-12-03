@@ -10,14 +10,14 @@ import CtaFinal from './CtaFinal.astro';
 import { locales, type Categoria } from '../data/locales';
 import type { Idioma } from '../lib/idiomas';
 
-interface Props { titulo: string; tituloHtml: string; antetitulo: string; entradilla: string; imagen: string; cat?: Categoria; categorias?: Categoria[]; idioma?: Idioma; ruta?: string }
-const { titulo, tituloHtml, antetitulo, entradilla, imagen, cat, categorias, idioma = 'es', ruta } = Astro.props;
+interface Props { titulo: string; tituloHtml: string; antetitulo: string; entradilla: string; imagen: string; cat?: Categoria; categorias?: Categoria[]; capa?: 'comercios' | 'servicios'; idioma?: Idioma; ruta?: string }
+const { titulo, tituloHtml, antetitulo, entradilla, imagen, cat, categorias, capa, idioma = 'es', ruta } = Astro.props;
 const en = idioma === 'en';
 const lista = categorias ? locales.filter((l) => categorias.includes(l.categoria)) : locales;
 ---
 <Pagina titulo={titulo} tituloHtml={tituloHtml} antetitulo={antetitulo} entradilla={entradilla} imagen={imagen} idioma={idioma} ruta={ruta}>
   <section class="sec" aria-label={en ? 'Marina map' : 'Plano del puerto'}>
-    <div class="wrap"><Plano cat={cat ?? 'todos'} idioma={idioma} /></div>
+    <div class="wrap"><Plano cat={cat ?? "todos"} capa={capa} idioma={idioma} /></div>
   </section>
   <section class="sec sec--gris" aria-labelledby="fichas-t">
     <div class="wrap">

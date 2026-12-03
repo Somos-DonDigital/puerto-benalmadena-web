@@ -10,12 +10,31 @@ import { url, comoLlegar } from '../lib/url';
 import type { Idioma } from '../lib/idiomas';
 import { t } from '../lib/i18n';
 import { categoriasEn, descripcionesEn } from '../data/locales-en';
+import { puntosInteres, gruposServicio } from '../data/puntos-interes';
+import { gruposServicioEn, nombresServicioEn } from '../data/puntos-interes-en';
 
-interface Props { cat?: Categoria | 'todos'; alto?: number; idioma?: Idioma }
-const { cat = 'todos', alto = 720, idioma = 'es' } = Astro.props;
+/** `capa`: capa primaria (visible al cargar); la otra queda tras un botón. */
+interface Props { cat?: Categoria | 'todos'; alto?: number; capa?: 'comercios' | 'servicios'; idioma?: Idioma }
+const { cat = 'todos', alto = 720, capa = 'comercios', idioma = 'es' } = Astro.props;
 const en = idioma === 'en';
 const tx = t(idioma);
 const nombreCat = (c: Categoria) => (en ? categoriasEn[c] : categorias[c].nombre);
+
+// Datos de la capa de servicios (puntos de interés). «Cómo llegar» usa el
+// nombre del sitio cuando lo hay (Google lo geolocaliza), si no las coordenadas.
+const llegarDestino = (d?: string, lat?: number, lng?: number) =>
+  d ? `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(d + ', Benalmádena')}` : comoLlegar(lat!, lng!);
+const servicios = puntosInteres.map((p) => ({
+  id: p.id,
+  nombre: en ? nombresServicioEn[p.id] ?? p.nombre : p.nombre,
+  grupo: p.grupo,
+  grupoNombre: en ? gruposServicioEn[p.grupo] : gruposServicio[p.grupo].nombre,
+  color: gruposServicio[p.grupo].color,
+  icono: p.icono,
+  lat: p.lat,
+  lng: p.lng,
+  llegar: llegarDestino(p.destino, p.lat, p.lng),
+}));
 
 const datos = locales.map((l) => ({
   slug: l.slug,
@@ -35,17 +54,21 @@ const datos = locales.map((l) => ({
 }));
 const cuenta = (c: string) => locales.filter((l) => l.categoria === c).length;
 ---
-<div class="plano" data-plano data-cat={cat} style={`--alto:${alto}px`} data-textos={JSON.stringify(tx)}>
+<div class="plano" data-plano data-cat={cat} data-capa={capa} style={`--alto:${alto}px`} data-textos={JSON.stringify(tx)}>
   <script type="application/json" data-plano-datos set:html={JSON.stringify(datos)} />
+  <script type="application/json" data-plano-servicios set:html={JSON.stringify(servicios)} />
 
   <div class="plano__controles">
-    <div class="chips" role="group" aria-label={tx.filtrarCat}>
-      <button type="button" class="chip" data-plano-chip="todos" aria-pressed={cat === 'todos'}>{tx.todos} <span class="chip__n">{locales.length}</span></button>
-      {Object.entries(categorias).map(([k, c]) => (
-        <button type="button" class="chip" data-plano-chip={k} aria-pressed={cat === k}>
-          <span class="punto" style={`background:${c.color}`}></span>{nombreCat(k as Categoria)} <span class="chip__n">{cuenta(k)}</span>
-        </button>
-      ))}
+    <div class="plano__capas">
+      <button type="button" class="chip chip--capa" data-plano-capa aria-pressed="false"></button>
+      <div class="chips" data-plano-chips role="group" aria-label={tx.filtrarCat}>
+        <button type="button" class="chip" data-plano-chip="todos" aria-pressed={cat === 'todos'}>{tx.todos} <span class="chip__n">{locales.length}</span></button>
+        {Object.entries(categorias).map(([k, c]) => (
+          <button type="button" class="chip" data-plano-chip={k} aria-pressed={cat === k}>
+            <span class="punto" style={`background:${c.color}`}></span>{nombreCat(k as Categoria)} <span class="chip__n">{cuenta(k)}</span>
+          </button>
+        ))}
+      </div>
     </div>
     <label class="buscador plano__buscar">
       <span class="sr">{tx.buscarSr}</span>
@@ -90,6 +113,36 @@ const cuenta = (c: string) => locales.filter((l) => l.categoria === c).length;
   .pin--activo { z-index: 1000 !important; }
   .pin__tip { font: 600 13px var(--f-texto); background: var(--negro); color: #fff; border: 0; border-radius: 10px; padding: 8px 12px; box-shadow: none; }
   .pin__tip::before { border-top-color: var(--negro) !important; }
+
+  /* Marcadores de servicios (capa de puntos de interés) */
+  .pin-serv { background: none; border: 0; }
+  .pin-serv__p { --c: var(--tinta); display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 9px; background: var(--c); color: #fff; border: 2px solid #fff; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28); font: 800 12px/1 var(--f-texto); transition: transform 0.3s var(--ease); }
+  .pin-serv__p svg { width: 15px; height: 15px; }
+  .pin-serv:hover .pin-serv__p { transform: scale(1.18); }
+  .pin-serv--activo .pin-serv__p { transform: scale(1.3); box-shadow: 0 0 0 7px color-mix(in srgb, var(--c) 28%, transparent), 0 6px 16px rgba(0, 0, 0, 0.3); }
+  .pin-serv--activo { z-index: 1000 !important; }
+
+  /* Controles: botón de capa + chips */
+  .plano__capas { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; }
+  .chip--capa { border-color: var(--tinta); font-weight: 700; }
+  .chip--capa[aria-pressed='true'] { background: var(--tinta); color: #fff; }
+  .chip--capa::before { content: ''; width: 9px; height: 9px; border-radius: 3px; background: currentColor; display: inline-block; margin-right: 7px; vertical-align: middle; }
+  [data-plano-chips].es-oculto { display: none; }
+
+  /* Filas de servicio en la lista lateral (sin foto ni ficha) */
+  .srv-item { width: 100%; text-align: left; cursor: pointer; background: #fff; border: 1px solid var(--linea-suave); border-radius: 16px; padding: 12px 14px; display: flex; gap: 13px; align-items: center; transition: border-color 0.25s, transform 0.25s; }
+  .sec--gris .srv-item { border-color: transparent; }
+  .srv-item:hover { border-color: var(--tinta); transform: translateX(2px); }
+  .srv-item[aria-pressed='true'] { border-color: var(--tinta); box-shadow: inset 0 0 0 1px var(--tinta); }
+  .srv-item__ic { flex: 0 0 34px; height: 34px; border-radius: 10px; background: var(--c); color: #fff; display: flex; align-items: center; justify-content: center; font: 800 12px var(--f-texto); }
+  .srv-item__ic svg { width: 17px; height: 17px; }
+  .srv-item__t { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .srv-item__g { font-size: 11.5px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--tinta-2); }
+  .srv-item__n { font-weight: 700; font-size: 15.5px; line-height: 1.25; }
+  .srv-item__ir { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 600; color: var(--tinta); white-space: nowrap; }
+  .srv-item__ir svg { width: 15px; height: 15px; }
+  .plano__grupo-tit { font-size: 12px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--tinta-2); margin: 10px 4px 2px; }
+  .plano__grupo-tit:first-child { margin-top: 0; }
 
   /* Panel lateral: lista y ficha */
   .plano__panel { position: relative; display: flex; flex-direction: column; min-height: 0; min-width: 0; }

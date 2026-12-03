@@ -31,6 +31,23 @@ interface LocalPlano {
   lat: number; lng: number; foto: string; ficha: string; llegar: string;
 }
 
+interface ServicioPlano {
+  id: string; nombre: string; grupo: string; grupoNombre: string; color: string;
+  icono: string; lat: number; lng: number; llegar: string;
+}
+
+/** Glifos de los marcadores de servicio: texto corto o SVG (currentColor). */
+const GLIFOS: Record<string, string> = {
+  P: 'P', T: 'T', B: 'B', S: 'S', cc: 'CC', wc: 'WC', cruz: '+', info: 'i',
+  ancla: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"/><path d="M12 7v13M5 12a7 7 0 0 0 14 0M5 12H3m16 0h2"/></svg>',
+  sobre: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
+  ducha: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.4 6 10a6 6 0 0 1-12 0c0-3.6 6-10 6-10Z"/></svg>',
+  dea: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7-4.6-9.3-9A5.2 5.2 0 0 1 12 6.5 5.2 5.2 0 0 1 21.3 12C19 16.4 12 21 12 21Z"/></svg>',
+  lavanderia: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="13.5" r="3.6"/><path d="M7 6h.01M10 6h.01"/></svg>',
+};
+const glifo = (k: string) => GLIFOS[k] ?? k;
+const flechaSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>';
+
 const esc = (s = '') => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 
@@ -48,9 +65,17 @@ function iniciar(raiz: HTMLElement) {
   const chips = [...raiz.querySelectorAll<HTMLButtonElement>('[data-plano-chip]')];
   const contador = raiz.querySelector<HTMLElement>('[data-plano-contador]');
 
+  const servicios: ServicioPlano[] = JSON.parse(raiz.querySelector('[data-plano-servicios]')?.textContent || '[]');
+  const base = raiz.dataset.capa === 'servicios' ? 'servicios' : 'comercios';
+  const chipsCaja = raiz.querySelector<HTMLElement>('[data-plano-chips]');
+  const btnCapa = raiz.querySelector<HTMLButtonElement>('[data-plano-capa]');
+
   let cat = new URLSearchParams(location.search).get('c') || raiz.dataset.cat || 'todos';
   let q = '';
   let sel: string | null = null;
+  let servSel: string | null = null;
+  let comActivo = base === 'comercios';
+  let servActivo = base === 'servicios';
   const movil = matchMedia('(max-width: 1000px)');
 
   // Mapa: sin rueda de ratón (ni arrastre en móvil) para no secuestrar el scroll de la página
@@ -112,17 +137,55 @@ function iniciar(raiz: HTMLElement) {
   });
   const numero = (slug: string) => datos.findIndex((l) => l.slug === slug) + 1;
 
+  // Marcadores de la capa de servicios
+  const servMarcadores = new Map<string, L.Marker>();
+  servicios.forEach((s) => {
+    const icono = L.divIcon({
+      className: 'pin-serv',
+      html: `<span class="pin-serv__p" style="--c:${s.color}">${glifo(s.icono)}</span>`,
+      iconSize: [28, 28],
+      iconAnchor: [14, 14],
+    });
+    const m = L.marker([s.lat, s.lng], { icon: icono, title: s.nombre, alt: s.nombre, keyboard: true, riseOnHover: true });
+    m.bindTooltip(s.nombre, { direction: 'top', offset: [0, -15], className: 'pin__tip' });
+    m.on('click', () => seleccionarServicio(s.id));
+    servMarcadores.set(s.id, m);
+  });
+
   const visibles = () =>
-    datos.filter((l) => (cat === 'todos' || l.categoria === cat) && (!q || norm(`${l.nombre} ${l.catNombre} ${l.descripcion}`).includes(q)));
+    comActivo
+      ? datos.filter((l) => (cat === 'todos' || l.categoria === cat) && (!q || norm(`${l.nombre} ${l.catNombre} ${l.descripcion}`).includes(q)))
+      : [];
+  const serviciosVisibles = () =>
+    servActivo ? servicios.filter((s) => !q || norm(`${s.nombre} ${s.grupoNombre}`).includes(q)) : [];
+
+  function filaServicio(s: ServicioPlano) {
+    return `<li><div class="srv-item" data-serv="${s.id}" role="button" tabindex="0" aria-pressed="${servSel === s.id}">
+      <span class="srv-item__ic" style="--c:${s.color}">${glifo(s.icono)}</span>
+      <span class="srv-item__t"><span class="srv-item__g">${esc(s.grupoNombre)}</span><span class="srv-item__n">${esc(s.nombre)}</span></span>
+      <a class="srv-item__ir" href="${s.llegar}" target="_blank" rel="noopener" data-parar>${tx.comoLlegar} ${flechaSvg}</a>
+    </div></li>`;
+  }
 
   function pintar(encuadrar = true) {
     const v = visibles();
+    const sv = serviciosVisibles();
     const ids = new Set(v.map((l) => l.slug));
+    const sIds = new Set(sv.map((s) => s.id));
     marcadores.forEach((m, slug) => (ids.has(slug) ? m.addTo(mapa) : m.remove()));
+    servMarcadores.forEach((m, id) => (sIds.has(id) ? m.addTo(mapa) : m.remove()));
     chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.planoChip === cat)));
-    if (contador) contador.textContent = `${v.length} ${v.length === 1 ? tx.resultado : tx.resultados}`;
-    lista.innerHTML = v.length
-      ? v.map((l) => `
+    chipsCaja?.classList.toggle('es-oculto', !comActivo);
+    if (btnCapa) {
+      const otra = base === 'servicios';   // true → el botón controla los comercios
+      const activa = otra ? comActivo : servActivo;
+      const nombre = otra ? tx.capaComercios : tx.capaServicios;
+      btnCapa.textContent = `${activa ? tx.ocultar : tx.ver} ${nombre}`;
+      btnCapa.setAttribute('aria-pressed', String(activa));
+    }
+    const total = v.length + sv.length;
+    if (contador) contador.textContent = `${total} ${total === 1 ? tx.resultado : tx.resultados}`;
+    const htmlCom = v.map((l) => `
         <li><button type="button" class="pl-item" data-slug="${l.slug}" aria-pressed="${sel === l.slug}">
           <span class="pl-item__foto" style="--img:${fondoAvif(l.foto)}">${picture(l.foto, `<img src="${l.foto}" alt="" loading="lazy">`)}</span>
           <span class="pl-item__t">
@@ -130,9 +193,28 @@ function iniciar(raiz: HTMLElement) {
             <span class="pl-item__nombre">${esc(l.nombre)}</span>
             <span class="pl-item__dir">${esc(l.direccion)}</span>
           </span>
-        </button></li>`).join('')
+        </button></li>`).join('');
+    const htmlSrv = sv.map(filaServicio).join('');
+    // Cuando conviven las dos capas, se separan con un título por bloque.
+    const mixto = comActivo && servActivo;
+    lista.innerHTML = total
+      ? (servActivo ? (mixto ? `<li class="plano__grupo-tit">${tx.capaServicios}</li>` : '') + htmlSrv : '') +
+        (comActivo ? (mixto ? `<li class="plano__grupo-tit">${tx.capaComercios}</li>` : '') + htmlCom : '')
       : `<li class="pl-vacio">${tx.sinResultados}</li>`;
-    if (encuadrar && v.length) mapa.fitBounds(L.latLngBounds(v.map((l) => [l.lat, l.lng])), { padding: movil.matches ? [20, 20] : [48, 48], maxZoom: 18 });
+    const pts = [...v.map((l) => [l.lat, l.lng] as [number, number]), ...sv.map((s) => [s.lat, s.lng] as [number, number])];
+    if (encuadrar && pts.length) mapa.fitBounds(L.latLngBounds(pts), { padding: movil.matches ? [20, 20] : [48, 48], maxZoom: 18 });
+  }
+
+  function seleccionarServicio(id: string | null) {
+    servSel = id;
+    seleccionar(null); // cierra la ficha de local si estuviera abierta
+    servMarcadores.forEach((m, s) => m.getElement()?.classList.toggle('pin-serv--activo', s === id));
+    lista.querySelectorAll('.srv-item').forEach((b) => b.setAttribute('aria-pressed', String((b as HTMLElement).dataset.serv === id)));
+    const s = servicios.find((x) => x.id === id);
+    if (s) {
+      mapa.flyTo([s.lat, s.lng], Math.max(mapa.getZoom(), 18), { duration: 0.8 });
+      lista.querySelector(`.srv-item[data-serv="${id}"]`)?.parentElement?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    }
   }
 
   /** Resalta una chincheta y centra el mapa en ella, sin abrir la ficha (carrusel móvil). */
@@ -153,6 +235,7 @@ function iniciar(raiz: HTMLElement) {
 
   function seleccionar(slug: string | null) {
     sel = slug;
+    if (slug) { servSel = null; servMarcadores.forEach((m) => m.getElement()?.classList.remove('pin-serv--activo')); }
     marcadores.forEach((m, s) => m.getElement()?.classList.toggle('pin--activo', s === slug));
     lista.querySelectorAll('.pl-item').forEach((b) => b.setAttribute('aria-pressed', String((b as HTMLElement).dataset.slug === slug)));
     const l = datos.find((x) => x.slug === slug);
@@ -192,10 +275,24 @@ function iniciar(raiz: HTMLElement) {
   }
 
   lista.addEventListener('click', (e) => {
+    if ((e.target as HTMLElement).closest('[data-parar]')) return; // «Cómo llegar»: abre el enlace
     const b = (e.target as HTMLElement).closest<HTMLElement>('.pl-item');
-    if (b) seleccionar(b.dataset.slug!);
+    if (b) { seleccionar(b.dataset.slug!); return; }
+    const s = (e.target as HTMLElement).closest<HTMLElement>('.srv-item');
+    if (s) seleccionarServicio(s.dataset.serv!);
+  });
+  lista.addEventListener('keydown', (e) => {
+    const s = (e.target as HTMLElement).closest<HTMLElement>('.srv-item');
+    if (s && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); seleccionarServicio(s.dataset.serv!); }
   });
   chips.forEach((c) => c.addEventListener('click', () => { cat = c.dataset.planoChip!; seleccionar(null); pintar(); }));
+  btnCapa?.addEventListener('click', () => {
+    if (base === 'servicios') comActivo = !comActivo; else servActivo = !servActivo;
+    seleccionar(null);
+    servSel = null;
+    servMarcadores.forEach((m) => m.getElement()?.classList.remove('pin-serv--activo'));
+    pintar();
+  });
   buscar?.addEventListener('input', () => { q = norm(buscar.value.trim()); pintar(); });
   ficha.addEventListener('keydown', (e) => { if (e.key === 'Escape') seleccionar(null); });
   fondo?.addEventListener('click', () => seleccionar(null));

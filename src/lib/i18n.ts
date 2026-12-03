@@ -55,14 +55,14 @@ export const T = {
     inicio: 'Inicio', llamanos: 'o llámanos al', contactar: 'Contactar', migas: 'Migas de pan',
     verFicha: 'Ver ficha', comoLlegar: 'Cómo llegar', todos: 'Todos', buscar: 'Busca un restaurante, tienda…', buscarSr: 'Buscar un local',
     explorar: 'Toca para explorar el mapa', resultado: 'resultado', resultados: 'resultados', sinResultados: 'No hay locales que coincidan con tu búsqueda.',
-    acercar: 'Acercar', alejar: 'Alejar', zoomMac: '⌘ + rueda para hacer zoom', zoomPc: 'Ctrl + rueda para hacer zoom', planoAria: 'Plano del puerto', filtrarCat: 'Filtrar por categoría',
+    acercar: 'Acercar', alejar: 'Alejar', zoomMac: '⌘ + rueda para hacer zoom', zoomPc: 'Ctrl + rueda para hacer zoom', planoAria: 'Plano del puerto', filtrarCat: 'Filtrar por categoría', capaServicios: 'Servicios del puerto', capaComercios: 'Locales y comercios', ver: 'Ver', ocultar: 'Ocultar',
     cerrar: 'Cerrar',
   },
   en: {
     inicio: 'Home', llamanos: 'or call us on', contactar: 'Contact us', migas: 'Breadcrumb',
     verFicha: 'View details', comoLlegar: 'Directions', todos: 'All', buscar: 'Search for a restaurant, shop…', buscarSr: 'Search for a business',
     explorar: 'Tap to explore the map', resultado: 'result', resultados: 'results', sinResultados: 'No businesses match your search.',
-    acercar: 'Zoom in', alejar: 'Zoom out', zoomMac: '⌘ + scroll to zoom', zoomPc: 'Ctrl + scroll to zoom', planoAria: 'Marina map', filtrarCat: 'Filter by category',
+    acercar: 'Zoom in', alejar: 'Zoom out', zoomMac: '⌘ + scroll to zoom', zoomPc: 'Ctrl + scroll to zoom', planoAria: 'Marina map', filtrarCat: 'Filter by category', capaServicios: 'Port services', capaComercios: 'Shops & dining', ver: 'Show', ocultar: 'Hide',
     cerrar: 'Close',
   },
 } as const;
