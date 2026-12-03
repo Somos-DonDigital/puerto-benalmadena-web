@@ -111,6 +111,18 @@ const cinta = ['Vive el puerto', 'Vive el mar', 'Vive Benalmádena', 'Live the m
     </div>
   </section>
 
+  <!-- CIFRAS -->
+  <section class="cifras sec--gris" aria-label="El puerto en cifras">
+    <div class="wrap rejilla rejilla--3">
+      {site.cifras.map((c) => (
+        <div class="caja" data-r>
+          <span class="d num cifras__n" data-cuenta={c.valor}>{miles(c.valor)}</span>
+          <span class="cifras__e">{c.etiqueta}</span>
+        </div>
+      ))}
+    </div>
+  </section>
+
   <!-- EVENTOS Y NOTICIAS: CARTELES -->
   <section class="sec sec--gris" aria-labelledby="agenda-t">
     <div class="wrap">
@@ -172,18 +184,6 @@ const cinta = ['Vive el puerto', 'Vive el mar', 'Vive Benalmádena', 'Live the m
 
   <SeccionTiempo />
   <SeccionCamara />
-
-  <!-- CIFRAS -->
-  <section class="cifras sec--gris" aria-label="El puerto en cifras">
-    <div class="wrap rejilla rejilla--3">
-      {site.cifras.map((c) => (
-        <div class="caja" data-r>
-          <span class="d num cifras__n" data-cuenta={c.valor}>{miles(c.valor)}</span>
-          <span class="cifras__e">{c.etiqueta}</span>
-        </div>
-      ))}
-    </div>
-  </section>
 
   <!-- COMPROMISO Y COLABORADORES -->
   <section class="sec sec--gris" aria-labelledby="compromiso-t">
