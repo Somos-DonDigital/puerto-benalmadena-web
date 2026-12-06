@@ -75,6 +75,10 @@ export const puntosInteres: PuntoInteres[] = [
   { id: 'parking-varadero', nombre: 'Aparcamiento de Puerto Marina', grupo: 'transporte', icono: 'P', lat: 36.5976654, lng: -4.5097895 }, // REAL
   { id: 'parking-capitania', nombre: 'Aparcamiento Puerto Marina', grupo: 'transporte', icono: 'P', lat: 36.5951543, lng: -4.5134182 }, // REAL
   { id: 'parking-centro', nombre: 'Parking Marina Benalmádena', grupo: 'transporte', icono: 'P', lat: 36.5969963, lng: -4.5118514 }, // REAL
+  { id: 'parking-pantalan-1', nombre: 'Aparcamiento', grupo: 'transporte', icono: 'P', lat: 36.5961, lng: -4.5117 }, // APROX (pantalán, del plano)
+  { id: 'parking-pantalan-2', nombre: 'Aparcamiento', grupo: 'transporte', icono: 'P', lat: 36.5958, lng: -4.5107 }, // APROX (pantalán, del plano)
+  { id: 'parking-espigon-1', nombre: 'Aparcamiento', grupo: 'transporte', icono: 'P', lat: 36.5935, lng: -4.5112 }, // APROX (espigón, del plano)
+  { id: 'parking-espigon-2', nombre: 'Aparcamiento', grupo: 'transporte', icono: 'P', lat: 36.5937, lng: -4.5092 }, // APROX (espigón, del plano)
   { id: 'taxi', nombre: 'Parada de taxi', grupo: 'transporte', icono: 'T', lat: 36.597228, lng: -4.515073 }, // REAL (frente al C. comercial)
   { id: 'taxi-principal', nombre: 'Parada de taxi (principal)', grupo: 'transporte', icono: 'T', lat: 36.598282, lng: -4.513071 }, // REAL
   { id: 'taxi-solimar', nombre: 'Parada de taxi (Solimar)', grupo: 'transporte', icono: 'T', lat: 36.598195, lng: -4.517894 }, // REAL
