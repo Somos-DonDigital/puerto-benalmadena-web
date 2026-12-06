@@ -218,14 +218,37 @@ function iniciar(raiz: HTMLElement) {
 
   function seleccionarServicio(id: string | null) {
     servSel = id;
-    seleccionar(null); // cierra la ficha de local si estuviera abierta
+    // Limpia la selección de comercio sin cerrar la ficha (la vamos a reutilizar)
+    sel = null;
+    marcadores.forEach((m) => m.getElement()?.classList.remove('pin--activo'));
+    lista.querySelectorAll('.pl-item').forEach((b) => b.setAttribute('aria-pressed', 'false'));
     servMarcadores.forEach((m, s) => m.getElement()?.classList.toggle('pin-serv--activo', s === id));
     lista.querySelectorAll('.srv-item').forEach((b) => b.setAttribute('aria-pressed', String((b as HTMLElement).dataset.serv === id)));
     const s = servicios.find((x) => x.id === id);
-    if (s) {
-      mapa.flyTo([s.lat, s.lng], Math.max(mapa.getZoom(), 18), { duration: 0.8 });
-      lista.querySelector(`.srv-item[data-serv="${id}"]`)?.parentElement?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    if (!s) { ficha.hidden = true; raiz.classList.remove('plano--ficha'); cerrarHoja(); return; }
+    mapa.flyTo([s.lat, s.lng], Math.max(mapa.getZoom(), 18), { duration: 0.8 });
+    const cab = s.foto
+      ? `<div class="pl-ficha__foto" style="--img:${fondoAvif(s.foto)}">${picture(s.foto, `<img src="${s.foto}" alt="${esc(s.nombre)}">`)}<button type="button" class="pl-ficha__cerrar" data-cerrar aria-label="${tx.cerrar}">×</button></div>`
+      : `<div class="pl-ficha__foto pl-ficha__foto--icono" style="background:${s.color}">${glifo(s.icono)}<button type="button" class="pl-ficha__cerrar" data-cerrar aria-label="${tx.cerrar}">×</button></div>`;
+    ficha.innerHTML = `
+      <span class="pl-ficha__asa" aria-hidden="true"></span>
+      ${cab}
+      <div class="pl-ficha__cuerpo">
+        <span class="eb" style="color:${s.color}">${esc(s.grupoNombre)}</span>
+        <h3 class="h3">${esc(s.nombre)}</h3>
+        <div class="acciones">
+          <a class="btn btn--linea btn--s" href="${s.llegar}" target="_blank" rel="noopener">${tx.comoLlegar}</a>
+        </div>
+      </div>`;
+    ficha.hidden = false;
+    raiz.classList.add('plano--ficha');
+    ficha.querySelector<HTMLButtonElement>('[data-cerrar]')!.addEventListener('click', () => seleccionarServicio(null));
+    if (movil.matches) {
+      document.documentElement.style.overflow = 'hidden';
+      if (fondo) fondo.hidden = false;
+      ficha.scrollTop = 0;
     }
+    lista.querySelector(`.srv-item[data-serv="${id}"]`)?.parentElement?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
   }
 
   /** Resalta una chincheta y centra el mapa en ella, sin abrir la ficha (carrusel móvil). */
