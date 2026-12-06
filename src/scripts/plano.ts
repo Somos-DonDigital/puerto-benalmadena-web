@@ -42,7 +42,7 @@ const GLIFOS: Record<string, string> = {
   ancla: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"/><path d="M12 7v13M5 12a7 7 0 0 0 14 0M5 12H3m16 0h2"/></svg>',
   sobre: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
   ducha: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.4 6 10a6 6 0 0 1-12 0c0-3.6 6-10 6-10Z"/></svg>',
-  dea: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20.3S3.6 14.8 3.6 8.9A4.3 4.3 0 0 1 12 6a4.3 4.3 0 0 1 8.4 2.9C20.4 14.8 12 20.3 12 20.3Z"/><path d="M12.7 8l-3 4.4h2.2l-1 3.2 3.4-4.6h-2.3z" fill="currentColor" stroke="none"/></svg>',
+  dea: '<svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd"><path d="M12 20.3S3.6 14.8 3.6 8.9A4.3 4.3 0 0 1 12 6a4.3 4.3 0 0 1 8.4 2.9C20.4 14.8 12 20.3 12 20.3Z M12.7 8l-3 4.5h2.1l-.9 3 3.3-4.4h-2.1z"/></svg>',
   lavanderia: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="13.5" r="3.6"/><path d="M7 6h.01M10 6h.01"/></svg>',
   estrella: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17.1 6.1 20.3l1.3-6.5L2.5 9.3l6.6-.8Z"/></svg>',
 };

@@ -1,18 +1,16 @@
 /**
- * Puntos de interés y servicios del puerto (parking, aseos, capitanía, farmacia,
- * y atractivos como Sea Life, las islas, el pueblo marinero…).
+ * Puntos de interés y servicios del puerto, según el PLANO OFICIAL del Puerto
+ * (leyenda numerada 1-16 + iconos de servicio).
  *
  * Capa independiente del directorio de locales (data/locales.ts): se dibuja
  * sobre el mismo plano pero no comparte datos, para no afectar a los comercios.
  *
- * Origen de las coordenadas:
- *  - REALES (facilitadas por el Puerto por WhatsApp, dic. 2026): correos,
- *    atención al ciudadano, farmacia, lavandería, los baños, el varadero y
- *    todos los atractivos (Sea Life, escuela de vela, islas, pueblo marinero,
- *    dársenas).
- *  - APROXIMADAS, pendientes de confirmar por el Puerto: capitanía, duchas,
- *    aparcamientos, taxi, autobús, desfibriladores, centro comercial y súper
- *    (el Puerto aún no ha pasado su ubicación exacta).
+ * Coordenadas:
+ *  - [REAL] GPS facilitado por el Puerto (Ángel, WhatsApp dic. 2026).
+ *  - [APROX] posición estimada a partir del plano oficial, pendiente de que el
+ *    Puerto nos pase el GPS exacto (puntos 2, 3, 15, 2.º desfibrilador, 2.ª
+ *    farmacia, aparcamientos, taxi, bus, súper, centro comercial y baños
+ *    públicos). Marcadas abajo con APROX.
  */
 
 /** Grupo de servicio: decide color e icono, siguiendo la leyenda del plano. */
@@ -36,44 +34,54 @@ export const gruposServicio: Record<GrupoServicio, { nombre: string; color: stri
   salud: { nombre: 'Salud', color: '#2E8B57' },
   comercio: { nombre: 'Comercios y súper', color: '#C0392B' },
   aseo: { nombre: 'Aseos y servicios', color: '#2A6CC2' },
-  atractivo: { nombre: 'Qué ver en el puerto', color: '#7A4DA6' },
+  atractivo: { nombre: 'Puntos de interés', color: '#7A4DA6' },
 };
 
 export const puntosInteres: PuntoInteres[] = [
-  // Información y oficinas (coordenadas reales)
-  { id: 'capitania', nombre: 'Capitanía y gasolinera', grupo: 'info', icono: 'ancla', lat: 36.594106, lng: -4.512331 },
-  { id: 'correos', nombre: 'Correos', grupo: 'info', icono: 'sobre', lat: 36.598696, lng: -4.517865 },
-  { id: 'atencion-ciudadano', nombre: 'Oficina de Atención al Ciudadano', grupo: 'info', icono: 'info', lat: 36.5995, lng: -4.51712 },
+  // Información y oficinas
+  { id: 'capitania', nombre: 'Capitanía (oficinas) y gasolinera', grupo: 'info', icono: 'ancla', lat: 36.594106, lng: -4.512331 }, // 1 REAL
+  { id: 'correos', nombre: 'Correos', grupo: 'info', icono: 'sobre', lat: 36.598696, lng: -4.517865 }, // 5 REAL
+  { id: 'atencion-ciudadano', nombre: 'Oficina de Atención al Ciudadano', grupo: 'info', icono: 'info', lat: 36.5995, lng: -4.51712 }, // 7 REAL
+
+  // Puntos de interés (leyenda numerada)
+  { id: 'centro-nautico', nombre: 'Centro Náutico', grupo: 'atractivo', icono: 'estrella', lat: 36.5951, lng: -4.51476 }, // 2 APROX
+  { id: 'escuela-buceo', nombre: 'Escuela Profesional de Buceo', grupo: 'atractivo', icono: 'estrella', lat: 36.59476, lng: -4.51452 }, // 3 APROX
+  { id: 'sea-life', nombre: 'Sea Life (Parque Submarino)', grupo: 'atractivo', icono: 'estrella', lat: 36.596551, lng: -4.515147, destino: 'Sea Life Benalmádena' }, // 4 REAL
+  { id: 'escuela-vela', nombre: 'Escuela Municipal de Vela', grupo: 'atractivo', icono: 'estrella', lat: 36.594512, lng: -4.514576 }, // 6 REAL
+  { id: 'varadero', nombre: 'Varadero de Benalmádena', grupo: 'atractivo', icono: 'estrella', lat: 36.59706, lng: -4.508903 }, // 8 REAL
+  { id: 'islas-levante', nombre: 'Islas de levante', grupo: 'atractivo', icono: 'estrella', lat: 36.597558, lng: -4.512871 }, // 10 REAL
+  { id: 'islas-poniente', nombre: 'Islas de poniente', grupo: 'atractivo', icono: 'estrella', lat: 36.596034, lng: -4.514479 }, // 11 REAL
+  { id: 'pueblo-marinero', nombre: 'Pueblo marinero', grupo: 'atractivo', icono: 'estrella', lat: 36.597831, lng: -4.510578 }, // 12 REAL
+  { id: 'darsena-levante', nombre: 'Dársena de levante', grupo: 'atractivo', icono: 'estrella', lat: 36.597731, lng: -4.512412 }, // 13 REAL
+  { id: 'darsena-poniente', nombre: 'Dársena de poniente', grupo: 'atractivo', icono: 'estrella', lat: 36.595992, lng: -4.514796 }, // 14 REAL
+  { id: 'noria', nombre: 'Noria', grupo: 'atractivo', icono: 'estrella', lat: 36.59872, lng: -4.5156 }, // 15 APROX
+
   // Aseos y servicios
-  { id: 'duchas-levante', nombre: 'Duchas y aseos de usuarios', grupo: 'aseo', icono: 'ducha', lat: 36.5985, lng: -4.5123 },
-  { id: 'duchas-centro', nombre: 'Duchas y aseos de usuarios', grupo: 'aseo', icono: 'ducha', lat: 36.5978, lng: -4.5114 },
-  { id: 'banos-varadero', nombre: 'Baños (varadero)', grupo: 'aseo', icono: 'wc', lat: 36.597856, lng: -4.510013 },
-  { id: 'banos-kaleidos', nombre: 'Baños de pago (Kaleidos)', grupo: 'aseo', icono: 'wc', lat: 36.597238, lng: -4.511693 },
-  { id: 'banos-poniente', nombre: 'Baños', grupo: 'aseo', icono: 'wc', lat: 36.594998, lng: -4.514081 },
-  { id: 'lavanderia', nombre: 'Lavandería', grupo: 'aseo', icono: 'lavanderia', lat: 36.596727, lng: -4.512167 },
-  // Aparcamiento y transporte (posición aproximada, pendiente del Puerto)
-  { id: 'parking-levante', nombre: 'Aparcamiento', grupo: 'transporte', icono: 'P', lat: 36.5982, lng: -4.5112 },
-  { id: 'parking-darsena', nombre: 'Aparcamiento', grupo: 'transporte', icono: 'P', lat: 36.5979, lng: -4.5123 },
-  { id: 'parking-centro', nombre: 'Aparcamiento', grupo: 'transporte', icono: 'P', lat: 36.5972, lng: -4.5127 },
-  { id: 'parking-poniente', nombre: 'Aparcamiento', grupo: 'transporte', icono: 'P', lat: 36.5964, lng: -4.5136 },
-  { id: 'parking-nautico', nombre: 'Aparcamiento', grupo: 'transporte', icono: 'P', lat: 36.597, lng: -4.5115 },
-  { id: 'taxi', nombre: 'Parada de taxi', grupo: 'transporte', icono: 'T', lat: 36.59735, lng: -4.51095 },
-  { id: 'bus', nombre: 'Parada de autobús', grupo: 'transporte', icono: 'B', lat: 36.5969, lng: -4.5106 },
+  { id: 'duchas-9a', nombre: 'Duchas y aseos de usuarios', grupo: 'aseo', icono: 'ducha', lat: 36.594998, lng: -4.514081 }, // 9 REAL
+  { id: 'duchas-9b', nombre: 'Duchas y aseos de usuarios', grupo: 'aseo', icono: 'ducha', lat: 36.597856, lng: -4.510013 }, // 9 REAL
+  { id: 'banos-kaleidos', nombre: 'Baños de pago (Kaleidos)', grupo: 'aseo', icono: 'wc', lat: 36.597238, lng: -4.511693 }, // REAL
+  { id: 'lavanderia', nombre: 'Lavandería', grupo: 'aseo', icono: 'lavanderia', lat: 36.596727, lng: -4.512167 }, // 16 REAL
+  { id: 'banos-pub-1', nombre: 'Baños públicos', grupo: 'aseo', icono: 'wc', lat: 36.59772, lng: -4.5101 }, // APROX
+  { id: 'banos-pub-2', nombre: 'Baños públicos', grupo: 'aseo', icono: 'wc', lat: 36.59656, lng: -4.51215 }, // APROX
+
   // Salud
-  { id: 'farmacia-1', nombre: 'Farmacia', grupo: 'salud', icono: 'cruz', lat: 36.597794, lng: -4.513755 },
-  { id: 'desfibrilador-capitania', nombre: 'Desfibrilador', grupo: 'salud', icono: 'dea', lat: 36.59411, lng: -4.51219 },
-  { id: 'desfibrilador-1', nombre: 'Desfibrilador', grupo: 'salud', icono: 'dea', lat: 36.59845, lng: -4.51205 },
-  { id: 'desfibrilador-2', nombre: 'Desfibrilador', grupo: 'salud', icono: 'dea', lat: 36.5962, lng: -4.5133 },
-  // Comercios y súper (posición aproximada, pendiente del Puerto)
-  { id: 'centro-comercial', nombre: 'Centro comercial', grupo: 'comercio', icono: 'cc', lat: 36.5968, lng: -4.5112 },
-  { id: 'super-1', nombre: 'Supermercado', grupo: 'comercio', icono: 'S', lat: 36.59665, lng: -4.51075 },
-  { id: 'super-2', nombre: 'Supermercado', grupo: 'comercio', icono: 'S', lat: 36.5964, lng: -4.511 },
-  // Qué ver en el puerto — zonas de orientación (coordenadas reales).
-  // Sea Life, el varadero y la escuela náutica NO van aquí: ya están en el
-  // directorio de locales (capa de comercios) y duplicarlos ensuciaría el plano.
-  { id: 'islas-levante', nombre: 'Islas de levante', grupo: 'atractivo', icono: 'estrella', lat: 36.597558, lng: -4.512871 },
-  { id: 'islas-poniente', nombre: 'Islas de poniente', grupo: 'atractivo', icono: 'estrella', lat: 36.596034, lng: -4.514479 },
-  { id: 'pueblo-marinero', nombre: 'Pueblo marinero', grupo: 'atractivo', icono: 'estrella', lat: 36.597831, lng: -4.510578 },
-  { id: 'darsena-levante', nombre: 'Dársena de levante', grupo: 'atractivo', icono: 'estrella', lat: 36.597731, lng: -4.512412 },
-  { id: 'darsena-poniente', nombre: 'Dársena de poniente', grupo: 'atractivo', icono: 'estrella', lat: 36.595992, lng: -4.514796 },
+  { id: 'farmacia-1', nombre: 'Farmacia', grupo: 'salud', icono: 'cruz', lat: 36.597794, lng: -4.513755 }, // REAL
+  { id: 'farmacia-2', nombre: 'Farmacia', grupo: 'salud', icono: 'cruz', lat: 36.59905, lng: -4.5166 }, // APROX
+  { id: 'desfibrilador-capitania', nombre: 'Desfibrilador', grupo: 'salud', icono: 'dea', lat: 36.59411, lng: -4.51219 }, // junto a 1 (APROX)
+  { id: 'desfibrilador-levante', nombre: 'Desfibrilador', grupo: 'salud', icono: 'dea', lat: 36.59745, lng: -4.50935 }, // junto a 3/9 (APROX)
+
+  // Aparcamiento y transporte (APROX, según plano)
+  { id: 'parking-5', nombre: 'Aparcamiento', grupo: 'transporte', icono: 'P', lat: 36.59875, lng: -4.51735 },
+  { id: 'parking-cc', nombre: 'Aparcamiento', grupo: 'transporte', icono: 'P', lat: 36.5986, lng: -4.5147 },
+  { id: 'parking-2', nombre: 'Aparcamiento', grupo: 'transporte', icono: 'P', lat: 36.5947, lng: -4.5138 },
+  { id: 'parking-centro', nombre: 'Aparcamiento', grupo: 'transporte', icono: 'P', lat: 36.59685, lng: -4.51175 },
+  { id: 'parking-levante', nombre: 'Aparcamiento', grupo: 'transporte', icono: 'P', lat: 36.5985, lng: -4.5101 },
+  { id: 'parking-dique', nombre: 'Aparcamiento', grupo: 'transporte', icono: 'P', lat: 36.5944, lng: -4.5106 },
+  { id: 'taxi', nombre: 'Parada de taxi', grupo: 'transporte', icono: 'T', lat: 36.59835, lng: -4.5133 }, // APROX
+  { id: 'bus', nombre: 'Parada de autobús', grupo: 'transporte', icono: 'B', lat: 36.59915, lng: -4.5172 }, // APROX
+
+  // Comercios y súper (APROX, según plano)
+  { id: 'centro-comercial', nombre: 'Centro comercial', grupo: 'comercio', icono: 'cc', lat: 36.5986, lng: -4.515 },
+  { id: 'super-1', nombre: 'Supermercado', grupo: 'comercio', icono: 'S', lat: 36.59905, lng: -4.51685 },
+  { id: 'super-2', nombre: 'Supermercado', grupo: 'comercio', icono: 'S', lat: 36.5985, lng: -4.51525 },
 ];
