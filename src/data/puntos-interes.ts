@@ -48,8 +48,8 @@ export const puntosInteres: PuntoInteres[] = [
   // Puntos de interés (leyenda numerada)
   { id: 'centro-nautico', nombre: 'Centro Náutico', grupo: 'atractivo', icono: 'estrella', lat: 36.595116, lng: -4.514726, foto: 'img/puntos/centro-nautico.jpg' }, // 2 REAL
   { id: 'escuela-buceo', nombre: 'Escuela de Buceo (Nautilus)', grupo: 'atractivo', icono: 'estrella', lat: 36.59724, lng: -4.509589, foto: 'img/locales/academia-nautica-nautilus.jpg' }, // 3 REAL
-  { id: 'escuela-buceo-crespo', nombre: 'Escuela de Buceo (Crespo)', grupo: 'atractivo', icono: 'estrella', lat: 36.594893, lng: -4.514584 }, // 3 REAL (club náutico)
-  { id: 'sea-life', nombre: 'Sea Life (Parque Submarino)', grupo: 'atractivo', icono: 'estrella', lat: 36.596551, lng: -4.515147, destino: 'Sea Life Benalmádena' }, // 4 REAL
+  { id: 'escuela-buceo-crespo', nombre: 'Escuela de Buceo (Crespo)', grupo: 'atractivo', icono: 'estrella', lat: 36.594893, lng: -4.514584, foto: 'img/puntos/escuela-buceo-crespo.jpg' }, // 3 REAL (club náutico)
+  { id: 'sea-life', nombre: 'Sea Life (Parque Submarino)', grupo: 'atractivo', icono: 'estrella', lat: 36.596551, lng: -4.515147, destino: 'Sea Life Benalmádena', foto: 'img/puntos/sea-life.jpg' }, // 4 REAL
   { id: 'escuela-vela', nombre: 'Escuela Municipal de Vela', grupo: 'atractivo', icono: 'estrella', lat: 36.594512, lng: -4.514576, foto: 'img/puntos/escuela-vela.jpg' }, // 6 REAL
   { id: 'varadero', nombre: 'Varadero de Benalmádena', grupo: 'atractivo', icono: 'estrella', lat: 36.59706, lng: -4.508903, foto: 'img/locales/varadero-benalmadena.jpg' }, // 8 REAL
   { id: 'islas-levante', nombre: 'Islas de levante', grupo: 'atractivo', icono: 'estrella', lat: 36.597558, lng: -4.512871, foto: 'img/puntos/islas-levante.jpg' }, // 10 REAL
