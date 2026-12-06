@@ -44,8 +44,8 @@ export const puntosInteres: PuntoInteres[] = [
   { id: 'atencion-ciudadano', nombre: 'Oficina de Atención al Ciudadano', grupo: 'info', icono: 'info', lat: 36.5995, lng: -4.51712 }, // 7 REAL
 
   // Puntos de interés (leyenda numerada)
-  { id: 'centro-nautico', nombre: 'Centro Náutico', grupo: 'atractivo', icono: 'estrella', lat: 36.5951, lng: -4.51476 }, // 2 APROX
-  { id: 'escuela-buceo', nombre: 'Escuela Profesional de Buceo', grupo: 'atractivo', icono: 'estrella', lat: 36.59476, lng: -4.51452 }, // 3 APROX
+  { id: 'centro-nautico', nombre: 'Centro Náutico', grupo: 'atractivo', icono: 'estrella', lat: 36.595116, lng: -4.514726 }, // 2 REAL
+  { id: 'escuela-buceo', nombre: 'Escuela Profesional de Buceo', grupo: 'atractivo', icono: 'estrella', lat: 36.59724, lng: -4.509589 }, // 3 REAL (Nautilus)
   { id: 'sea-life', nombre: 'Sea Life (Parque Submarino)', grupo: 'atractivo', icono: 'estrella', lat: 36.596551, lng: -4.515147, destino: 'Sea Life Benalmádena' }, // 4 REAL
   { id: 'escuela-vela', nombre: 'Escuela Municipal de Vela', grupo: 'atractivo', icono: 'estrella', lat: 36.594512, lng: -4.514576 }, // 6 REAL
   { id: 'varadero', nombre: 'Varadero de Benalmádena', grupo: 'atractivo', icono: 'estrella', lat: 36.59706, lng: -4.508903 }, // 8 REAL
@@ -54,7 +54,7 @@ export const puntosInteres: PuntoInteres[] = [
   { id: 'pueblo-marinero', nombre: 'Pueblo marinero', grupo: 'atractivo', icono: 'estrella', lat: 36.597831, lng: -4.510578 }, // 12 REAL
   { id: 'darsena-levante', nombre: 'Dársena de levante', grupo: 'atractivo', icono: 'estrella', lat: 36.597731, lng: -4.512412 }, // 13 REAL
   { id: 'darsena-poniente', nombre: 'Dársena de poniente', grupo: 'atractivo', icono: 'estrella', lat: 36.595992, lng: -4.514796 }, // 14 REAL
-  { id: 'noria', nombre: 'Noria', grupo: 'atractivo', icono: 'estrella', lat: 36.59872, lng: -4.5156 }, // 15 APROX
+  { id: 'noria', nombre: 'Noria', grupo: 'atractivo', icono: 'estrella', lat: 36.597558, lng: -4.509795 }, // 15 REAL
 
   // Aseos y servicios
   { id: 'duchas-9a', nombre: 'Duchas y aseos de usuarios', grupo: 'aseo', icono: 'ducha', lat: 36.594998, lng: -4.514081 }, // 9 REAL
