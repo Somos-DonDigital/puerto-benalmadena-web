@@ -69,7 +69,7 @@ export const puntosInteres: PuntoInteres[] = [
   { id: 'farmacia-1', nombre: 'Farmacia', grupo: 'salud', icono: 'cruz', lat: 36.597794, lng: -4.513755 }, // REAL
   { id: 'farmacia-2', nombre: 'Farmacia', grupo: 'salud', icono: 'cruz', lat: 36.59905, lng: -4.5166 }, // APROX
   { id: 'desfibrilador-capitania', nombre: 'Desfibrilador', grupo: 'salud', icono: 'dea', lat: 36.59412, lng: -4.512172 }, // junto a 1 (REAL)
-  { id: 'desfibrilador-levante', nombre: 'Desfibrilador', grupo: 'salud', icono: 'dea', lat: 36.59745, lng: -4.50935 }, // junto a 3/9 (APROX)
+  { id: 'desfibrilador-levante', nombre: 'Desfibrilador', grupo: 'salud', icono: 'dea', lat: 36.597435, lng: -4.509467 }, // puerta varadero (REAL)
 
   // Aparcamiento y transporte (APROX, según plano)
   { id: 'parking-5', nombre: 'Aparcamiento', grupo: 'transporte', icono: 'P', lat: 36.59875, lng: -4.51735 },
