@@ -61,6 +61,7 @@ export const puntosInteres: PuntoInteres[] = [
   { id: 'bus', nombre: 'Parada de autobús', grupo: 'transporte', icono: 'B', lat: 36.5969, lng: -4.5106 },
   // Salud
   { id: 'farmacia-1', nombre: 'Farmacia', grupo: 'salud', icono: 'cruz', lat: 36.597794, lng: -4.513755 },
+  { id: 'desfibrilador-capitania', nombre: 'Desfibrilador', grupo: 'salud', icono: 'dea', lat: 36.59411, lng: -4.51219 },
   { id: 'desfibrilador-1', nombre: 'Desfibrilador', grupo: 'salud', icono: 'dea', lat: 36.59845, lng: -4.51205 },
   { id: 'desfibrilador-2', nombre: 'Desfibrilador', grupo: 'salud', icono: 'dea', lat: 36.5962, lng: -4.5133 },
   // Comercios y súper (posición aproximada, pendiente del Puerto)

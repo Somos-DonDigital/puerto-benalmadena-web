@@ -29,6 +29,7 @@ export const nombresServicioEn: Record<string, string> = {
   taxi: 'Taxi rank',
   bus: 'Bus stop',
   'farmacia-1': 'Pharmacy',
+  'desfibrilador-capitania': 'Defibrillator',
   'desfibrilador-1': 'Defibrillator',
   'desfibrilador-2': 'Defibrillator',
   'centro-comercial': 'Shopping centre',
