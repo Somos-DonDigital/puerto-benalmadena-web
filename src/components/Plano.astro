@@ -53,6 +53,12 @@ const datos = locales.map((l) => ({
   llegar: comoLlegar(l.lat, l.lng),
 }));
 const cuenta = (c: string) => locales.filter((l) => l.categoria === c).length;
+// Chips de la capa de servicios (por grupo). Orden pensado para que lo más
+// buscado (salud/desfibrilador, aseos) quede primero.
+const ordenGrupos = ['atractivo', 'salud', 'aseo', 'transporte', 'comercio', 'info'] as const;
+const cuentaServ = (g: string) => puntosInteres.filter((p) => p.grupo === g).length;
+const grupoNombre = (g: 'info' | 'transporte' | 'salud' | 'comercio' | 'aseo' | 'atractivo') =>
+  en ? gruposServicioEn[g] : gruposServicio[g].nombre;
 ---
 <div class="plano" data-plano data-cat={cat} data-capa={capa} style={`--alto:${alto}px`} data-textos={JSON.stringify(tx)}>
   <script type="application/json" data-plano-datos set:html={JSON.stringify(datos)} />
@@ -61,11 +67,19 @@ const cuenta = (c: string) => locales.filter((l) => l.categoria === c).length;
   <div class="plano__controles">
     <div class="plano__capas">
       <button type="button" class="chip chip--capa" data-plano-capa aria-pressed="false"></button>
-      <div class="chips" data-plano-chips role="group" aria-label={tx.filtrarCat}>
+      <div class:list={['chips', capa === 'servicios' && 'es-oculto']} data-plano-chips role="group" aria-label={tx.filtrarCat}>
         <button type="button" class="chip" data-plano-chip="todos" aria-pressed={cat === 'todos'}>{tx.todos} <span class="chip__n">{locales.length}</span></button>
         {Object.entries(categorias).map(([k, c]) => (
           <button type="button" class="chip" data-plano-chip={k} aria-pressed={cat === k}>
             <span class="punto" style={`background:${c.color}`}></span>{nombreCat(k as Categoria)} <span class="chip__n">{cuenta(k)}</span>
+          </button>
+        ))}
+      </div>
+      <div class:list={['chips', capa === 'comercios' && 'es-oculto']} data-plano-chips-serv role="group" aria-label={tx.filtrarCat}>
+        <button type="button" class="chip" data-plano-chip-serv="todos" aria-pressed="true">{tx.todos} <span class="chip__n">{puntosInteres.length}</span></button>
+        {ordenGrupos.map((g) => (
+          <button type="button" class="chip" data-plano-chip-serv={g} aria-pressed="false">
+            <span class="punto" style={`background:${gruposServicio[g].color}`}></span>{grupoNombre(g)} <span class="chip__n">{cuentaServ(g)}</span>
           </button>
         ))}
       </div>
@@ -127,7 +141,7 @@ const cuenta = (c: string) => locales.filter((l) => l.categoria === c).length;
   .chip--capa { border-color: var(--tinta); font-weight: 700; }
   .chip--capa[aria-pressed='true'] { background: var(--tinta); color: #fff; }
   .chip--capa::before { content: ''; width: 9px; height: 9px; border-radius: 3px; background: currentColor; display: inline-block; margin-right: 7px; vertical-align: middle; }
-  [data-plano-chips].es-oculto { display: none; }
+  [data-plano-chips].es-oculto, [data-plano-chips-serv].es-oculto { display: none; }
 
   /* Filas de servicio en la lista lateral (sin foto ni ficha) */
   .srv-item { width: 100%; text-align: left; cursor: pointer; background: #fff; border: 1px solid var(--linea-suave); border-radius: 16px; padding: 12px 14px; display: flex; gap: 13px; align-items: center; transition: border-color 0.25s, transform 0.25s; }

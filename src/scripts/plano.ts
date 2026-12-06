@@ -69,9 +69,12 @@ function iniciar(raiz: HTMLElement) {
   const servicios: ServicioPlano[] = JSON.parse(raiz.querySelector('[data-plano-servicios]')?.textContent || '[]');
   const base = raiz.dataset.capa === 'servicios' ? 'servicios' : 'comercios';
   const chipsCaja = raiz.querySelector<HTMLElement>('[data-plano-chips]');
+  const chipsServ = [...raiz.querySelectorAll<HTMLButtonElement>('[data-plano-chip-serv]')];
+  const chipsServCaja = raiz.querySelector<HTMLElement>('[data-plano-chips-serv]');
   const btnCapa = raiz.querySelector<HTMLButtonElement>('[data-plano-capa]');
 
   let cat = new URLSearchParams(location.search).get('c') || raiz.dataset.cat || 'todos';
+  let grupoSel = 'todos';
   let q = '';
   let sel: string | null = null;
   let servSel: string | null = null;
@@ -158,7 +161,9 @@ function iniciar(raiz: HTMLElement) {
       ? datos.filter((l) => (cat === 'todos' || l.categoria === cat) && (!q || norm(`${l.nombre} ${l.catNombre} ${l.descripcion}`).includes(q)))
       : [];
   const serviciosVisibles = () =>
-    servActivo ? servicios.filter((s) => !q || norm(`${s.nombre} ${s.grupoNombre}`).includes(q)) : [];
+    servActivo
+      ? servicios.filter((s) => (grupoSel === 'todos' || s.grupo === grupoSel) && (!q || norm(`${s.nombre} ${s.grupoNombre}`).includes(q)))
+      : [];
 
   function filaServicio(s: ServicioPlano) {
     return `<li><div class="srv-item" data-serv="${s.id}" role="button" tabindex="0" aria-pressed="${servSel === s.id}">
@@ -177,6 +182,8 @@ function iniciar(raiz: HTMLElement) {
     servMarcadores.forEach((m, id) => (sIds.has(id) ? m.addTo(mapa) : m.remove()));
     chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.planoChip === cat)));
     chipsCaja?.classList.toggle('es-oculto', !comActivo);
+    chipsServ.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.planoChipServ === grupoSel)));
+    chipsServCaja?.classList.toggle('es-oculto', !servActivo);
     if (btnCapa) {
       const otra = base === 'servicios';   // true → el botón controla los comercios
       const activa = otra ? comActivo : servActivo;
@@ -287,6 +294,7 @@ function iniciar(raiz: HTMLElement) {
     if (s && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); seleccionarServicio(s.dataset.serv!); }
   });
   chips.forEach((c) => c.addEventListener('click', () => { cat = c.dataset.planoChip!; seleccionar(null); pintar(); }));
+  chipsServ.forEach((c) => c.addEventListener('click', () => { grupoSel = c.dataset.planoChipServ!; seleccionarServicio(null); pintar(); }));
   btnCapa?.addEventListener('click', () => {
     if (base === 'servicios') comActivo = !comActivo; else servActivo = !servActivo;
     seleccionar(null);
