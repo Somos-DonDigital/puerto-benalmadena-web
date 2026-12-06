@@ -7,6 +7,7 @@ export const gruposServicioEn: Record<GrupoServicio, string> = {
   salud: 'Health',
   comercio: 'Shops & supermarket',
   aseo: 'Toilets & services',
+  atractivo: 'What to see',
 };
 
 /** Nombre en inglés por id de punto. */
@@ -16,8 +17,9 @@ export const nombresServicioEn: Record<string, string> = {
   'atencion-ciudadano': 'Public Attention Office',
   'duchas-levante': 'Showers & toilets',
   'duchas-centro': 'Showers & toilets',
-  'banos-levante': 'Public toilets',
-  'banos-centro': 'Public toilets',
+  'banos-varadero': 'Toilets (boatyard)',
+  'banos-kaleidos': 'Paid toilets (Kaleidos)',
+  'banos-poniente': 'Toilets',
   lavanderia: 'Laundry',
   'parking-levante': 'Parking',
   'parking-darsena': 'Parking',
@@ -33,4 +35,12 @@ export const nombresServicioEn: Record<string, string> = {
   'centro-comercial': 'Shopping centre',
   'super-1': 'Supermarket',
   'super-2': 'Supermarket',
+  'sea-life': 'Sea Life Benalmádena',
+  'escuela-vela': 'Sailing school',
+  varadero: 'Boatyard',
+  'isla-levante': 'East island',
+  'isla-poniente': 'West island',
+  'pueblo-marinero': 'Marina village',
+  'darsena-levante': 'East basin',
+  'darsena-levante-2': 'East basin',
 };
