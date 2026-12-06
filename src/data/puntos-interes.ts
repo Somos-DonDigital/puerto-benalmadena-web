@@ -62,22 +62,19 @@ export const puntosInteres: PuntoInteres[] = [
   { id: 'duchas-9b', nombre: 'Duchas y aseos de usuarios', grupo: 'aseo', icono: 'ducha', lat: 36.597856, lng: -4.510013 }, // 9 REAL
   { id: 'banos-kaleidos', nombre: 'Baños de pago (Kaleidos)', grupo: 'aseo', icono: 'wc', lat: 36.597238, lng: -4.511693 }, // REAL
   { id: 'lavanderia', nombre: 'Lavandería', grupo: 'aseo', icono: 'lavanderia', lat: 36.596727, lng: -4.512167 }, // 16 REAL
-  { id: 'banos-pub-1', nombre: 'Baños públicos', grupo: 'aseo', icono: 'wc', lat: 36.59772, lng: -4.5101 }, // APROX
-  { id: 'banos-pub-2', nombre: 'Baños públicos', grupo: 'aseo', icono: 'wc', lat: 36.59656, lng: -4.51215 }, // APROX
+  { id: 'banos-pub-1', nombre: 'Baños públicos', grupo: 'aseo', icono: 'wc', lat: 36.5986786, lng: -4.5103846 }, // REAL
+  { id: 'banos-pub-2', nombre: 'Baños públicos', grupo: 'aseo', icono: 'wc', lat: 36.5957365, lng: -4.5156223 }, // REAL
 
   // Salud
   { id: 'farmacia-1', nombre: 'Farmacia', grupo: 'salud', icono: 'cruz', lat: 36.597794, lng: -4.513755 }, // REAL
-  { id: 'farmacia-2', nombre: 'Farmacia', grupo: 'salud', icono: 'cruz', lat: 36.59905, lng: -4.5166 }, // APROX
+  { id: 'farmacia-2', nombre: 'Farmacia Costa del Sol', grupo: 'salud', icono: 'cruz', lat: 36.5993817, lng: -4.5172004 }, // REAL
   { id: 'desfibrilador-capitania', nombre: 'Desfibrilador', grupo: 'salud', icono: 'dea', lat: 36.59412, lng: -4.512172 }, // junto a 1 (REAL)
   { id: 'desfibrilador-levante', nombre: 'Desfibrilador', grupo: 'salud', icono: 'dea', lat: 36.597435, lng: -4.509467 }, // puerta varadero (REAL)
 
-  // Aparcamiento y transporte (APROX, según plano)
-  { id: 'parking-5', nombre: 'Aparcamiento', grupo: 'transporte', icono: 'P', lat: 36.59875, lng: -4.51735 },
-  { id: 'parking-cc', nombre: 'Aparcamiento', grupo: 'transporte', icono: 'P', lat: 36.5986, lng: -4.5147 },
-  { id: 'parking-2', nombre: 'Aparcamiento', grupo: 'transporte', icono: 'P', lat: 36.5947, lng: -4.5138 },
-  { id: 'parking-centro', nombre: 'Aparcamiento', grupo: 'transporte', icono: 'P', lat: 36.59685, lng: -4.51175 },
-  { id: 'parking-levante', nombre: 'Aparcamiento', grupo: 'transporte', icono: 'P', lat: 36.5985, lng: -4.5101 },
-  { id: 'parking-dique', nombre: 'Aparcamiento', grupo: 'transporte', icono: 'P', lat: 36.5944, lng: -4.5106 },
+  // Aparcamiento y transporte
+  { id: 'parking-varadero', nombre: 'Aparcamiento de Puerto Marina', grupo: 'transporte', icono: 'P', lat: 36.5976654, lng: -4.5097895 }, // REAL
+  { id: 'parking-capitania', nombre: 'Aparcamiento Puerto Marina', grupo: 'transporte', icono: 'P', lat: 36.5951543, lng: -4.5134182 }, // REAL
+  { id: 'parking-centro', nombre: 'Parking Marina Benalmádena', grupo: 'transporte', icono: 'P', lat: 36.5969963, lng: -4.5118514 }, // REAL
   { id: 'taxi', nombre: 'Parada de taxi', grupo: 'transporte', icono: 'T', lat: 36.597228, lng: -4.515073 }, // REAL (frente al C. comercial)
   { id: 'taxi-principal', nombre: 'Parada de taxi (principal)', grupo: 'transporte', icono: 'T', lat: 36.598282, lng: -4.513071 }, // REAL
   { id: 'taxi-solimar', nombre: 'Parada de taxi (Solimar)', grupo: 'transporte', icono: 'T', lat: 36.598195, lng: -4.517894 }, // REAL
@@ -87,5 +84,5 @@ export const puntosInteres: PuntoInteres[] = [
   // Comercios y súper (APROX, según plano)
   { id: 'centro-comercial', nombre: 'Centro comercial', grupo: 'comercio', icono: 'cc', lat: 36.597195, lng: -4.51476 }, // REAL
   { id: 'super-1', nombre: 'Supermercado (Carrefour)', grupo: 'comercio', icono: 'S', lat: 36.598442, lng: -4.518091 }, // REAL
-  { id: 'super-2', nombre: 'Supermercado', grupo: 'comercio', icono: 'S', lat: 36.5985, lng: -4.51525 },
+  { id: 'super-2', nombre: 'Supermercado (Supercor Express)', grupo: 'comercio', icono: 'S', lat: 36.5970708, lng: -4.5149271 }, // REAL
 ];
