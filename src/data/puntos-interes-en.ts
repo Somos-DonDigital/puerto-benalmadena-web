@@ -34,8 +34,9 @@ export const nombresServicioEn: Record<string, string> = {
   'centro-comercial': 'Shopping centre',
   'super-1': 'Supermarket',
   'super-2': 'Supermarket',
-  'isla-levante': 'East island',
-  'isla-poniente': 'West island',
-  'pueblo-marinero': 'Marina village',
-  'darsena-levante': 'East basin',
+  'islas-levante': 'Levante Islands',
+  'islas-poniente': 'Poniente Islands',
+  'pueblo-marinero': 'Harbour Town',
+  'darsena-levante': 'Levante basin',
+  'darsena-poniente': 'Poniente basin',
 };

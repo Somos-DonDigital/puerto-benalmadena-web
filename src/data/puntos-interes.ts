@@ -41,7 +41,7 @@ export const gruposServicio: Record<GrupoServicio, { nombre: string; color: stri
 
 export const puntosInteres: PuntoInteres[] = [
   // Información y oficinas (coordenadas reales)
-  { id: 'capitania', nombre: 'Capitanía y gasolinera', grupo: 'info', icono: 'ancla', lat: 36.5956, lng: -4.5152, destino: 'Capitanía Puerto Deportivo de Benalmádena' },
+  { id: 'capitania', nombre: 'Capitanía y gasolinera', grupo: 'info', icono: 'ancla', lat: 36.594106, lng: -4.512331 },
   { id: 'correos', nombre: 'Correos', grupo: 'info', icono: 'sobre', lat: 36.598696, lng: -4.517865 },
   { id: 'atencion-ciudadano', nombre: 'Oficina de Atención al Ciudadano', grupo: 'info', icono: 'info', lat: 36.5995, lng: -4.51712 },
   // Aseos y servicios
@@ -70,8 +70,9 @@ export const puntosInteres: PuntoInteres[] = [
   // Qué ver en el puerto — zonas de orientación (coordenadas reales).
   // Sea Life, el varadero y la escuela náutica NO van aquí: ya están en el
   // directorio de locales (capa de comercios) y duplicarlos ensuciaría el plano.
-  { id: 'isla-levante', nombre: 'Isla de levante', grupo: 'atractivo', icono: 'estrella', lat: 36.597558, lng: -4.512871 },
-  { id: 'isla-poniente', nombre: 'Isla de poniente', grupo: 'atractivo', icono: 'estrella', lat: 36.596034, lng: -4.514479 },
+  { id: 'islas-levante', nombre: 'Islas de levante', grupo: 'atractivo', icono: 'estrella', lat: 36.597558, lng: -4.512871 },
+  { id: 'islas-poniente', nombre: 'Islas de poniente', grupo: 'atractivo', icono: 'estrella', lat: 36.596034, lng: -4.514479 },
   { id: 'pueblo-marinero', nombre: 'Pueblo marinero', grupo: 'atractivo', icono: 'estrella', lat: 36.597831, lng: -4.510578 },
   { id: 'darsena-levante', nombre: 'Dársena de levante', grupo: 'atractivo', icono: 'estrella', lat: 36.597731, lng: -4.512412 },
+  { id: 'darsena-poniente', nombre: 'Dársena de poniente', grupo: 'atractivo', icono: 'estrella', lat: 36.595992, lng: -4.514796 },
 ];
