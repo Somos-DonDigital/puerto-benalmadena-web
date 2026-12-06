@@ -33,6 +33,7 @@ const servicios = puntosInteres.map((p) => ({
   icono: p.icono,
   lat: p.lat,
   lng: p.lng,
+  foto: p.foto ? url(p.foto) : undefined,
   llegar: llegarDestino(p.destino, p.lat, p.lng),
 }));
 
@@ -150,6 +151,11 @@ const grupoNombre = (g: 'info' | 'transporte' | 'salud' | 'comercio' | 'aseo' | 
   .srv-item[aria-pressed='true'] { border-color: var(--tinta); box-shadow: inset 0 0 0 1px var(--tinta); }
   .srv-item__ic { flex: 0 0 34px; height: 34px; border-radius: 10px; background: var(--c); color: #fff; display: flex; align-items: center; justify-content: center; font: 800 12px var(--f-texto); }
   .srv-item__ic svg { width: 17px; height: 17px; }
+  .srv-item__foto { position: relative; flex: 0 0 52px; height: 52px; border-radius: 12px; overflow: hidden; background: var(--gris); }
+  .srv-item__foto::before { content: ''; position: absolute; inset: -8px; background: var(--img) center / cover; filter: blur(8px); opacity: 0.5; }
+  .srv-item__foto img { position: relative; width: 100%; height: 100%; object-fit: cover; }
+  .srv-item__foto-ins { position: absolute; left: 3px; bottom: 3px; width: 19px; height: 19px; border-radius: 6px; background: var(--c); color: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 1px 3px rgba(0,0,0,0.35); }
+  .srv-item__foto-ins svg { width: 12px; height: 12px; }
   .srv-item__t { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
   .srv-item__g { font-size: 11.5px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--tinta-2); }
   .srv-item__n { font-weight: 700; font-size: 15.5px; line-height: 1.25; }

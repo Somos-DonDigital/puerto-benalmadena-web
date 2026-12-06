@@ -33,7 +33,7 @@ interface LocalPlano {
 
 interface ServicioPlano {
   id: string; nombre: string; grupo: string; grupoNombre: string; color: string;
-  icono: string; lat: number; lng: number; llegar: string;
+  icono: string; lat: number; lng: number; llegar: string; foto?: string;
 }
 
 /** Glifos de los marcadores de servicio: texto corto o SVG (currentColor). */
@@ -166,8 +166,11 @@ function iniciar(raiz: HTMLElement) {
       : [];
 
   function filaServicio(s: ServicioPlano) {
+    const medio = s.foto
+      ? `<span class="srv-item__foto" style="--img:${fondoAvif(s.foto)}">${picture(s.foto, `<img src="${s.foto}" alt="" loading="lazy">`)}<span class="srv-item__foto-ins" style="--c:${s.color}">${glifo(s.icono)}</span></span>`
+      : `<span class="srv-item__ic" style="--c:${s.color}">${glifo(s.icono)}</span>`;
     return `<li><div class="srv-item" data-serv="${s.id}" role="button" tabindex="0" aria-pressed="${servSel === s.id}">
-      <span class="srv-item__ic" style="--c:${s.color}">${glifo(s.icono)}</span>
+      ${medio}
       <span class="srv-item__t"><span class="srv-item__g">${esc(s.grupoNombre)}</span><span class="srv-item__n">${esc(s.nombre)}</span></span>
       <a class="srv-item__ir" href="${s.llegar}" target="_blank" rel="noopener" data-parar>${tx.comoLlegar} ${flechaSvg}</a>
     </div></li>`;

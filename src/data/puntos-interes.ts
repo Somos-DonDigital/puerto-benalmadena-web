@@ -26,6 +26,8 @@ export interface PuntoInteres {
   lng: number;
   /** Destino textual para «Cómo llegar» (Google lo geolocaliza con precisión). Si falta, se usan las coordenadas. */
   destino?: string;
+  /** Foto del punto (ruta dentro de public/). Solo atractivos con imagen propia; los servicios genéricos usan su icono. */
+  foto?: string;
 }
 
 export const gruposServicio: Record<GrupoServicio, { nombre: string; color: string }> = {
@@ -45,17 +47,17 @@ export const puntosInteres: PuntoInteres[] = [
 
   // Puntos de interés (leyenda numerada)
   { id: 'centro-nautico', nombre: 'Centro Náutico', grupo: 'atractivo', icono: 'estrella', lat: 36.595116, lng: -4.514726 }, // 2 REAL
-  { id: 'escuela-buceo', nombre: 'Escuela de Buceo (Nautilus)', grupo: 'atractivo', icono: 'estrella', lat: 36.59724, lng: -4.509589 }, // 3 REAL
+  { id: 'escuela-buceo', nombre: 'Escuela de Buceo (Nautilus)', grupo: 'atractivo', icono: 'estrella', lat: 36.59724, lng: -4.509589, foto: 'img/locales/academia-nautica-nautilus.jpg' }, // 3 REAL
   { id: 'escuela-buceo-crespo', nombre: 'Escuela de Buceo (Crespo)', grupo: 'atractivo', icono: 'estrella', lat: 36.594893, lng: -4.514584 }, // 3 REAL (club náutico)
   { id: 'sea-life', nombre: 'Sea Life (Parque Submarino)', grupo: 'atractivo', icono: 'estrella', lat: 36.596551, lng: -4.515147, destino: 'Sea Life Benalmádena' }, // 4 REAL
   { id: 'escuela-vela', nombre: 'Escuela Municipal de Vela', grupo: 'atractivo', icono: 'estrella', lat: 36.594512, lng: -4.514576 }, // 6 REAL
-  { id: 'varadero', nombre: 'Varadero de Benalmádena', grupo: 'atractivo', icono: 'estrella', lat: 36.59706, lng: -4.508903 }, // 8 REAL
+  { id: 'varadero', nombre: 'Varadero de Benalmádena', grupo: 'atractivo', icono: 'estrella', lat: 36.59706, lng: -4.508903, foto: 'img/locales/varadero-benalmadena.jpg' }, // 8 REAL
   { id: 'islas-levante', nombre: 'Islas de levante', grupo: 'atractivo', icono: 'estrella', lat: 36.597558, lng: -4.512871 }, // 10 REAL
   { id: 'islas-poniente', nombre: 'Islas de poniente', grupo: 'atractivo', icono: 'estrella', lat: 36.596034, lng: -4.514479 }, // 11 REAL
   { id: 'pueblo-marinero', nombre: 'Pueblo marinero', grupo: 'atractivo', icono: 'estrella', lat: 36.597831, lng: -4.510578 }, // 12 REAL
   { id: 'darsena-levante', nombre: 'Dársena de levante', grupo: 'atractivo', icono: 'estrella', lat: 36.597731, lng: -4.512412 }, // 13 REAL
   { id: 'darsena-poniente', nombre: 'Dársena de poniente', grupo: 'atractivo', icono: 'estrella', lat: 36.595992, lng: -4.514796 }, // 14 REAL
-  { id: 'noria', nombre: 'Noria', grupo: 'atractivo', icono: 'estrella', lat: 36.597558, lng: -4.509795 }, // 15 REAL
+  { id: 'noria', nombre: 'Noria', grupo: 'atractivo', icono: 'estrella', lat: 36.597558, lng: -4.509795, foto: 'img/locales/noria-mirador-princess.jpg' }, // 15 REAL
 
   // Aseos y servicios
   { id: 'duchas-9a', nombre: 'Duchas y aseos de usuarios', grupo: 'aseo', icono: 'ducha', lat: 36.594998, lng: -4.514081 }, // 9 REAL
