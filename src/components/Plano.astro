@@ -10,8 +10,8 @@ import { url, comoLlegar } from '../lib/url';
 import type { Idioma } from '../lib/idiomas';
 import { t } from '../lib/i18n';
 import { categoriasEn, descripcionesEn } from '../data/locales-en';
-import { puntosInteres, gruposServicio } from '../data/puntos-interes';
-import { gruposServicioEn, nombresServicioEn } from '../data/puntos-interes-en';
+import { puntosInteres, gruposServicio, descripcionesServicio } from '../data/puntos-interes';
+import { gruposServicioEn, nombresServicioEn, descripcionesServicioEn } from '../data/puntos-interes-en';
 
 /** `capa`: capa primaria (visible al cargar); la otra queda tras un botón. */
 interface Props { cat?: Categoria | 'todos'; alto?: number; capa?: 'comercios' | 'servicios'; idioma?: Idioma }
@@ -34,6 +34,7 @@ const servicios = puntosInteres.map((p) => ({
   lat: p.lat,
   lng: p.lng,
   foto: p.foto ? url(p.foto) : undefined,
+  descripcion: en ? (descripcionesServicioEn[p.id] ?? descripcionesServicio[p.id]) : descripcionesServicio[p.id],
   llegar: llegarDestino(p.destino, p.lat, p.lng),
 }));
 

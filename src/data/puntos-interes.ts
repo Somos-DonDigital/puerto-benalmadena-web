@@ -93,3 +93,19 @@ export const puntosInteres: PuntoInteres[] = [
   { id: 'super-1', nombre: 'Supermercado (Carrefour)', grupo: 'comercio', icono: 'S', lat: 36.598442, lng: -4.518091 }, // REAL
   { id: 'super-2', nombre: 'Supermercado (Supercor Express)', grupo: 'comercio', icono: 'S', lat: 36.5970708, lng: -4.5149271 }, // REAL
 ];
+
+/** Descripción para la ficha de los puntos de interés (atractivos). Mismo estilo que las fichas de locales. */
+export const descripcionesServicio: Record<string, string> = {
+  'sea-life': 'Sea Life Benalmádena es el acuario del puerto, un parque submarino con túneles y tanques temáticos donde descubrir tiburones, rayas y especies del Mediterráneo y de otros mares. Es una de las visitas familiares de referencia del Puerto Deportivo.',
+  'escuela-vela': 'La Escuela Municipal de Vela imparte cursos de iniciación y perfeccionamiento en vela ligera y crucero, aprovechando las aguas protegidas del puerto. Es una puerta de entrada a la náutica para todas las edades.',
+  'varadero': 'El Varadero de Benalmádena es la zona de servicios técnicos del puerto, con travelift y explanada para la puesta en seco, el mantenimiento, la reparación y la limpieza de embarcaciones.',
+  'escuela-buceo': 'Centro de buceo del puerto donde se realizan bautismos de mar, cursos de iniciación y titulaciones, además de inmersiones guiadas por los fondos de la Costa del Sol.',
+  'escuela-buceo-crespo': 'Centro de buceo situado junto al club náutico, con formación, bautismos de mar e inmersiones guiadas en el entorno del Puerto Deportivo.',
+  'centro-nautico': 'El Centro Náutico reúne escuelas, academias y empresas de servicios náuticos del puerto. Es el punto de referencia para la formación y las actividades en el mar.',
+  'islas-levante': 'Las Islas de Levante son uno de los conjuntos residenciales sobre el agua que dan al Puerto Deportivo su arquitectura única, con viviendas, locales y amarres en el lado de levante.',
+  'islas-poniente': 'Las Islas de Poniente forman parte del característico urbanismo del puerto, con casas blancas, puentes y canales en el lado de poniente de la dársena.',
+  'pueblo-marinero': 'El Pueblo Marinero es el corazón comercial y de ocio del puerto: un entramado de calles peatonales, plazas y terrazas con tiendas y restaurantes de aire andaluz junto al agua.',
+  'darsena-levante': 'La Dársena de Levante es la zona de atraque del lado este del puerto, rodeada de restaurantes y locales con vistas a los barcos.',
+  'darsena-poniente': 'La Dársena de Poniente es la zona de amarres del lado oeste, una de las áreas más tranquilas del puerto, junto a las islas.',
+  'noria': 'La noria panorámica es uno de los iconos del puerto: una atracción de gran altura desde la que se obtienen vistas del recinto portuario y de todo el litoral de la Costa del Sol.',
+};

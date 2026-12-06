@@ -54,3 +54,19 @@ export const nombresServicioEn: Record<string, string> = {
   'super-1': 'Supermarket (Carrefour)',
   'super-2': 'Supermarket (Supercor Express)',
 };
+
+/** English descriptions for the points of interest. */
+export const descripcionesServicioEn: Record<string, string> = {
+  'sea-life': "Sea Life Benalmádena is the marina's aquarium, an underwater park with themed tunnels and tanks where you can discover sharks, rays and species from the Mediterranean and other seas. It is one of the Marina's favourite family attractions.",
+  'escuela-vela': 'The Municipal Sailing School runs beginner and advanced courses in dinghy and cruiser sailing, making the most of the marina\'s sheltered waters. A gateway into sailing for all ages.',
+  'varadero': "Benalmádena's Shipyard is the marina's technical-services area, with a travelift and hardstanding for hauling out, maintaining, repairing and cleaning boats.",
+  'escuela-buceo': "The marina's diving centre, offering try-dives, beginner courses and certifications, plus guided dives along the Costa del Sol seabed.",
+  'escuela-buceo-crespo': 'Diving centre next to the yacht club, offering training, try-dives and guided dives around the Marina.',
+  'centro-nautico': 'The Yacht Club building brings together the marina\'s nautical schools, academies and service companies. It is the hub for training and activities at sea.',
+  'islas-levante': "The Levante Islands are one of the over-water residential clusters that give the Marina its unique architecture, with homes, shops and moorings on the eastern side.",
+  'islas-poniente': 'The Poniente Islands are part of the marina\'s distinctive layout, with whitewashed houses, bridges and canals on the western side of the basin.',
+  'pueblo-marinero': 'The Harbour Town is the commercial and leisure heart of the marina: a maze of pedestrian streets, squares and terraces with Andalusian-style shops and restaurants by the water.',
+  'darsena-levante': 'The Levante basin is the mooring area on the east side of the marina, surrounded by restaurants and shops overlooking the boats.',
+  'darsena-poniente': 'The Poniente basin is the mooring area on the west side, one of the quietest parts of the marina, next to the islands.',
+  'noria': "The panoramic ferris wheel is one of the marina's icons: a tall attraction offering views over the harbour and the whole Costa del Sol coastline.",
+};

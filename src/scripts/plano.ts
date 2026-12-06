@@ -33,7 +33,7 @@ interface LocalPlano {
 
 interface ServicioPlano {
   id: string; nombre: string; grupo: string; grupoNombre: string; color: string;
-  icono: string; lat: number; lng: number; llegar: string; foto?: string;
+  icono: string; lat: number; lng: number; llegar: string; foto?: string; descripcion?: string;
 }
 
 /** Glifos de los marcadores de servicio: texto corto o SVG (currentColor). */
@@ -236,6 +236,7 @@ function iniciar(raiz: HTMLElement) {
       <div class="pl-ficha__cuerpo">
         <span class="eb" style="color:${s.color}">${esc(s.grupoNombre)}</span>
         <h3 class="h3">${esc(s.nombre)}</h3>
+        ${s.descripcion ? `<p>${esc(s.descripcion)}</p>` : ''}
         <div class="acciones">
           <a class="btn btn--linea btn--s" href="${s.llegar}" target="_blank" rel="noopener">${tx.comoLlegar}</a>
         </div>
