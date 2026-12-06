@@ -44,8 +44,11 @@ export const nombresServicioEn: Record<string, string> = {
   'parking-levante': 'Parking',
   'parking-dique': 'Parking',
   taxi: 'Taxi rank',
-  bus: 'Bus stop',
+  'taxi-principal': 'Taxi rank (main)',
+  'taxi-solimar': 'Taxi rank (Solimar)',
+  bus: 'Bus stop (Málaga)',
+  'bus-fuengirola': 'Bus stop (Fuengirola)',
   'centro-comercial': 'Shopping centre',
-  'super-1': 'Supermarket',
+  'super-1': 'Supermarket (Carrefour)',
   'super-2': 'Supermarket',
 };

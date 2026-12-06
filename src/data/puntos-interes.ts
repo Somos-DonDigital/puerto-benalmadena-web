@@ -68,7 +68,7 @@ export const puntosInteres: PuntoInteres[] = [
   // Salud
   { id: 'farmacia-1', nombre: 'Farmacia', grupo: 'salud', icono: 'cruz', lat: 36.597794, lng: -4.513755 }, // REAL
   { id: 'farmacia-2', nombre: 'Farmacia', grupo: 'salud', icono: 'cruz', lat: 36.59905, lng: -4.5166 }, // APROX
-  { id: 'desfibrilador-capitania', nombre: 'Desfibrilador', grupo: 'salud', icono: 'dea', lat: 36.59411, lng: -4.51219 }, // junto a 1 (APROX)
+  { id: 'desfibrilador-capitania', nombre: 'Desfibrilador', grupo: 'salud', icono: 'dea', lat: 36.59412, lng: -4.512172 }, // junto a 1 (REAL)
   { id: 'desfibrilador-levante', nombre: 'Desfibrilador', grupo: 'salud', icono: 'dea', lat: 36.59745, lng: -4.50935 }, // junto a 3/9 (APROX)
 
   // Aparcamiento y transporte (APROX, según plano)
@@ -78,11 +78,14 @@ export const puntosInteres: PuntoInteres[] = [
   { id: 'parking-centro', nombre: 'Aparcamiento', grupo: 'transporte', icono: 'P', lat: 36.59685, lng: -4.51175 },
   { id: 'parking-levante', nombre: 'Aparcamiento', grupo: 'transporte', icono: 'P', lat: 36.5985, lng: -4.5101 },
   { id: 'parking-dique', nombre: 'Aparcamiento', grupo: 'transporte', icono: 'P', lat: 36.5944, lng: -4.5106 },
-  { id: 'taxi', nombre: 'Parada de taxi', grupo: 'transporte', icono: 'T', lat: 36.59835, lng: -4.5133 }, // APROX
-  { id: 'bus', nombre: 'Parada de autobús', grupo: 'transporte', icono: 'B', lat: 36.59915, lng: -4.5172 }, // APROX
+  { id: 'taxi', nombre: 'Parada de taxi', grupo: 'transporte', icono: 'T', lat: 36.597228, lng: -4.515073 }, // REAL (frente al C. comercial)
+  { id: 'taxi-principal', nombre: 'Parada de taxi (principal)', grupo: 'transporte', icono: 'T', lat: 36.598282, lng: -4.513071 }, // REAL
+  { id: 'taxi-solimar', nombre: 'Parada de taxi (Solimar)', grupo: 'transporte', icono: 'T', lat: 36.598195, lng: -4.517894 }, // REAL
+  { id: 'bus', nombre: 'Parada de autobús (Málaga)', grupo: 'transporte', icono: 'B', lat: 36.599238, lng: -4.516917 }, // REAL
+  { id: 'bus-fuengirola', nombre: 'Parada de autobús (Fuengirola)', grupo: 'transporte', icono: 'B', lat: 36.599178, lng: -4.517255 }, // REAL
 
   // Comercios y súper (APROX, según plano)
-  { id: 'centro-comercial', nombre: 'Centro comercial', grupo: 'comercio', icono: 'cc', lat: 36.5986, lng: -4.515 },
-  { id: 'super-1', nombre: 'Supermercado', grupo: 'comercio', icono: 'S', lat: 36.59905, lng: -4.51685 },
+  { id: 'centro-comercial', nombre: 'Centro comercial', grupo: 'comercio', icono: 'cc', lat: 36.597195, lng: -4.51476 }, // REAL
+  { id: 'super-1', nombre: 'Supermercado (Carrefour)', grupo: 'comercio', icono: 'S', lat: 36.598442, lng: -4.518091 }, // REAL
   { id: 'super-2', nombre: 'Supermercado', grupo: 'comercio', icono: 'S', lat: 36.5985, lng: -4.51525 },
 ];
