@@ -45,7 +45,8 @@ export const puntosInteres: PuntoInteres[] = [
 
   // Puntos de interés (leyenda numerada)
   { id: 'centro-nautico', nombre: 'Centro Náutico', grupo: 'atractivo', icono: 'estrella', lat: 36.595116, lng: -4.514726 }, // 2 REAL
-  { id: 'escuela-buceo', nombre: 'Escuela Profesional de Buceo', grupo: 'atractivo', icono: 'estrella', lat: 36.59724, lng: -4.509589 }, // 3 REAL (Nautilus)
+  { id: 'escuela-buceo', nombre: 'Escuela de Buceo (Nautilus)', grupo: 'atractivo', icono: 'estrella', lat: 36.59724, lng: -4.509589 }, // 3 REAL
+  { id: 'escuela-buceo-crespo', nombre: 'Escuela de Buceo (Crespo)', grupo: 'atractivo', icono: 'estrella', lat: 36.594893, lng: -4.514584 }, // 3 REAL (club náutico)
   { id: 'sea-life', nombre: 'Sea Life (Parque Submarino)', grupo: 'atractivo', icono: 'estrella', lat: 36.596551, lng: -4.515147, destino: 'Sea Life Benalmádena' }, // 4 REAL
   { id: 'escuela-vela', nombre: 'Escuela Municipal de Vela', grupo: 'atractivo', icono: 'estrella', lat: 36.594512, lng: -4.514576 }, // 6 REAL
   { id: 'varadero', nombre: 'Varadero de Benalmádena', grupo: 'atractivo', icono: 'estrella', lat: 36.59706, lng: -4.508903 }, // 8 REAL
