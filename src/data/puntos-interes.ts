@@ -74,13 +74,14 @@ export const puntosInteres: PuntoInteres[] = [
   { id: 'desfibrilador-levante', nombre: 'Desfibrilador', grupo: 'salud', icono: 'dea', lat: 36.597435, lng: -4.509467 }, // puerta varadero (REAL)
 
   // Aparcamiento y transporte
-  { id: 'parking-levante', nombre: 'Aparcamiento de Puerto Marina', grupo: 'transporte', icono: 'P', lat: 36.5976654, lng: -4.5097895 }, // REAL
-  { id: 'parking-capitania', nombre: 'Aparcamiento', grupo: 'transporte', icono: 'P', lat: 36.5951543, lng: -4.5134182 }, // REAL
-  { id: 'parking-centro', nombre: 'Aparcamiento', grupo: 'transporte', icono: 'P', lat: 36.5969963, lng: -4.5118514 }, // REAL
-  { id: 'parking-centro-sur', nombre: 'Aparcamiento', grupo: 'transporte', icono: 'P', lat: 36.5965823, lng: -4.5120235 }, // REAL
-  { id: 'parking-poniente', nombre: 'Aparcamiento', grupo: 'transporte', icono: 'P', lat: 36.5972657, lng: -4.5151458 }, // REAL
-  { id: 'parking-norte', nombre: 'Aparcamiento', grupo: 'transporte', icono: 'P', lat: 36.5980416, lng: -4.5136422 }, // REAL
-  { id: 'parking-solymar', nombre: 'Aparcamiento (Solymar)', grupo: 'transporte', icono: 'P', lat: 36.5990029, lng: -4.5175914 }, // REAL
+  { id: 'parking-solymar', nombre: 'Aparcamiento (Solymar)', grupo: 'transporte', icono: 'P', lat: 36.5991734, lng: -4.5176281 }, // REAL (OSM)
+  { id: 'parking-norte', nombre: 'Aparcamiento', grupo: 'transporte', icono: 'P', lat: 36.5986336, lng: -4.5129474 }, // REAL (OSM)
+  { id: 'parking-cc', nombre: 'Aparcamiento', grupo: 'transporte', icono: 'P', lat: 36.5980347, lng: -4.5144937 }, // REAL (OSM)
+  { id: 'parking-centro', nombre: 'Aparcamiento', grupo: 'transporte', icono: 'P', lat: 36.5965103, lng: -4.511489 }, // REAL (OSM)
+  { id: 'parking-darsena', nombre: 'Aparcamiento', grupo: 'transporte', icono: 'P', lat: 36.5953405, lng: -4.5119615 }, // REAL (OSM)
+  { id: 'parking-poniente', nombre: 'Aparcamiento', grupo: 'transporte', icono: 'P', lat: 36.5955065, lng: -4.5131366 }, // REAL (OSM)
+  { id: 'parking-capitania', nombre: 'Aparcamiento', grupo: 'transporte', icono: 'P', lat: 36.5951221, lng: -4.5134809 }, // REAL (OSM)
+  { id: 'parking-levante', nombre: 'Aparcamiento de Puerto Marina', grupo: 'transporte', icono: 'P', lat: 36.597654, lng: -4.5097674 }, // REAL (OSM)
   { id: 'taxi', nombre: 'Parada de taxi', grupo: 'transporte', icono: 'T', lat: 36.597228, lng: -4.515073 }, // REAL (frente al C. comercial)
   { id: 'taxi-principal', nombre: 'Parada de taxi (principal)', grupo: 'transporte', icono: 'T', lat: 36.598282, lng: -4.513071 }, // REAL
   { id: 'taxi-solimar', nombre: 'Parada de taxi (Solimar)', grupo: 'transporte', icono: 'T', lat: 36.598195, lng: -4.517894 }, // REAL
