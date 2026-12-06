@@ -61,20 +61,17 @@ export const puntosInteres: PuntoInteres[] = [
   { id: 'bus', nombre: 'Parada de autobús', grupo: 'transporte', icono: 'B', lat: 36.5969, lng: -4.5106 },
   // Salud
   { id: 'farmacia-1', nombre: 'Farmacia', grupo: 'salud', icono: 'cruz', lat: 36.597794, lng: -4.513755 },
-  { id: 'farmacia-2', nombre: 'Farmacia', grupo: 'salud', icono: 'cruz', lat: 36.5979, lng: -4.5121 },
   { id: 'desfibrilador-1', nombre: 'Desfibrilador', grupo: 'salud', icono: 'dea', lat: 36.59845, lng: -4.51205 },
   { id: 'desfibrilador-2', nombre: 'Desfibrilador', grupo: 'salud', icono: 'dea', lat: 36.5962, lng: -4.5133 },
   // Comercios y súper (posición aproximada, pendiente del Puerto)
   { id: 'centro-comercial', nombre: 'Centro comercial', grupo: 'comercio', icono: 'cc', lat: 36.5968, lng: -4.5112 },
   { id: 'super-1', nombre: 'Supermercado', grupo: 'comercio', icono: 'S', lat: 36.59665, lng: -4.51075 },
   { id: 'super-2', nombre: 'Supermercado', grupo: 'comercio', icono: 'S', lat: 36.5964, lng: -4.511 },
-  // Qué ver en el puerto (coordenadas reales)
-  { id: 'sea-life', nombre: 'Sea Life Benalmádena', grupo: 'atractivo', icono: 'estrella', lat: 36.596551, lng: -4.515147, destino: 'Sea Life Benalmádena' },
-  { id: 'escuela-vela', nombre: 'Escuela de vela', grupo: 'atractivo', icono: 'estrella', lat: 36.594512, lng: -4.514576 },
-  { id: 'varadero', nombre: 'Varadero', grupo: 'atractivo', icono: 'estrella', lat: 36.59706, lng: -4.508903 },
+  // Qué ver en el puerto — zonas de orientación (coordenadas reales).
+  // Sea Life, el varadero y la escuela náutica NO van aquí: ya están en el
+  // directorio de locales (capa de comercios) y duplicarlos ensuciaría el plano.
   { id: 'isla-levante', nombre: 'Isla de levante', grupo: 'atractivo', icono: 'estrella', lat: 36.597558, lng: -4.512871 },
   { id: 'isla-poniente', nombre: 'Isla de poniente', grupo: 'atractivo', icono: 'estrella', lat: 36.596034, lng: -4.514479 },
   { id: 'pueblo-marinero', nombre: 'Pueblo marinero', grupo: 'atractivo', icono: 'estrella', lat: 36.597831, lng: -4.510578 },
   { id: 'darsena-levante', nombre: 'Dársena de levante', grupo: 'atractivo', icono: 'estrella', lat: 36.597731, lng: -4.512412 },
-  { id: 'darsena-levante-2', nombre: 'Dársena de levante', grupo: 'atractivo', icono: 'estrella', lat: 36.595992, lng: -4.514796 },
 ];
