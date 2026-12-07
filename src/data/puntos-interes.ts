@@ -61,7 +61,7 @@ export const puntosInteres: PuntoInteres[] = [
 
   // Aseos y servicios
   { id: 'duchas-9a', nombre: 'Duchas y aseos de usuarios', grupo: 'aseo', icono: 'ducha', lat: 36.594998, lng: -4.514081 }, // 9 REAL
-  { id: 'duchas-9b', nombre: 'Duchas y aseos de usuarios', grupo: 'aseo', icono: 'ducha', lat: 36.597856, lng: -4.510013 }, // 9 REAL
+  { id: 'duchas-9b', nombre: 'Duchas y aseos de usuarios', grupo: 'aseo', icono: 'ducha', lat: 36.597478, lng: -4.509542 }, // 9 frente al edificio del varadero, junto al desfibrilador (REAL)
   { id: 'banos-kaleidos', nombre: 'Baños de pago (Kaleidos)', grupo: 'aseo', icono: 'wc', lat: 36.597238, lng: -4.511693 }, // REAL
   { id: 'lavanderia', nombre: 'Lavandería', grupo: 'aseo', icono: 'lavanderia', lat: 36.596727, lng: -4.512167 }, // 16 REAL
   { id: 'banos-pub-1', nombre: 'Baños públicos', grupo: 'aseo', icono: 'wc', lat: 36.5986786, lng: -4.5103846 }, // REAL
