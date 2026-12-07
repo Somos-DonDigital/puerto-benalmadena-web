@@ -60,16 +60,18 @@ export const site = {
     {
       id: 'bocana',
       nombre: 'Bocana',
-      stream: 'https://webcam.meteo365.es/hls_live/benalmadenabocana.m3u8',
+      embed: 'https://embed.meteo365.es/hafen?p=puertobenalmadena&parts=cam&cam=benalmadenabocana&solo=1',
       portada: 'https://webcam.meteo365.es/livecams/benalmadenabocana/current.webp',
     },
     {
       id: 'marina',
       nombre: 'Marina',
-      stream: 'https://webcam.meteo365.es/hls_live/benalmadenamarina.m3u8',
+      embed: 'https://embed.meteo365.es/hafen?p=puertobenalmadena&parts=cam&cam=benalmadenamarina&solo=1',
       portada: 'https://webcam.meteo365.es/livecams/benalmadenamarina/current.webp',
     },
   ],
+  /** Mapa interactivo de viento, rachas y olas (iframe de meteo365, sin clave). */
+  mapaMeteo: 'https://embed.meteo365.es/karte?lat=36.594144&lon=-4.512327&z=11&set=hafen&layer=wind&units=knots',
 } as const;
 
 /** Menú principal. Las rutas son relativas a la base del sitio (ver `url()`). */

@@ -1,7 +1,6 @@
 ---
 /** «El tiempo en el puerto»: foto del faro a sangre y previsión de 7 días (Open-Meteo). */
 import { url } from '../lib/url';
-import { site } from '../data/site';
 ---
 <section class="tiempo sobre-oscuro" data-a="recorte" aria-labelledby="tiempo-t">
   <img class="tiempo__img" src={url('img/portada/faro.jpg')} alt="" loading="lazy" />
@@ -10,7 +9,7 @@ import { site } from '../data/site';
       <p class="eb">Previsión a 7 días</p>
       <h2 id="tiempo-t" class="h2">El tiempo <em>en el puerto.</em></h2>
       <p class="tiempo__lead">Temperatura, velocidad y dirección del viento en el puerto para los próximos siete días.</p>
-      <a class="btn btn--cristal" href={site.windy} target="_blank" rel="noopener">Ver mapa de viento</a>
+      <button class="btn btn--cristal" type="button" data-accion="mapa">Ver mapa de viento y olas</button>
     </div>
     <div class="tiempo__tabla num" data-tiempo aria-live="polite">
       <p class="t-error">Cargando la previsión…</p>
