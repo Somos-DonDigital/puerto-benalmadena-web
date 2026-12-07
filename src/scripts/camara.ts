@@ -24,7 +24,6 @@ export function plantillaCamara(): string {
   return `<div class="cam" data-cam>
     <div class="cam__visor">
       <iframe class="cam__if" data-cam-if title="Cámara en directo · meteo365.es" allow="autoplay" loading="lazy" src="${CAMARAS[0].embed}"></iframe>
-      <span class="cam__directo"><span></span>EN DIRECTO</span>
     </div>
     ${sel}
     <p class="cam__credito">Cámaras: <a href="https://meteo365.es" target="_blank" rel="noopener">meteo365.es</a></p>
