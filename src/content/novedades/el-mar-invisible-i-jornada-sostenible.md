@@ -9,6 +9,13 @@ inicio: 2026-10-08T08:45:00+02:00
 lugar: "Puerto Deportivo de Benalmádena (junto al Parking de la Noria)"
 imagen: img/portada/aerea-puerto-marina.jpg
 alt: "Vista aérea del Puerto Deportivo de Benalmádena"
+participantes:
+  - rol: "Organiza"
+    logos:
+      - { src: img/participantes/puerto-deportivo.png, nombre: "Puerto Deportivo de Benalmádena" }
+  - rol: "Colabora"
+    logos:
+      - { src: img/participantes/costa-sol-cruceros.png, nombre: "Costa Sol Cruceros" }
 cartel:
   linea: "8 de octubre · 08:45 h"
   fondo: "#D9C8F5"

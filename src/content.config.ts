@@ -40,6 +40,11 @@ const novedades = defineCollection({
     /** Código QR escaneable (imagen) y su destino, p. ej. la ubicación del evento. */
     qr: z.string().optional(),
     qrEnlace: z.string().url().optional(),
+    /** Logos de quienes participan, agrupados por rol (Organiza, Colabora, Patrocina…). */
+    participantes: z.array(z.object({
+      rol: z.string(),
+      logos: z.array(z.object({ src: z.string(), nombre: z.string() })),
+    })).default([]),
     cartel: z.object({
       linea: z.string(),
       fondo: z.string(),
