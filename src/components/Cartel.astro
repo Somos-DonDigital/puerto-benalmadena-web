@@ -25,7 +25,7 @@ const FORMA = {
 } as const;
 const f = FORMA[cartel.forma];
 ---
-<a href={url(en ? `en/events/${n.id}/` : `eventos-y-noticias/${n.id}/`)} class:list={['cartel zoom', clase, (logos.length > 0 || qr) && 'cartel--extra']} style={`--fondo:${cartel.fondo};--tinta:${cartel.tinta}`}>
+<a href={url(en ? `en/events/${n.id}/` : `eventos-y-noticias/${n.id}/`)} class:list={['cartel zoom', clase, logos.length > 0 && 'cartel--extra']} style={`--fondo:${cartel.fondo};--tinta:${cartel.tinta}`}>
   <svg class="cartel__patron" aria-hidden="true"><rect width="100%" height="100%" fill="url(#patron)" /></svg>
   <span class="cartel__cab">
     <span class="cartel__titulo d">{en?.tituloCorto ?? n.data.tituloCorto}</span>
@@ -38,6 +38,7 @@ const f = FORMA[cartel.forma];
     <span class:list={['cartel__mascara', { 'cartel__mascara--cuadrada': 'cuadrada' in f }]} style={`border-radius:${f.radio}`}>
       <img src={url(n.data.imagen)} alt={en?.alt ?? n.data.alt} loading="lazy" style={`object-position:${cartel.encuadre}`} />
     </span>
+    {qr && <span class="cartel__qr" aria-hidden="true"><img src={url(qr)} alt="" loading="lazy" /></span>}
   </span>
   {logos.length > 0 && (
     <span class="cartel__sponsors" aria-hidden="true">
@@ -49,10 +50,7 @@ const f = FORMA[cartel.forma];
   )}
   <span class="cartel__firma">
     <span>{en ? <>Benalmádena<br /><b>Marina</b></> : <>Puerto Deportivo<br /><b>de Benalmádena</b></>}</span>
-    <span class="cartel__fin">
-      {qr && <span class="cartel__qr" aria-hidden="true"><img src={url(qr)} alt="" loading="lazy" /></span>}
-      <svg width="44" height="44" aria-hidden="true"><use href="#emblema" /></svg>
-    </span>
+    <svg width="44" height="44" aria-hidden="true"><use href="#emblema" /></svg>
   </span>
 </a>
 
@@ -70,8 +68,7 @@ const f = FORMA[cartel.forma];
   .cartel__mascara--cuadrada { width: auto; aspect-ratio: 1 / 1; max-width: 100%; }
   .cartel__mascara img { width: 100%; height: 100%; object-fit: cover; }
   .cartel__firma { bottom: clamp(18px, 6cqi, 28px); display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 14px; line-height: 1.3; }
-  .cartel__fin { display: flex; align-items: center; gap: 12px; flex: 0 0 auto; }
-  .cartel__qr { width: clamp(46px, 15cqi, 58px); background: #fff; border-radius: 10px; padding: clamp(4px, 1.2cqi, 6px); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2); }
+  .cartel__qr { position: absolute; right: clamp(12px, 4cqi, 20px); bottom: clamp(12px, 4cqi, 20px); z-index: 2; width: clamp(46px, 15cqi, 60px); background: #fff; border-radius: 10px; padding: clamp(4px, 1.2cqi, 6px); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28); }
   .cartel__qr img { display: block; width: 100%; height: auto; border-radius: 4px; }
   .cartel__sponsors { position: absolute; left: clamp(22px, 8cqi, 34px); right: clamp(22px, 8cqi, 34px); bottom: clamp(72px, 19cqi, 92px); display: flex; flex-wrap: wrap; align-items: center; gap: 7px; filter: grayscale(1); opacity: 0.58; }
   .cartel__sp { width: clamp(26px, 8.5cqi, 34px); aspect-ratio: 1 / 1; border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center; overflow: hidden; }
