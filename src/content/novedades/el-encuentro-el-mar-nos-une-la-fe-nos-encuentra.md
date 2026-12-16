@@ -13,8 +13,8 @@ imagen: img/portada/faro.jpg
 alt: "El faro del Puerto Deportivo de Benalmádena"
 cartel:
   linea: "5, 13 y 16 de julio"
-  fondo: "#6E2440"
-  tinta: "#F4E0E8"
+  fondo: "#E8C9A6"
+  tinta: "#4A2E1C"
   forma: circulo
   encuadre: "50% 50%"
 ---
