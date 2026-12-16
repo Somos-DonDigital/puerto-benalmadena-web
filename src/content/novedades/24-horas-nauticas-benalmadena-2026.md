@@ -17,6 +17,24 @@ cartel:
   tinta: "#F4E6EF"
   forma: arco
   encuadre: "50% 45%"
+participantes:
+  - rol: "Organizan"
+    logos:
+      - { src: img/participantes/puerto-deportivo.png, nombre: "Puerto Deportivo de Benalmádena" }
+      - { src: img/participantes/club-nautico.png, nombre: "Club Náutico y Marítimo de Benalmádena" }
+  - rol: "Patrocinan"
+    logos:
+      - { src: img/participantes/diputacion-malaga.png, nombre: "Diputación de Málaga" }
+      - { src: img/participantes/costa-del-sol.png, nombre: "Costa del Sol" }
+      - { src: img/participantes/senda-azul.png, nombre: "Senda Azul" }
+      - { src: img/participantes/bmw.png, nombre: "BMW" }
+      - { src: img/participantes/mini.png, nombre: "MINI" }
+  - rol: "Colaboran"
+    logos:
+      - { src: img/participantes/san-miguel.png, nombre: "San Miguel" }
+      - { src: img/participantes/comercial-torremolinos.png, nombre: "Comercial Torremolinos Costa" }
+      - { src: img/participantes/los-mellizos.png, nombre: "Los Mellizos" }
+      - { src: img/participantes/pepsi.png, nombre: "Pepsi" }
 ---
 
 Los días 12 y 13 de septiembre de 2026, el Puerto Deportivo de Benalmádena y el Club Náutico y Marítimo de Benalmádena celebraron la XX edición de las 24 Horas Náuticas, una de las regatas más veteranas de la Costa del Sol, disputada bajo el Trofeo Costa del Sol – Senda Azul.
