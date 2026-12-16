@@ -267,6 +267,10 @@ export const convocatorias: Convocatoria[] = [
       { titulo: 'Examen con respuestas', url: 'https://eag3dmvuqj8.exactdn.com/wp-content/uploads/2026/11/EXAMEN-COMPLETO-CON-RESPUESTAS.pdf', formato: 'PDF' },
       { titulo: 'Convocatoria de la 2.ª prueba', url: 'https://eag3dmvuqj8.exactdn.com/wp-content/uploads/2026/11/CONVOCATORIA-2a-PRUEBA-LISTADO-DEFINITIVO.pdf', formato: 'PDF' },
       { titulo: 'Puntuación provisional de la 2.ª prueba', url: 'https://eag3dmvuqj8.exactdn.com/wp-content/uploads/2026/12/PUNTUACIONES-PROVISIONALES-2a-PRUEBA.pdf', formato: 'PDF', fecha: '2026-12-01' },
+      // 16/12/2026: enviados por Eduardo Cabello. Se enlazan desde la web en producción (PDF con datos de
+      // aspirantes, servidos con noindex); no se suben a este repositorio porque es público.
+      { titulo: 'Puntuación definitiva de la 2.ª prueba', url: 'https://puertobenalmadena.es/empleo/administrativo/08-puntuaciones-definitivas-2-prueba.pdf', formato: 'PDF', fecha: '2026-12-16' },
+      { titulo: 'Puntuación provisional de la fase de concurso', url: 'https://puertobenalmadena.es/empleo/administrativo/09-puntuaciones-provisionales-fase-de-concurso.pdf', formato: 'PDF', fecha: '2026-12-16' },
     ] as Documento[],
   },
   {
