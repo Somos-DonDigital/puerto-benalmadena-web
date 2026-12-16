@@ -4,7 +4,7 @@ tituloCorto: "Underwater Ecology Day"
 resumen: "Divers and volunteers cleaned the marina basin's seabed in the 23rd edition of this environmental day at the port."
 cuando: "7 November 2026"
 lugar: "Benalmádena Marina · Benalmádena Diving Club"
-alt: "Benalmádena Marina basin in full daylight"
+alt: "Participants of the Underwater Ecology Day in front of the Benalmádena Diving Club"
 linea: "7 November 2026"
 ---
 

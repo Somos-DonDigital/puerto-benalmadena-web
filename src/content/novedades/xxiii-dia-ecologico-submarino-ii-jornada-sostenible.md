@@ -8,14 +8,33 @@ cuando: "7 de noviembre de 2026"
 inicio: 2026-11-07
 todoElDia: true
 lugar: "Puerto Deportivo de Benalmádena · Club de Buceo Benalmádena"
-imagen: img/portada/dia-darsena.jpg
-alt: "Dársena del Puerto Deportivo de Benalmádena a plena luz"
+imagen: img/novedades/dia-ecologico-submarino.jpg
+alt: "Participantes del Día Ecológico Submarino frente al Club de Buceo de Benalmádena"
+participantes:
+  - rol: "Organizan"
+    logos:
+      - { src: img/participantes/club-buceo.png, nombre: "Club de Buceo Benalmádena" }
+      - { src: img/participantes/puerto-deportivo.png, nombre: "Puerto Deportivo de Benalmádena" }
+      - { src: img/participantes/faas.png, nombre: "FAAS" }
+      - { src: img/participantes/fedas.png, nombre: "FEDAS" }
+  - rol: "Colaboran"
+    logos:
+      - { src: img/participantes/diputacion-senda.png, nombre: "Diputación de Málaga · Senda Azul" }
+      - { src: img/participantes/cluster.png, nombre: "Clúster Marítimo-Marino de Andalucía" }
+      - { src: img/participantes/real-liga-naval.png, nombre: "Real Liga Naval Española" }
+      - { src: img/participantes/colegio-biologos.png, nombre: "Colegio Oficial de Biólogos de Andalucía" }
+      - { src: img/participantes/zero-gravity.png, nombre: "Zero Gravity Apnea Freediving Club" }
+      - { src: img/participantes/virgen-del-carmen.png, nombre: "Virgen del Carmen de los Buzos" }
+      - { src: img/participantes/comercial-torremolinos.png, nombre: "Comercial Torremolinos Costa" }
+      - { src: img/participantes/schweppes.png, nombre: "Schweppes" }
+      - { src: img/participantes/pepsi.png, nombre: "Pepsi" }
+      - { src: img/participantes/san-miguel.png, nombre: "San Miguel" }
 cartel:
   linea: "7 de noviembre de 2026"
   fondo: "#2E6E4F"
   tinta: "#E7F4EC"
-  forma: circulo
-  encuadre: "50% 50%"
+  forma: redondeado
+  encuadre: "50% 60%"
 ---
 
 El 7 de noviembre de 2026, el Puerto Deportivo de Benalmádena y el Club de Buceo Benalmádena celebraron la XXIII edición del Día Ecológico Submarino, enmarcada en la II Jornada Sostenible.
