@@ -12,7 +12,7 @@ interface Props { n: CollectionEntry<'novedades'>; class?: string; en?: Collecti
 const { n, class: clase, en } = Astro.props;
 const { cartel, qr } = n.data;
 /** Logos para la tira del cartel: sin el propio Puerto Deportivo (ya está el emblema en el pie). */
-const logos = (n.data.participantes ?? []).flatMap((g) => g.logos).filter((l) => !/puerto-deportivo/.test(l.src));
+const logos = (n.data.participantes ?? []).flatMap((g) => g.logos).filter((l) => l.src && !/puerto-deportivo/.test(l.src));
 
 /** Forma → radio de la máscara (y proporción, para el círculo). */
 const FORMA = {

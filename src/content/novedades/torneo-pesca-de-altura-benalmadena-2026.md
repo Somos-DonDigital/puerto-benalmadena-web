@@ -17,6 +17,21 @@ cartel:
   tinta: "#E6F3EE"
   forma: arco
   encuadre: "60% 50%"
+participantes:
+  - rol: "Organiza"
+    logos:
+      - { src: img/participantes/puerto-deportivo.png, nombre: "Puerto Deportivo de Benalmádena" }
+  - rol: "Colaboración especial"
+    logos:
+      - { src: img/participantes/repsol.png, nombre: "Repsol" }
+      - { src: img/participantes/automotor-premium.png, nombre: "Automotor Premium (BMW · MINI)" }
+      - { src: img/participantes/jc-mackintosh.png, nombre: "JC Mackintosh" }
+  - rol: "Colaboran"
+    logos:
+      - { src: img/participantes/san-miguel.png, nombre: "San Miguel" }
+      - { src: img/participantes/comercial-torremolinos.png, nombre: "Comercial Torremolinos Costa" }
+      - { src: img/participantes/los-mellizos.png, nombre: "Los Mellizos" }
+      - { src: img/participantes/pepsi.png, nombre: "Pepsi" }
 ---
 
 El Puerto Deportivo de Benalmádena acoge los días 29 y 30 de agosto de 2026 el XXX Torneo Internacional de Pesca de Altura, que celebra su trigésima edición bajo el lema «30 años de pasión por el mar» y se consolida como una de las citas más destacadas del calendario náutico-deportivo de la Costa del Sol.

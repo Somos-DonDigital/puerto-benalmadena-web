@@ -18,6 +18,10 @@ cartel:
   tinta: "#4A3410"
   forma: redondeado
   encuadre: "50% 40%"
+participantes:
+  - rol: "Organiza"
+    logos:
+      - { src: img/participantes/puerto-deportivo.png, nombre: "Puerto Deportivo de Benalmádena" }
 ---
 
 La mañana del 5 de enero, Sus Majestades los Reyes Magos de Oriente llegan al Puerto Deportivo de Benalmádena para recibir a las familias y a los más pequeños antes de la gran noche de Reyes.

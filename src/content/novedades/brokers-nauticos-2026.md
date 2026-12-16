@@ -17,6 +17,14 @@ cartel:
   tinta: "#FFE4EA"
   forma: hoja
   encuadre: "30% 50%"
+participantes:
+  - rol: "Organiza"
+    logos:
+      - { src: img/participantes/puerto-deportivo.png, nombre: "Puerto Deportivo de Benalmádena" }
+  - rol: "Colaboran"
+    logos:
+      - { src: img/participantes/cluster.png, nombre: "Clúster Marítimo-Marino de Andalucía" }
+      - { src: img/participantes/yachting-spain.png, nombre: "Yachting Spain" }
 ---
 
 El próximo 12 de febrero a las 10:00 h, el Puerto Deportivo de Benalmádena acogerá el encuentro Brokers Náuticos, una jornada dirigida a profesionales del sector náutico interesados en profundizar en el funcionamiento del mercado, la intermediación y las oportunidades de negocio actuales.

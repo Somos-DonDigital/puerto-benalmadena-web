@@ -17,6 +17,12 @@ cartel:
   tinta: "#5A1530"
   forma: arco-invertido
   encuadre: "50% 50%"
+participantes:
+  - rol: "Organizan"
+    logos:
+      - { src: img/participantes/puerto-deportivo.png, nombre: "Puerto Deportivo de Benalmádena" }
+      - { nombre: "Benalmádena Festejos y Tradiciones" }
+      - { src: img/participantes/ayuntamiento-benalmadena.png, nombre: "Ayuntamiento de Benalmádena" }
 ---
 
 La Veladilla del Carmen regresa al Puerto Deportivo de Benalmádena del 16 al 18 de julio de 2026, en la Explanada de la Noria, con tres noches de música en vivo y ambiente festivo junto al mar.

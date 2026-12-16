@@ -43,7 +43,7 @@ const novedades = defineCollection({
     /** Logos de quienes participan, agrupados por rol (Organiza, Colabora, Patrocina…). */
     participantes: z.array(z.object({
       rol: z.string(),
-      logos: z.array(z.object({ src: z.string(), nombre: z.string() })),
+      logos: z.array(z.object({ src: z.string().optional(), nombre: z.string() })),
     })).default([]),
     cartel: z.object({
       linea: z.string(),

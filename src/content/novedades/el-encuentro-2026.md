@@ -17,6 +17,12 @@ cartel:
   tinta: "#4A2E1C"
   forma: circulo
   encuadre: "50% 50%"
+participantes:
+  - rol: "Organizan"
+    logos:
+      - { src: img/participantes/ayuntamiento-benalmadena.png, nombre: "Ayuntamiento de Benalmádena" }
+      - { nombre: "Parroquia Virgen del Carmen" }
+      - { src: img/participantes/puerto-deportivo.png, nombre: "Puerto Deportivo de Benalmádena" }
 ---
 
 El Encuentro es la Fiesta de Singularidad Turística Provincial que el Puerto Deportivo de Benalmádena celebra en honor a la Virgen del Carmen, bajo el lema «El mar nos une, la fe nos encuentra».
