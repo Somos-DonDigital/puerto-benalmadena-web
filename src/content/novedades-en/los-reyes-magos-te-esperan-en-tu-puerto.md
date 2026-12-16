@@ -4,7 +4,7 @@ tituloCorto: "The Three Kings at the Marina"
 resumen: "The Three Wise Men arrive at Benalmádena Marina to welcome families on the morning of 5 January."
 cuando: "5 January · 10:00–12:00"
 lugar: "Benalmádena Marina"
-alt: "Panorama of Benalmádena Marina with the Ferris wheel"
+alt: "Illustration of the Three Kings arriving at Benalmádena Marina"
 linea: "5 January · 10:00–12:00"
 ---
 

@@ -8,14 +8,14 @@ cuando: "5 de enero · 10:00–12:00 h"
 inicio: 2027-01-05T10:00:00+01:00
 fin: 2027-01-05T12:00:00+01:00
 lugar: "Puerto Deportivo de Benalmádena"
-imagen: img/portada/panoramica-noria.jpg
-alt: "Panorámica del Puerto Deportivo de Benalmádena con la noria"
+imagen: img/novedades/reyes-magos.jpg
+alt: "Ilustración de los Reyes Magos llegando al Puerto Deportivo de Benalmádena"
 cartel:
   linea: "5 de enero · 10:00–12:00 h"
   fondo: "#F4C653"
   tinta: "#4A3410"
   forma: redondeado
-  encuadre: "50% 50%"
+  encuadre: "50% 40%"
 ---
 
 La mañana del 5 de enero, Sus Majestades los Reyes Magos de Oriente llegan al Puerto Deportivo de Benalmádena para recibir a las familias y a los más pequeños antes de la gran noche de Reyes.
