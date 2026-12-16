@@ -13,8 +13,8 @@ imagen: img/portada/velero-mar-abierto.jpg
 alt: "Velero navegando en mar abierto"
 cartel:
   linea: "12–13 de septiembre de 2026"
-  fondo: "#1C5A4E"
-  tinta: "#E6F3EE"
+  fondo: "#5E2A50"
+  tinta: "#F4E6EF"
   forma: arco
   encuadre: "50% 45%"
 ---
