@@ -10,6 +10,8 @@ fin: 2027-01-05T12:00:00+01:00
 lugar: "Puerto Deportivo de Benalmádena"
 imagen: img/novedades/reyes-magos.jpg
 alt: "Ilustración de los Reyes Magos llegando al Puerto Deportivo de Benalmádena"
+qr: img/novedades/reyes-magos-qr.png
+qrEnlace: "https://qrfy.io/MSmLGbB99j"
 cartel:
   linea: "5 de enero · 10:00–12:00 h"
   fondo: "#F4C653"

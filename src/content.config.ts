@@ -37,6 +37,9 @@ const novedades = defineCollection({
     nota: z.string().optional(),
     imagen: z.string(),
     alt: z.string(),
+    /** Código QR escaneable (imagen) y su destino, p. ej. la ubicación del evento. */
+    qr: z.string().optional(),
+    qrEnlace: z.string().url().optional(),
     cartel: z.object({
       linea: z.string(),
       fondo: z.string(),

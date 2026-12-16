@@ -18,10 +18,10 @@ const esEvento = d.tipo === 'evento';
 const enDe = (id: string) => (en ? trads.find((x) => x.id === id)?.data : undefined);
 const T = en ? {
   evento: 'Event', noticia: 'News', migas: 'Events & news', migasHref: 'en/events/', publicado: 'Published', cuando: 'When', donde: 'Where', inscribete: 'Register', calendario: 'Add to calendar', compartir: 'Share',
-  nota: 'Editorial note', galeria: 'Gallery', galeriaAria: 'Photo gallery', mas: 'Keep <em>exploring.</em>', verTodos: 'View all', contactar: 'Contact the marina', fecha: (x: Date) => x.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Madrid' }),
+  nota: 'Editorial note', galeria: 'Gallery', galeriaAria: 'Photo gallery', mas: 'Keep <em>exploring.</em>', verTodos: 'View all', contactar: 'Contact the marina', comoLlegar: 'Getting here', escanea: 'Scan the code for the location', fecha: (x: Date) => x.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Madrid' }),
 } : {
   evento: 'Evento', noticia: 'Noticia', migas: 'Eventos y noticias', migasHref: 'eventos-y-noticias/', publicado: 'Publicado', cuando: 'Cuándo', donde: 'Dónde', inscribete: 'Inscríbete', calendario: 'Añadir al calendario', compartir: 'Compartir',
-  nota: 'Nota editorial', galeria: 'Galería', galeriaAria: 'Galería de fotos', mas: 'Sigue <em>descubriendo.</em>', verTodos: 'Ver todos', contactar: 'Contactar con el puerto', fecha: fechaLarga,
+  nota: 'Nota editorial', galeria: 'Galería', galeriaAria: 'Galería de fotos', mas: 'Sigue <em>descubriendo.</em>', verTodos: 'Ver todos', contactar: 'Contactar con el puerto', comoLlegar: 'Cómo llegar', escanea: 'Escanea el código para la ubicación', fecha: fechaLarga,
 };
 ---
 
@@ -50,6 +50,15 @@ const T = en ? {
             <button class="btn btn--linea" type="button" data-accion="compartir" data-titulo={d.titulo}><Icono n="compartir" t={18} />{T.compartir}</button>
           </div>
         </div>
+        {d.qr && (
+          <div class="caja articulo__qr" data-r>
+            <p class="eb">{T.comoLlegar}</p>
+            <a class="articulo__qr-img" href={d.qrEnlace ?? url(d.qr)} target="_blank" rel="noopener" aria-label={T.escanea}>
+              <img src={url(d.qr)} alt={T.escanea} width="200" height="200" loading="lazy" />
+            </a>
+            <p class="articulo__qr-txt">{T.escanea}</p>
+          </div>
+        )}
         {d.nota && !en && <div class="aviso"><strong>{T.nota}</strong>{d.nota}</div>}
       </aside>
       <div class="articulo__cuerpo" data-r>
@@ -92,6 +101,11 @@ const T = en ? {
   .articulo__entradilla { font-size: clamp(28px, 2.6vw, 40px); line-height: 1.12; max-width: 820px; }
   .articulo__fig { margin: 40px 0; border-radius: var(--r-xl); overflow: hidden; background: var(--gris); max-width: 820px; }
   .articulo__fig img { width: 100%; max-height: 640px; object-fit: contain; margin: 0 auto; }
+  .articulo__qr { margin-top: 16px; text-align: center; }
+  .articulo__qr .eb { margin-bottom: 12px; }
+  .articulo__qr-img { display: block; width: 180px; max-width: 70%; margin: 0 auto; border-radius: 16px; overflow: hidden; }
+  .articulo__qr-img img { width: 100%; height: auto; display: block; }
+  .articulo__qr-txt { margin: 12px 0 0; font-size: 13px; color: var(--tinta-2); }
   .mas { list-style: none; gap: 24px; }
   @media (max-width: 1000px) { .articulo { grid-template-columns: 1fr; } .articulo__lado { position: static; order: 2; } }
 </style>
