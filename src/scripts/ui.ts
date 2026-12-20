@@ -14,8 +14,10 @@ function cabecera() {
   if (!cab) return;
   const limite = () => (window.innerWidth > 900 ? 260 : 160);
   let pendiente = false;
+  let saliendo = false;
   const actualizar = () => {
     pendiente = false;
+    if (saliendo) return;
     const y = window.scrollY;
     const fija = cab.classList.contains('cab--fija');
     if (!fija && y > limite()) {
@@ -25,7 +27,19 @@ function cabecera() {
       cab.classList.remove('cab--sin-trans');
       requestAnimationFrame(() => cab.classList.remove('cab--oculta'));
     } else if (fija && y <= 4) {
-      cab.classList.remove('cab--fija', 'cab--oculta');
+      // Salida suave: la barra blanca se desliza hacia arriba y, al terminar,
+      // vuelve la cabecera transparente del hero con un fundido (nada de salto)
+      saliendo = true;
+      cab.classList.add('cab--oculta');
+      setTimeout(() => {
+        cab.classList.add('cab--sin-trans');
+        cab.classList.remove('cab--fija', 'cab--oculta');
+        void cab.offsetHeight;
+        cab.classList.remove('cab--sin-trans');
+        cab.classList.add('cab--aparece');
+        setTimeout(() => cab.classList.remove('cab--aparece'), 450);
+        saliendo = false;
+      }, 420);
     }
   };
   addEventListener('scroll', () => { if (!pendiente) { pendiente = true; requestAnimationFrame(actualizar); } }, { passive: true });

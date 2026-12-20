@@ -113,6 +113,10 @@ const activo = (href: string) => actual.startsWith(url(href));
   :global(.cab.cab--fija) { position: fixed; top: 0; background: rgba(255, 255, 255, 0.9); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); color: var(--tinta); box-shadow: 0 1px 0 var(--linea-suave); transform: translateY(0); transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s, box-shadow 0.3s; will-change: transform; }
   :global(.cab.cab--fija.cab--oculta) { transform: translateY(-101%); box-shadow: none; transition-duration: 0.4s; transition-timing-function: cubic-bezier(0.4, 0, 1, 1); }
   :global(.cab.cab--sin-trans) { transition: none !important; }
+  /* Al volver arriba, la cabecera transparente del hero entra con un fundido */
+  @keyframes cab-aparece { from { opacity: 0; } }
+  :global(.cab.cab--aparece) { animation: cab-aparece 0.4s ease-out both; }
+  @media (prefers-reduced-motion: reduce) { :global(.cab.cab--aparece) { animation: none; } }
   :global(.cab--fija) .cab__cont { height: 76px; }
   :global(.cab--fija) .cab__reservar { background: var(--oscuro); color: #fff; }
   :global(.cab--fija) .cab__menu { color: var(--tinta); border-color: var(--linea); }
