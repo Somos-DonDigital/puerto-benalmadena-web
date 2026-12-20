@@ -90,6 +90,11 @@ ul, ol { margin: 0; padding: 0; }
 .sobre-oscuro .eb, .eb--claro { color: var(--acento-claro); }
 .eb--blanco { color: inherit; opacity: 0.88; }
 
+/* Hero sobre vídeo: refuerzo de legibilidad sobre fotogramas claros (reversible) */
+.hero .h1 { text-shadow: 0 2px 28px rgba(0, 0, 0, 0.3); }
+.hero .eb { text-shadow: 0 1px 16px rgba(0, 0, 0, 0.35); }
+.hero.sobre-oscuro .h1 em { color: rgba(255, 255, 255, 0.86); }
+
 .lead { font-size: clamp(17px, 1.25vw, 19px); line-height: 1.6; color: var(--tinta-2); max-width: 62ch; }
 .num { font-variant-numeric: tabular-nums; }
 
