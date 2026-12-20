@@ -28,11 +28,13 @@ const PROVISIONAL = '';
  */
 const STREAM_HLS = 'https://customer-iwcqzcjajc9h6jae.cloudflarestream.com/132dab648b0fe372bd696074ab64b9ac/manifest/video.m3u8';
 const hayVideo = mp4 || !!PROVISIONAL || !!STREAM_HLS;
+// Póster = primer fotograma exacto del vídeo: al entrar el vídeo no hay salto de imagen
+const poster = 'img/portada/hero-primer-fotograma.jpg';
 // Encuadre de la foto aérea: las islas de Puerto Marina al centro
 const encuadre = '50% 50%';
 ---
 {hayVideo ? (
-  <video class="hero__img" data-a="hero-img" data-hero-video data-hls={STREAM_HLS || undefined} muted loop playsinline preload="none" poster={url(foto)} aria-label={altVideo}>
+  <video class="hero__img" data-a="hero-img" data-hero-video data-hls={STREAM_HLS || undefined} muted loop playsinline preload="none" poster={url(poster)} style={`background:#0b1f3a url(${url(poster)}) 50% 55% / cover no-repeat`} aria-label={altVideo}>
     {movil && <source src={url('video/cabecera-movil.mp4')} type="video/mp4" media="(max-width: 700px)" />}
     {webm && <source src={url('video/cabecera.webm')} type="video/webm" />}
     {mp4 ? <source src={url('video/cabecera.mp4')} type="video/mp4" /> : <source src={PROVISIONAL} type="video/mp4" />}
@@ -61,7 +63,7 @@ const encuadre = '50% 50%';
         // Chrome / Firefox: hls.js (adaptativo, hasta 4K según pantalla y red)
         import('hls.js').then(({ default: Hls }) => {
           if (!Hls.isSupported()) return usarLocal();
-          const h = new Hls({ capLevelToPlayerSize: true });
+          const h = new Hls({ capLevelToPlayerSize: true, abrEwmaDefaultEstimate: 8000000, startFragPrefetch: true });
           let listo = false;
           h.on(Hls.Events.MANIFEST_PARSED, () => { listo = true; verEnPantalla(); });
           h.on(Hls.Events.ERROR, (_e, d) => { if (d.fatal) { h.destroy(); if (!listo) usarLocal(); } });
