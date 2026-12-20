@@ -1,47 +1,31 @@
 ---
 /**
  * Fondo del hero de portada.
- * Si existe public/video/cabecera.mp4 (y opcionalmente .webm), se muestra el vídeo
- * aéreo en bucle, sin sonido, con la foto como póster mientras carga. Si no, la foto.
+ * Vídeo aéreo en bucle (Cloudflare Stream, HLS, fijado a la máxima resolución 4K),
+ * con el primer fotograma como capa fija nítida mientras carga.
+ * Sin respaldo local: si el streaming no se puede reproducir, queda el fotograma fijo 4K.
  * Sin vídeo cuando el usuario pide menos movimiento o ahorro de datos.
  */
-import { existsSync } from 'node:fs';
 import { url } from '../lib/url';
 interface Props { alt: string; altVideo?: string; prioridad?: boolean }
 const { alt, altVideo = alt, prioridad = false } = Astro.props;
-const pub = (r: string) => existsSync(new URL(`../../public/${r}`, import.meta.url));
-const mp4 = pub('video/cabecera.mp4');
-const webm = pub('video/cabecera.webm');
-const movil = pub('video/cabecera-movil.mp4');
 const foto = 'img/portada/aerea-puerto-marina.jpg';
 /**
- * PROVISIONAL (maqueta para el cliente): vista previa con marca de agua de Adobe Stock
- * n.º 307570259 «4K Drone footage of the port Puerto Marina in Benalmadena».
- * Cuando el puerto dé el visto bueno se compra la licencia, se guarda el archivo en
- * public/video/cabecera.mp4 y esta constante deja de usarse.
- */
-// Desactivado (1 dic. 2026): la vista previa era de baja resolución; se usa la foto aérea.
-const PROVISIONAL = '';
-/**
- * Cloudflare Stream (HLS adaptativo hasta 4K). Se reproduce con hls.js (Chrome/Firefox)
- * o con HLS nativo (Safari/iOS). Si falla, el <source> MP4 local hace de respaldo.
+ * Cloudflare Stream (HLS, hasta 4K). Se reproduce con hls.js (Chrome/Firefox/Edge)
+ * o con HLS nativo (Safari/iOS), siempre al nivel máximo (sin adaptativo).
  */
 const STREAM_HLS = 'https://customer-iwcqzcjajc9h6jae.cloudflarestream.com/132dab648b0fe372bd696074ab64b9ac/manifest/video.m3u8';
-const hayVideo = mp4 || !!PROVISIONAL || !!STREAM_HLS;
+const hayVideo = !!STREAM_HLS;
 // Póster = primer fotograma exacto del vídeo: al entrar el vídeo no hay salto de imagen
 const poster = 'img/portada/hero-primer-fotograma.jpg';
-// Encuadre de la foto aérea: las islas de Puerto Marina al centro
+// Encuadre de la foto aérea (solo si no hubiera vídeo)
 const encuadre = '50% 50%';
 ---
 {hayVideo ? (
   <Fragment>
-    {/* Capa fija: primer fotograma nítido; se ve de entrada y mientras el streaming llega a alta */}
+    {/* Capa fija: primer fotograma nítido; se ve de entrada y mientras el streaming carga */}
     <img class="hero__img hero__fijo" data-hero-fijo src={url(poster)} alt="" aria-hidden="true" fetchpriority={prioridad ? 'high' : undefined} />
-    <video class="hero__img hero__video" data-a="hero-img" data-hero-video data-hls={STREAM_HLS || undefined} muted loop playsinline preload="none" poster={url(poster)} aria-label={altVideo}>
-      {movil && <source src={url('video/cabecera-movil.mp4')} type="video/mp4" media="(max-width: 700px)" />}
-      {webm && <source src={url('video/cabecera.webm')} type="video/webm" />}
-      {mp4 ? <source src={url('video/cabecera.mp4')} type="video/mp4" /> : <source src={PROVISIONAL} type="video/mp4" />}
-    </video>
+    <video class="hero__img hero__video" data-a="hero-img" data-hero-video data-hls={STREAM_HLS} muted loop playsinline preload="none" poster={url(poster)} aria-label={altVideo}></video>
   </Fragment>
 ) : (
   <img class="hero__img" data-a="hero-img" src={url(foto)} alt={alt} style={`object-position:${encuadre}`} fetchpriority={prioridad ? 'high' : undefined} />
@@ -54,47 +38,39 @@ const encuadre = '50% 50%';
     const ahorro = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
     const hls = v.dataset.hls;
 
-    // El vídeo arranca oculto sobre la capa fija (mismo fotograma, nítido).
-    // No se revela hasta que la reproducción va en alta: así nunca se ve la fase borrosa.
+    // El vídeo arranca oculto sobre la capa fija (mismo fotograma, nítido) y se
+    // revela al empezar a reproducir. Sin respaldo local: si el streaming no se
+    // puede reproducir, se queda el fotograma fijo 4K (nunca un estado roto).
     let revelado = false;
     const revelar = () => { if (revelado) return; revelado = true; v.style.opacity = '1'; };
     v.style.opacity = '0';
     v.style.transition = 'opacity .7s ease';
-    // Red tope de seguridad: no quedarse nunca en la imagen fija
-    setTimeout(revelar, 6000);
 
     // Solo se reproduce mientras se ve (ahorra batería y CPU)
     const verEnPantalla = () => new IntersectionObserver(([e]) => { if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }).observe(v);
-    // Respaldo: los <source> MP4 locales (ya son nítidos, se revela al reproducir)
-    const usarLocal = () => { v.removeAttribute('src'); v.preload = 'auto'; v.load(); v.addEventListener('playing', revelar, { once: true }); verEnPantalla(); };
 
-    if (!quieto && !ahorro) {
-      if (hls && v.canPlayType('application/vnd.apple.mpegurl')) {
-        // Safari / iOS: HLS nativo
-        v.addEventListener('error', usarLocal, { once: true });
-        v.addEventListener('playing', revelar, { once: true });
-        v.src = hls; v.preload = 'auto'; v.load(); verEnPantalla();
-      } else if (hls) {
-        // Chrome / Firefox: hls.js fijado SIEMPRE a la máxima resolución (sin adaptativo)
-        import('hls.js').then(({ default: Hls }) => {
-          if (!Hls.isSupported()) return usarLocal();
+    if (hls && !quieto && !ahorro) {
+      import('hls.js').then(({ default: Hls }) => {
+        if (Hls.isSupported()) {
+          // Chrome / Firefox / Edge: hls.js fijado SIEMPRE a la máxima resolución (sin adaptativo)
           const h = new Hls({ capLevelToPlayerSize: false, startFragPrefetch: true });
           h.on(Hls.Events.MANIFEST_PARSED, (_e, d) => {
-            // Elegir el nivel de mayor resolución y fijarlo (desactiva el ABR: nunca baja)
             let top = 0;
             d.levels.forEach((l, i) => { if ((l.height || 0) >= (d.levels[top].height || 0)) top = i; });
             h.autoLevelCapping = -1;
             h.currentLevel = top;
             verEnPantalla();
           });
-          // Al forzar el máximo, el primer fotograma ya es nítido; se revela al reproducir
           v.addEventListener('playing', revelar, { once: true });
-          h.on(Hls.Events.ERROR, (_e, d) => { if (d.fatal) { h.destroy(); if (!revelado) usarLocal(); } });
+          h.on(Hls.Events.ERROR, (_e, d) => { if (d.fatal && d.type === Hls.ErrorTypes.MEDIA_ERROR) h.recoverMediaError(); });
           h.loadSource(hls); h.attachMedia(v);
-        }).catch(usarLocal);
-      } else {
-        usarLocal();
-      }
+        } else if (v.canPlayType('application/vnd.apple.mpegurl')) {
+          // Safari / iOS: HLS nativo
+          v.addEventListener('playing', revelar, { once: true });
+          v.src = hls; v.preload = 'auto'; v.load(); verEnPantalla();
+        }
+        // Sin soporte de HLS: se queda el fotograma fijo 4K (sin respaldo local)
+      }).catch(() => {});
     }
   }
 </script>
