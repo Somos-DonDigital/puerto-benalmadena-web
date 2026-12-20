@@ -34,11 +34,15 @@ const poster = 'img/portada/hero-primer-fotograma.jpg';
 const encuadre = '50% 50%';
 ---
 {hayVideo ? (
-  <video class="hero__img" data-a="hero-img" data-hero-video data-hls={STREAM_HLS || undefined} muted loop playsinline preload="none" poster={url(poster)} style={`background:#0b1f3a url(${url(poster)}) 50% 55% / cover no-repeat`} aria-label={altVideo}>
-    {movil && <source src={url('video/cabecera-movil.mp4')} type="video/mp4" media="(max-width: 700px)" />}
-    {webm && <source src={url('video/cabecera.webm')} type="video/webm" />}
-    {mp4 ? <source src={url('video/cabecera.mp4')} type="video/mp4" /> : <source src={PROVISIONAL} type="video/mp4" />}
-  </video>
+  <Fragment>
+    {/* Capa fija: primer fotograma nítido; se ve de entrada y mientras el streaming llega a alta */}
+    <img class="hero__img hero__fijo" data-hero-fijo src={url(poster)} alt="" aria-hidden="true" fetchpriority={prioridad ? 'high' : undefined} />
+    <video class="hero__img hero__video" data-a="hero-img" data-hero-video data-hls={STREAM_HLS || undefined} muted loop playsinline preload="none" poster={url(poster)} aria-label={altVideo}>
+      {movil && <source src={url('video/cabecera-movil.mp4')} type="video/mp4" media="(max-width: 700px)" />}
+      {webm && <source src={url('video/cabecera.webm')} type="video/webm" />}
+      {mp4 ? <source src={url('video/cabecera.mp4')} type="video/mp4" /> : <source src={PROVISIONAL} type="video/mp4" />}
+    </video>
+  </Fragment>
 ) : (
   <img class="hero__img" data-a="hero-img" src={url(foto)} alt={alt} style={`object-position:${encuadre}`} fetchpriority={prioridad ? 'high' : undefined} />
 )}
@@ -49,24 +53,39 @@ const encuadre = '50% 50%';
     const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const ahorro = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
     const hls = v.dataset.hls;
+
+    // El vídeo arranca oculto sobre la capa fija (mismo fotograma, nítido).
+    // No se revela hasta que la reproducción va en alta: así nunca se ve la fase borrosa.
+    let revelado = false;
+    const revelar = () => { if (revelado) return; revelado = true; v.style.opacity = '1'; };
+    v.style.opacity = '0';
+    v.style.transition = 'opacity .7s ease';
+    // Red tope de seguridad: no quedarse nunca en la imagen fija
+    setTimeout(revelar, 6000);
+
     // Solo se reproduce mientras se ve (ahorra batería y CPU)
     const verEnPantalla = () => new IntersectionObserver(([e]) => { if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }).observe(v);
-    // Respaldo: los <source> MP4 locales
-    const usarLocal = () => { v.removeAttribute('src'); v.preload = 'auto'; v.load(); verEnPantalla(); };
+    // Respaldo: los <source> MP4 locales (ya son nítidos, se revela al reproducir)
+    const usarLocal = () => { v.removeAttribute('src'); v.preload = 'auto'; v.load(); v.addEventListener('playing', revelar, { once: true }); verEnPantalla(); };
 
     if (!quieto && !ahorro) {
       if (hls && v.canPlayType('application/vnd.apple.mpegurl')) {
         // Safari / iOS: HLS nativo
         v.addEventListener('error', usarLocal, { once: true });
+        v.addEventListener('playing', revelar, { once: true });
         v.src = hls; v.preload = 'auto'; v.load(); verEnPantalla();
       } else if (hls) {
         // Chrome / Firefox: hls.js (adaptativo, hasta 4K según pantalla y red)
         import('hls.js').then(({ default: Hls }) => {
           if (!Hls.isSupported()) return usarLocal();
           const h = new Hls({ capLevelToPlayerSize: true, abrEwmaDefaultEstimate: 8000000, startFragPrefetch: true });
-          let listo = false;
-          h.on(Hls.Events.MANIFEST_PARSED, () => { listo = true; verEnPantalla(); });
-          h.on(Hls.Events.ERROR, (_e, d) => { if (d.fatal) { h.destroy(); if (!listo) usarLocal(); } });
+          let topH = 0, curH = 0, reproduciendo = false;
+          // Revelar solo cuando ya se reproduce y el nivel es alto (>=720 o el máximo disponible)
+          const quizaRevelar = () => { const umbral = Math.min(720, topH || 720); if (reproduciendo && curH >= umbral) revelar(); };
+          h.on(Hls.Events.MANIFEST_PARSED, (_e, d) => { topH = Math.max(0, ...d.levels.map((l) => l.height || 0)); verEnPantalla(); });
+          h.on(Hls.Events.LEVEL_SWITCHED, (_e, d) => { const lv = h.levels[d.level]; if (lv && lv.height) curH = lv.height; quizaRevelar(); });
+          v.addEventListener('playing', () => { reproduciendo = true; quizaRevelar(); });
+          h.on(Hls.Events.ERROR, (_e, d) => { if (d.fatal) { h.destroy(); if (!revelado) usarLocal(); } });
           h.loadSource(hls); h.attachMedia(v);
         }).catch(usarLocal);
       } else {
@@ -77,6 +96,6 @@ const encuadre = '50% 50%';
 </script>
 
 <style>
-  /* El vídeo aéreo se encuadra al centro (la foto mantiene su encuadre propio) */
-  video.hero__img { object-position: 50% 55%; }
+  /* Vídeo y capa fija comparten exactamente el mismo encuadre: al revelar el vídeo no hay desplazamiento */
+  video.hero__video, img.hero__fijo { object-position: 50% 55%; }
 </style>
