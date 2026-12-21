@@ -380,7 +380,6 @@ export const presupuestos: Documento[] = [
   { titulo: 'Presupuesto 2018', url: doc('/wp-content/uploads/2026/01/PRESUPUESTOS-ANUALES-2018.pdf'), formato: 'PDF · 4.178 KB' },
   { titulo: 'Presupuesto 2017', url: doc('/wp-content/uploads/2026/01/PRESUPUESTOS-ANUALES-2017.pdf'), formato: 'PDF · 5.402 KB' },
   { titulo: 'Presupuesto 2016', url: doc('/wp-content/uploads/2026/01/PRESUPUESTO-2016.pdf'), formato: 'PDF · 4.153 KB' },
-  { titulo: 'Inmovilizado material a 31/12/2020', url: doc('/wp-content/uploads/2026/01/INMOVILIZADO-MATERIAL-A-31122020-1.pdf'), formato: 'PDF · 186 KB' },
 ];
 
 export const auditorias: Documento[] = [
@@ -431,7 +430,6 @@ export const categorias: Categoria[] = [
   { id: 'economica', titulo: 'Económica y presupuestaria', items: [
     { texto: 'Presupuestos anuales', href: 'transparencia/presupuestos/' },
     { texto: 'Informes de auditoría', href: 'transparencia/presupuestos/' },
-    { texto: 'Inmovilizado material', href: 'transparencia/presupuestos/' },
   ] },
   { id: 'contratos', titulo: 'Contratos, convenios y subvenciones', items: [
     { texto: 'Perfil del contratante y expedientes', href: 'transparencia/contratacion/' },
